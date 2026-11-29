@@ -1,0 +1,19 @@
+{
+    "productId":  "swiftclean",
+    "name":  "敏清 SwiftClean",
+    "latestVersion":  "8.5.0",
+    "publishedAt":  "2026-11-29",
+    "summary":  "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘瘦身与无损跨盘搬迁工具",
+    "exeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/SwiftClean.exe",
+    "fallbackExeUrl":  "https://qingyumin.github.io/releases/swiftclean/SwiftClean.exe",
+    "webUrl":  "https://qingyumin.github.io/#swiftclean",
+    "repoUrl":  "https://github.com/Qingyumin/swiftclean",
+    "sizeBytes":  705536,
+    "sha256":  "B865C0113BF116FE4F9D875A72465F53E32FF4ACD89F90405CE02026529A96F6",
+    "rsaSignature":  "Nnk0Dl9DvVM68DxgZBF2o3cDC1G8me08JgPTFO3MTIkSp4lHStY2Uv0TGo43G8MIb19auCWmFm3DPQB6BSPV4d/q9SGSKw5v6WVXo26oZnWcOXzjGFT1p0apbpPRWmgi9IkOSzlI5Wupaa7RSU+USyyieVPsIrc4DpoXSQRUMcNaWks/1wkwhFfOiRPLgt6X3zGP6EGNXYs0IuKJWWlbuOpgsa728F/Ll9VWj72M4cdmU6mvQM9Svd82qX+nhYxQGgj0Ri0IUS3QJDQEjQckggKb4hej7iE4e7rmZ1g1w1/Tf8JoUJK84ZVxckfV65X1epqVbpwk/yUoVSvzAXRZaA==",
+    "changelog":  [
+                      "新增 jsDelivr / Cloudflare / GitHub 多源免代理自动更新探针与顶栏新版提示胶囊",
+                      "内置 RSA-2048 数字签名 + SHA-256 双重校验与单文件运行态 1 秒无黑框自替换升级",
+                      "新增单 C 盘笔记本跨盘转移自动保护锁、后台异步释放引擎与 54/54 靶场自检"
+                  ]
+}

@@ -1,0 +1,19 @@
+{
+    "productId":  "figfig",
+    "name":  "FigFig",
+    "latestVersion":  "1.0.0",
+    "publishedAt":  "2026-11-29",
+    "summary":  "本地设计，轻快查看 · 零云端登录的本地 .fig / .deck 极速只读查看器与 MCP 桥接服务",
+    "exeUrl":  "https://github.com/Qingyumin/figfig/releases/latest",
+    "fallbackExeUrl":  "https://github.com/Qingyumin/figfig",
+    "webUrl":  "https://qingyumin.github.io/#figfig",
+    "repoUrl":  "https://github.com/Qingyumin/figfig",
+    "sizeBytes":  0,
+    "sha256":  "",
+    "rsaSignature":  "",
+    "changelog":  [
+                      "纯本地 Kiwi 二进制解码与实例作用域 SVG 合成预览，100% 物理只读不改源设计稿",
+                      "内置标准 MCP 2024-11-05 Stdio 服务，供 VS Code Copilot / Claude / Cursor 读取图层规格",
+                      "支持离线一键导出矢量 SVG、高清倍图 PNG 与原尺寸离线 HTML 标注页"
+                  ]
+}

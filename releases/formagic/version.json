@@ -1,0 +1,19 @@
+{
+    "productId":  "formagic",
+    "name":  "妙排 Formagic",
+    "latestVersion":  "1.1.0",
+    "publishedAt":  "2026-11-29",
+    "summary":  "一稿成章，落笔成排 · 微信公众号深度创作、PPT 方案提炼与杂志级内联排版工作台",
+    "exeUrl":  "https://github.com/Qingyumin/formagic/releases/latest",
+    "fallbackExeUrl":  "https://github.com/Qingyumin/formagic/releases/tag/v1.1.0",
+    "webUrl":  "https://qingyumin.github.io/#formagic",
+    "repoUrl":  "https://github.com/Qingyumin/formagic",
+    "sizeBytes":  0,
+    "sha256":  "",
+    "rsaSignature":  "",
+    "changelog":  [
+                      "支持 Markdown 一键渲染为微信公众号零外部样式丢失的全内联杂志级 HTML",
+                      "内置 PPT/PDF 方案原页提炼与一稿双排小红书竖版多图卡片自动分页导出",
+                      "免环境配置桌面便携包，双击 Formagic.exe 即可本地离线排版创作"
+                  ]
+}

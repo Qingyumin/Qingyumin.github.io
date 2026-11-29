@@ -1,0 +1,19 @@
+{
+    "productId":  "inklet",
+    "name":  "Inklet 墨点",
+    "latestVersion":  "0.11.18",
+    "publishedAt":  "2026-11-29",
+    "summary":  "安静纯粹的本地离线 Markdown 阅读、书刊级排版与有声朗读桌面编辑器",
+    "exeUrl":  "https://github.com/Qingyumin/inklet-windows/releases/latest",
+    "fallbackExeUrl":  "https://github.com/Qingyumin/inklet-macos",
+    "webUrl":  "https://qingyumin.github.io/#inklet",
+    "repoUrl":  "https://github.com/Qingyumin/inklet-windows",
+    "sizeBytes":  0,
+    "sha256":  "",
+    "rsaSignature":  "",
+    "changelog":  [
+                      "升级三段式视图切换胶囊、书刊级 H1~H4 排版阶梯与目录章节即时过滤折叠树",
+                      "新增五类内容独立字体配置、四套书刊字体预设与右上角非挤压悬浮查找栏",
+                      "同步维护 Windows 端 (inklet-windows) 与 macOS 端 (inklet-macos) 离线仓库"
+                  ]
+}

@@ -1,0 +1,19 @@
+{
+    "productId":  "intext",
+    "name":  "字里 InText",
+    "latestVersion":  "1.2.0",
+    "publishedAt":  "2026-11-29",
+    "summary":  "双胶囊独立直达：左侧毫秒级文件名拼音速搜，右侧字级正文 / OCR / 压缩包极速深搜",
+    "exeUrl":  "https://github.com/Qingyumin/intext/releases/latest",
+    "fallbackExeUrl":  "https://github.com/Qingyumin",
+    "webUrl":  "https://qingyumin.github.io/#intext",
+    "repoUrl":  "https://github.com/Qingyumin/intext",
+    "sizeBytes":  0,
+    "sha256":  "5BB2937C6F1953A70D31AB7E0F9E3A9349D91321119B48263D715175DB7253D5",
+    "rsaSignature":  "KKWraga8jmSIf6MRgBm3RTcNbq2NUGzbqRqvKK4fzUAcUv36KbFqI7GfhPpzkGkofBvUwDk5uzr+lpx3aj+lQwRwAlCZe5TY/tVMxksU015DYmySTCKPkijidGli8BfeC+KjlBNje46xVDk88ZShKMOcUJNRCLzKFy5MC0pgAEo5DRzOutegdDcB+NASPHWUXJTQeXH5/PrOkMHNB5elp4iZQY5qJb7sKMaGKTnlLpeXqMb76CV2z+sais3R/ApXvf8L/Fr0J+Ss5eFQ3KGGr/l6U0do08BqTuy9R4k8KCo/3HrfK1hGrGldMUntFnZ7DOuTrVXNejnmfx4gfRLScw==",
+    "changelog":  [
+                      "双引擎物理分舱：NTFS 文件名零膨胀简拼速搜 + HoloSig 字级全文毫秒级精准召回",
+                      "支持零依赖原生 Markdown [渲染 | 代码] 双模高亮预览与折叠态双击自动展开详情",
+                      "直连 Windows 原生离线 OCR 与免解压压缩包流式全文检索，零第三方模型膨胀"
+                  ]
+}
