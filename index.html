@@ -1,574 +1,992 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>达芬奇Vincent 独立桌面软件发布站 | SwiftClean, Inkloom, Inklet</title>
-  <meta name="description" content="达芬奇Vincent (GitHub @Qingyumin) 本地优先独立桌面软件发布与自动同步更新中心：敏清 SwiftClean、Inkloom 墨图、Inklet 墨点、字里 InText、妙排 Formagic 与 FigFig。">
+  <title>Qingyumin Labs · 达芬奇Vincent 原生桌面软件矩阵官方门户</title>
+  <meta name="description" content="达芬奇Vincent (GitHub @Qingyumin) 原生桌面软件官方发布站与全球免代理热更新中心：敏清 SwiftClean、Inkloom 墨图、Inklet 墨点、字里 InText、妙排 Formagic 与 FigFig。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="release-banner" role="region" aria-label="最新发版通知">
-    <div class="container release-banner__inner">
-      <span>敏清 SwiftClean 现已更新至 <code class="mono-val">v8.5.0</code>，内置多源免代理联网探针与 RSA 签名热升级</span>
-      <a class="release-banner__link" href="./releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe">直接获取单文件版</a>
-    </div>
-  </div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas class="cyber-canvas" id="cyber-canvas" aria-hidden="true"></canvas>
 
-  <header class="site-bar" id="site-bar">
-    <div class="container site-bar__inner">
-      <a class="brand-mark" href="#top">
-        <img class="brand-mark__badge" src="./assets/products/swiftclean-icon.png" width="28" height="28" alt="Qingyumin Studio">
-        <span>Qingyumin Studio</span>
+  <!-- Floating Frosted Glass Capsule Navigation -->
+  <header class="nav-shell">
+    <div class="nav-capsule">
+      <a class="brand-cluster" href="#top">
+        <div class="brand-prism" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <line x1="12" y1="22" x2="12" y2="15.5"></line>
+            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span>QINGYUMIN LABS</span>
+          <span class="brand-tag">OFFICIAL</span>
+        </div>
       </a>
+
       <nav aria-label="主导航">
         <ul class="nav-links">
-          <li><a href="#products">软件矩阵</a></li>
-          <li><a href="#feeds">自动更新源</a></li>
-          <li><a href="#workflow">发版机制</a></li>
-          <li><a href="#author">作者信笺</a></li>
+          <li><a href="#top">全景展台</a></li>
+          <li><a href="#matrix">软件矩阵 (6)</a></li>
+          <li><a href="#autoupdate">自动更新网络</a></li>
+          <li><a href="#maker">关于工作室</a></li>
         </ul>
       </nav>
-      <a class="key key--compact" href="https://github.com/Qingyumin" target="_blank" rel="noopener">访问 GitHub 仓库</a>
+
+      <div class="nav-actions">
+        <div class="status-pill" title="jsDelivr + GitHub Pages 静态签名分发网络在线">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>全球热更新源在线</span>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深色或浅色外观" title="切换深色 / 浅色科技主题">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+          </svg>
+        </button>
+        <a class="btn btn-glass btn-sm" href="https://github.com/Qingyumin" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>@Qingyumin</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- Hero Showcase Stage -->
     <section class="hero">
-      <canvas class="hero__field" id="cobalt-field" aria-hidden="true"></canvas>
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <div class="hero__counter-row">
-            <span class="hero__count num" id="hero-product-count">6</span>
-            <span class="hero__unit">款本地优先原生桌面作品</span>
-          </div>
-          <h1 class="hero__title">零云端绑架的独立软件发布与热更新站</h1>
-          <p class="lead hero__lead">全部作品坚持纯本地存储、零后台常驻进程与开源规则可查，由统一静态签名源驱动跨节点版本提示与一键升级。</p>
-          <div class="hero__actions">
-            <a class="key key--primary" href="./releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe">下载敏清 v8.5.0</a>
-            <a class="key" href="#products">浏览全部作品</a>
-          </div>
-        </div>
-
-        <figure class="hero__stage cut">
-          <img class="hero__screen" src="./assets/products/swiftclean-screen.png" width="1280" height="800" fetchpriority="high" alt="敏清 SwiftClean v8.5.0 系统盘瘦身与空间透视实机界面">
-          <figcaption class="hero__caption">
-            <span>敏清 SwiftClean 桌面客户端实机画面</span>
-            <span class="mono-val">689.0 KB / Windows 10 &amp; 11</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section-stack" id="products">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>已发布桌面软件矩阵</h2>
-            <p class="section-head__desc">点选左侧任意作品可实时切换右侧实机界面、版本校验摘要与更新记录。</p>
+        <div class="hero-top">
+          <div class="hero-eyebrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>达芬奇Vincent 原生桌面软件矩阵 · 本地优先 · RSA-2048 签名热升级</span>
           </div>
-          <div class="key-tray" role="group" aria-label="按产品系列筛选">
-            <button type="button" class="key" data-filter="all" aria-pressed="true">全部作品 (6)</button>
-            <button type="button" class="key" data-filter="ink" aria-pressed="false">Ink 写作系列</button>
-            <button type="button" class="key" data-filter="system" aria-pressed="false">系统与检索</button>
-            <button type="button" class="key" data-filter="studio" aria-pressed="false">排版与设计</button>
+          <h1 class="hero-title">把极致速度交给原生代码<br>把数据主权完整留给本地</h1>
+          <p class="hero-subtitle">
+            从 689 KB 零依赖系统盘瘦身引擎 <strong>敏清 SwiftClean</strong>，到全维双链知识工作台 <strong>Inkloom 墨图</strong> 与书刊级编辑器 <strong>Inklet 墨点</strong>——六款纯粹、无广告、零遥测的桌面工具，由全球 CDN 静态签名网络实时同步版本。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="./releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>立即下载敏清 SwiftClean v8.5.0</span>
+            </a>
+            <a class="btn btn-glass" href="#matrix">
+              <span>探索全部 6 款桌面软件</span>
+            </a>
+            <a class="btn btn-glass" href="#autoupdate">
+              <span>查看自动同步更新架构</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <div class="metric-val" id="stat-app-count">6 款</div>
+              <div class="metric-lbl">已发布原生桌面端</div>
+            </div>
+            <div class="metric-chip">
+              <div class="metric-val">689 KB</div>
+              <div class="metric-lbl">敏清零依赖单文件体积</div>
+            </div>
+            <div class="metric-chip">
+              <div class="metric-val">&lt; 0.6 ms</div>
+              <div class="metric-lbl">字里 InText 40万文件速搜</div>
+            </div>
+            <div class="metric-chip">
+              <div class="metric-val">RSA-2048</div>
+              <div class="metric-lbl">全量自动更新防篡改验签</div>
+            </div>
           </div>
         </div>
 
-        <div class="stack-workbench">
-          <div class="product-list" id="product-list">
-            <article class="product-row is-active" id="swiftclean" data-id="swiftclean" data-series="system" tabindex="0">
-              <div class="product-row__top">
-                <div class="product-row__identity">
-                  <img class="product-row__icon" src="./assets/products/swiftclean-icon.png" width="32" height="32" alt="敏清图标">
-                  <h3>敏清 SwiftClean</h3>
-                </div>
-                <span class="product-row__ver">v8.5.0</span>
-              </div>
-              <p class="product-row__summary">基于开源社区白名单的系统盘安全清理、大目录透视与无损跨盘搬迁工具，单文件仅 689 KB，内置后悔隔离仓与 1 秒免装热升级。</p>
-              <div class="product-row__actions">
-                <a class="key key--primary key--compact" href="./releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe">下载单文件</a>
-                <a class="key key--compact" href="./releases/swiftclean/manual.html" target="_blank" rel="noopener">使用手册</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/swiftclean" target="_blank" rel="noopener">源码仓库</a>
-              </div>
-            </article>
-
-            <article class="product-row" id="inkloom" data-id="inkloom" data-series="ink" tabindex="0">
-              <div class="product-row__top">
-                <div class="product-row__identity">
-                  <img class="product-row__icon" src="./assets/products/inkloom-icon.png" width="32" height="32" alt="墨图图标">
-                  <h3>Inkloom 墨图</h3>
-                </div>
-                <span class="product-row__ver">v4.2.0</span>
-              </div>
-              <p class="product-row__summary">本地 Markdown 双栏聚焦工作台，集成全维双链星图、空间手绘白板、PDF 与 EPUB 框选研读、Karpathy 知识编译及四格式出版。</p>
-              <div class="product-row__actions">
-                <a class="key key--compact" href="https://github.com/Qingyumin/inkloom/releases/latest" target="_blank" rel="noopener">获取发行包</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/inkloom/blob/main/docs/USER-MANUAL.md" target="_blank" rel="noopener">操作指南</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/inkloom" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </article>
-
-            <article class="product-row" id="inklet" data-id="inklet" data-series="ink" tabindex="0">
-              <div class="product-row__top">
-                <div class="product-row__identity">
-                  <img class="product-row__icon" src="./assets/products/inklet-icon.png" width="32" height="32" alt="墨点图标">
-                  <h3>Inklet 墨点</h3>
-                </div>
-                <span class="product-row__ver">v0.11.18</span>
-              </div>
-              <p class="product-row__summary">清透离线的桌面 Markdown 阅读与编辑器，内置正文与标题五类独立字体预设、1920px 宽屏大表渲染与 16 款有声书朗读音色。</p>
-              <div class="product-row__actions">
-                <a class="key key--compact" href="https://github.com/Qingyumin/inklet-windows/releases/latest" target="_blank" rel="noopener">Windows 版</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/inklet-macos" target="_blank" rel="noopener">macOS 版</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">源码仓库</a>
-              </div>
-            </article>
-
-            <article class="product-row" id="intext" data-id="intext" data-series="system" tabindex="0">
-              <div class="product-row__top">
-                <div class="product-row__identity">
-                  <h3>字里 InText</h3>
-                </div>
-                <span class="product-row__ver">v1.2.0</span>
-              </div>
-              <p class="product-row__summary">毫秒级本地文件名拼音速搜与字级正文检索工具，支持系统原生离线图片 OCR、免解压穿透压缩包及 Alt+Space 悬浮速搜窗。</p>
-              <div class="product-row__actions">
-                <a class="key key--compact" href="https://github.com/Qingyumin/intext/releases/latest" target="_blank" rel="noopener">获取便携版</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/intext" target="_blank" rel="noopener">项目主页</a>
-              </div>
-            </article>
-
-            <article class="product-row" id="formagic" data-id="formagic" data-series="studio" tabindex="0">
-              <div class="product-row__top">
-                <div class="product-row__identity">
-                  <img class="product-row__icon" src="./assets/products/formagic-icon.png" width="32" height="32" alt="妙排图标">
-                  <h3>妙排 Formagic</h3>
-                </div>
-                <span class="product-row__ver">v1.1.0</span>
-              </div>
-              <p class="product-row__summary">免配环境的微信公众号深度写作与杂志级全内联排版桌面端，支持 PPT 方案原页提炼、一稿双排小红书卡片与草稿箱直推。</p>
-              <div class="product-row__actions">
-                <a class="key key--compact" href="https://github.com/Qingyumin/formagic/releases/latest" target="_blank" rel="noopener">下载便携版</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/formagic" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </article>
-
-            <article class="product-row" id="figfig" data-id="figfig" data-series="studio" tabindex="0">
-              <div class="product-row__top">
-                <div class="product-row__identity">
-                  <img class="product-row__icon" src="./assets/products/figfig-icon.png" width="32" height="32" alt="FigFig 图标">
-                  <h3>FigFig</h3>
-                </div>
-                <span class="product-row__ver">v1.0.0</span>
-              </div>
-              <p class="product-row__summary">纯本地物理只读的 .fig 与 .deck 极速查看器，支持离线图层尺寸测量、无损 SVG 导出及标准 MCP 2024-11-05 编码桥接。</p>
-              <div class="product-row__actions">
-                <a class="key key--compact" href="https://github.com/Qingyumin/figfig/releases/latest" target="_blank" rel="noopener">查看发行版</a>
-                <a class="key key--compact" href="https://github.com/Qingyumin/figfig" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </article>
+        <!-- Interactive 6-App Dock & 3D Desktop Window Stage -->
+        <div class="stage-wrapper">
+          <div class="stage-dock" role="tablist" aria-label="切换旗舰软件实机演示">
+            <button type="button" class="dock-pill is-active" data-stage="swiftclean" role="tab" aria-selected="true">
+              <img src="./assets/products/swiftclean-icon.png" alt="">
+              <span>敏清 SwiftClean</span>
+            </button>
+            <button type="button" class="dock-pill" data-stage="inkloom" role="tab" aria-selected="false">
+              <img src="./assets/products/inkloom-icon.png" alt="">
+              <span>Inkloom 墨图</span>
+            </button>
+            <button type="button" class="dock-pill" data-stage="inklet" role="tab" aria-selected="false">
+              <img src="./assets/products/inklet-icon.png" alt="">
+              <span>Inklet 墨点</span>
+            </button>
+            <button type="button" class="dock-pill" data-stage="intext" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>字里 InText</span>
+            </button>
+            <button type="button" class="dock-pill" data-stage="formagic" role="tab" aria-selected="false">
+              <img src="./assets/products/formagic-icon.png" alt="">
+              <span>妙排 Formagic</span>
+            </button>
+            <button type="button" class="dock-pill" data-stage="figfig" role="tab" aria-selected="false">
+              <img src="./assets/products/figfig-icon.png" alt="">
+              <span>FigFig</span>
+            </button>
           </div>
 
-          <aside class="preview-dock cut" aria-live="polite">
-            <div class="preview-dock__header">
-              <h3 id="dock-title">敏清 SwiftClean</h3>
-              <span class="mono-val" id="dock-ver">v8.5.0</span>
+          <div class="stage-window" id="stage-window">
+            <div class="window-chrome">
+              <div class="traffic-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="window-address" id="stage-address">qingyumin.github.io/releases/swiftclean/version.json · RSA Verified</div>
+              <div class="ver-pill" id="stage-ver-top">v8.5.0 LATEST</div>
             </div>
-            <figure class="preview-dock__figure" id="dock-figure">
-              <img class="preview-dock__img" id="dock-img" src="./assets/products/swiftclean-screen.png" width="1280" height="800" loading="lazy" alt="当前选中软件的桌面运行画面">
-            </figure>
-            <div class="preview-dock__spec">
-              <div>
-                <div class="spec-pair__label">运行平台</div>
-                <div class="spec-pair__val" id="dock-platform">Windows 10 / 11 x64</div>
+
+            <div class="stage-body">
+              <div class="stage-media" id="stage-media-box">
+                <img id="stage-img" src="./assets/products/swiftclean-screen.png" alt="敏清 SwiftClean v8.5.0 桌面端实机预览">
               </div>
-              <div>
-                <div class="spec-pair__label">交付形态</div>
-                <div class="spec-pair__val" id="dock-footprint">689.0 KB 单文件免安装</div>
-              </div>
-              <div>
-                <div class="spec-pair__label">更新机制</div>
-                <div class="spec-pair__val" id="dock-update">内置多源探针与 RSA 验签热升级</div>
-              </div>
-              <div>
-                <div class="spec-pair__label">开放许可</div>
-                <div class="spec-pair__val" id="dock-license">永久免费，开源白名单共识</div>
+
+              <div class="stage-inspector">
+                <div>
+                  <div class="inspector-badge-row">
+                    <span class="ver-pill" id="stage-ver">v8.5.0</span>
+                    <span class="series-pill" id="stage-series">系统与检索旗舰</span>
+                  </div>
+                  <h2 class="inspector-title" id="stage-title">敏清 SwiftClean</h2>
+                  <p class="inspector-tagline" id="stage-tagline">严格基于开源社区验证白名单清理 C 盘缓存，内置 9 重反向防误删门禁、后悔隔离仓原路归位与 1 秒免装热升级。</p>
+                  <ul class="inspector-highlights" id="stage-bullets">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span>内置 jsDelivr / Cloudflare / GitHub 多源免代理更新探针与顶栏一键升级胶囊</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span>RSA-2048 离线私钥数字签名 + SHA-256 双重核验，1 秒运行态无黑框原地自替换</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span>54/54 隔离靶场全通过，绝不触碰浏览器登录态、聊天记录与系统开机核心文件</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="inspector-meta-box" style="margin-bottom: 14px;">
+                    <div class="meta-line"><span>运行环境</span><span id="stage-platform">Windows 10 / 11 x64</span></div>
+                    <div class="meta-line"><span>交付体积</span><span id="stage-footprint">689.0 KB 单文件免安装</span></div>
+                    <div class="meta-line"><span>热更新策略</span><span id="stage-upmode">RSA-2048 1秒自替换</span></div>
+                  </div>
+                  <div class="inspector-actions">
+                    <a class="btn btn-primary" id="stage-dl" href="./releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe">立即下载最新版</a>
+                    <a class="btn btn-glass btn-sm" id="stage-doc" href="./releases/swiftclean/manual.html" target="_blank" rel="noopener">图文指南</a>
+                    <a class="btn btn-glass btn-sm" id="stage-repo" href="https://github.com/Qingyumin/swiftclean" target="_blank" rel="noopener">GitHub 源码</a>
+                  </div>
+                </div>
               </div>
             </div>
-            <ul class="changelog-list" id="dock-changelog">
-              <li>新增 jsDelivr、Cloudflare 与 GitHub 多源免代理更新探针及顶栏提示胶囊</li>
-              <li>内置离线私钥数字签名（rsa-2048）与哈希（sha-256）双重校验，支持运行态 1 秒自替换</li>
-              <li>新增单系统盘笔记本防假转移自动保护与 54 项隔离靶场自动化门禁</li>
-            </ul>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section-ledger" id="feeds">
+    <div class="laser-divider" aria-hidden="true"></div>
+
+    <!-- Bento Product Matrix -->
+    <section class="section" id="matrix">
       <div class="container">
-        <div class="section-head">
+        <div class="section-header">
           <div>
-            <h2>全产品自动更新源与校验台账</h2>
-            <p class="section-head__desc">每款客户端统一拉取静态签名清单，国内网络优先经由 jsDelivr 全球节点毫秒级直连响应，无需租赁任何云服务器。</p>
+            <div class="section-kicker">PRODUCT ECOSYSTEM</div>
+            <h2 class="section-title">全矩阵原生桌面产品库</h2>
+            <p class="section-desc">每一款工具均配有独立版本源、实机画面与开源仓库，点击任意卡片可展开完整技术架构与版本更新日志。</p>
           </div>
         </div>
 
-        <div class="table-scroll cut">
-          <table class="api-table">
-            <thead>
-              <tr>
-                <th>产品名称</th>
-                <th>当前版本</th>
-                <th>国内免代理自动更新订阅地址</th>
-                <th>SHA-256 完整性指纹</th>
-                <th>操作</th>
-              </tr>
-            </thead>
-            <tbody id="feed-table-body">
-              <tr class="is-highlighted">
-                <td>敏清 SwiftClean</td>
-                <td class="mono-val">8.5.0</td>
-                <td class="mono-val">https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/version.json</td>
-                <td><code>b865c011…29a96f6</code></td>
-                <td><button type="button" class="key key--compact js-copy-feed" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/version.json">复制地址</button></td>
-              </tr>
-              <tr>
-                <td>Inkloom 墨图</td>
-                <td class="mono-val">4.2.0</td>
-                <td class="mono-val">https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inkloom/version.json</td>
-                <td>GitHub Release 托管</td>
-                <td><button type="button" class="key key--compact js-copy-feed" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inkloom/version.json">复制地址</button></td>
-              </tr>
-              <tr>
-                <td>Inklet 墨点</td>
-                <td class="mono-val">0.11.18</td>
-                <td class="mono-val">https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/version.json</td>
-                <td>随包哈希清单核验</td>
-                <td><button type="button" class="key key--compact js-copy-feed" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/version.json">复制地址</button></td>
-              </tr>
-              <tr>
-                <td>字里 InText</td>
-                <td class="mono-val">1.2.0</td>
-                <td class="mono-val">https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/intext/version.json</td>
-                <td><code>fdcc404f…便携包</code></td>
-                <td><button type="button" class="key key--compact js-copy-feed" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/intext/version.json">复制地址</button></td>
-              </tr>
-              <tr>
-                <td>妙排 Formagic</td>
-                <td class="mono-val">1.1.0</td>
-                <td class="mono-val">https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/formagic/version.json</td>
-                <td class="mono-val">GitHub Release 托管</td>
-                <td><button type="button" class="key key--compact js-copy-feed" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/formagic/version.json">复制地址</button></td>
-              </tr>
-              <tr>
-                <td>FigFig</td>
-                <td class="mono-val">1.0.0</td>
-                <td class="mono-val">https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/figfig/version.json</td>
-                <td class="mono-val">GitHub Release 托管</td>
-                <td><button type="button" class="key key--compact js-copy-feed" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/figfig/version.json">复制地址</button></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="toolbar-row">
+          <div class="filter-tabs" role="group" aria-label="按软件系列过滤">
+            <button type="button" class="filter-tab is-active" data-cat="all">全部作品 (6)</button>
+            <button type="button" class="filter-tab" data-cat="ink">Ink 知识与写作 (2)</button>
+            <button type="button" class="filter-tab" data-cat="system">系统与极速检索 (2)</button>
+            <button type="button" class="filter-tab" data-cat="studio">创意排版与设计 (2)</button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="product-search" placeholder="搜索软件名称、Markdown、C盘清理、OCR..." aria-label="搜索软件矩阵">
+          </div>
         </div>
 
-        <div class="graphite-panel">
-          <div class="graphite-panel__bar">
-            <span class="graphite-panel__title">一键同步发版命令与标准更新清单协议</span>
-            <button type="button" class="key key--compact js-copy-feed" data-copy="powershell -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -PushToGitHub">复制发版命令</button>
-          </div>
-          <pre><code><span class="comment"># 在本地打包新版本后，执行单条脚本即可自动计算 SHA-256、离线私钥签名并同步全站与客户端更新源</span>
-<span class="token">powershell</span> -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -PushToGitHub
+        <div class="bento-grid" id="bento-grid">
+          <!-- 1. SwiftClean (Featured 2-col span) -->
+          <article class="bento-card bento-card--featured" data-cat="system" data-id="swiftclean" data-keywords="敏清 swiftclean c盘清理 瘦身 跨盘搬迁 热更新 系统清理">
+            <div class="card-preview" data-open-modal="swiftclean" title="点击查看敏清 SwiftClean 完整产品详情与校验指纹">
+              <img src="./assets/products/swiftclean-screen.png" loading="lazy" alt="敏清 SwiftClean 实机界面">
+            </div>
+            <div>
+              <div class="card-head">
+                <div class="card-app-id">
+                  <img class="card-icon" src="./assets/products/swiftclean-icon.png" alt="">
+                  <div>
+                    <h3 class="card-title">敏清 SwiftClean</h3>
+                    <div class="card-sub">Windows 10/11 原生单文件 · 689.0 KB</div>
+                  </div>
+                </div>
+                <span class="ver-pill" data-ver-badge="swiftclean">v8.5.0</span>
+              </div>
+              <p class="card-desc">严格遵循开源社区验证白名单的系统盘深度瘦身与跨盘无损搬迁工具。内置 9 重反向防误删铁锁、跨盘后悔隔离仓、全盘巨兽雷达与联网 RSA-2048 验签 1 秒自替换热升级。</p>
+              <div class="card-tags">
+                <span class="tech-tag">零依赖 689 KB</span>
+                <span class="tech-tag">9 重防误删铁锁</span>
+                <span class="tech-tag">后悔隔离仓还原</span>
+                <span class="tech-tag">1 秒免装热升级</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="card-foot-links">
+                <a class="btn btn-primary btn-sm" href="./releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe">直接下载 EXE</a>
+                <a class="btn btn-glass btn-sm" href="./releases/swiftclean/manual.html" target="_blank" rel="noopener">图文手册</a>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-modal="swiftclean">版本详情与校验码</button>
+            </div>
+          </article>
 
-<span class="comment">// 客户端启动 1.6 秒后静默只读比对 releases/&lt;id&gt;/version.json，发现高版本即在顶栏点亮升级胶囊</span>
-{
-  <span class="token">"productId"</span>: "swiftclean",
-  <span class="token">"latestVersion"</span>: "8.5.0",
-  <span class="token">"exeUrl"</span>: "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/SwiftClean.exe",
-  <span class="token">"sha256"</span>: "B865C0113BF116FE4F9D875A72465F53E32FF4ACD89F90405CE02026529A96F6",
-  <span class="token">"rsaSignature"</span>: "Nnk0Dl9DvVM68DxgZBF2o3cDC1G8me08JgPTFO3MTIkSp4lHStY2Uv0TGo43..."
-}</code></pre>
+          <!-- 2. Inkloom -->
+          <article class="bento-card" data-cat="ink" data-id="inkloom" data-keywords="inkloom 墨图 markdown 知识库 双链 图谱 白板 pdf epub 笔记">
+            <div class="card-preview" data-open-modal="inkloom">
+              <img src="./assets/products/inkloom-screen.png" loading="lazy" alt="Inkloom 墨图实机界面">
+            </div>
+            <div>
+              <div class="card-head">
+                <div class="card-app-id">
+                  <img class="card-icon" src="./assets/products/inkloom-icon.png" alt="">
+                  <div>
+                    <h3 class="card-title">Inkloom 墨图</h3>
+                    <div class="card-sub">Ink 系列旗舰知识工作台 · MIT 开源</div>
+                  </div>
+                </div>
+                <span class="ver-pill" data-ver-badge="inkloom">v4.2.0</span>
+              </div>
+              <p class="card-desc">以本地纯文本 Markdown 文件夹为唯一数据真源，集成清透双栏写作、全维双链星图寻路、Excalidraw 空间白板、PDF/EPUB 框选研读与 Karpathy 知识编译。</p>
+              <div class="card-tags">
+                <span class="tech-tag">双链知识星图</span>
+                <span class="tech-tag">PDF/EPUB 精读</span>
+                <span class="tech-tag">LLM 知识编译</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="card-foot-links">
+                <a class="btn btn-primary btn-sm" href="https://github.com/Qingyumin/inkloom/releases/latest" target="_blank" rel="noopener">下载发行版</a>
+                <a class="btn btn-glass btn-sm" href="https://github.com/Qingyumin/inkloom" target="_blank" rel="noopener">GitHub</a>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-modal="inkloom">产品详情</button>
+            </div>
+          </article>
+
+          <!-- 3. Inklet -->
+          <article class="bento-card" data-cat="ink" data-id="inklet" data-keywords="inklet 墨点 markdown 编辑器 阅读 排版 有声朗读 macos windows">
+            <div class="card-preview" data-open-modal="inklet">
+              <img src="./assets/products/inklet-screen.png" loading="lazy" alt="Inklet 墨点实机界面">
+            </div>
+            <div>
+              <div class="card-head">
+                <div class="card-app-id">
+                  <img class="card-icon" src="./assets/products/inklet-icon.png" alt="">
+                  <div>
+                    <h3 class="card-title">Inklet 墨点</h3>
+                    <div class="card-sub">Windows &amp; macOS 双端 · MIT 开源</div>
+                  </div>
+                </div>
+                <span class="ver-pill" data-ver-badge="inklet">v0.11.18</span>
+              </div>
+              <p class="card-desc">安静纯粹的离线 Markdown 阅读与书刊级排版桌面编辑器，支持五类内容独立字体预设、1920px 宽屏大表自适应与 16 款有声书朗读音色。</p>
+              <div class="card-tags">
+                <span class="tech-tag">书刊五类字体</span>
+                <span class="tech-tag">有声书 TTS</span>
+                <span class="tech-tag">Win / Mac 双端</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="card-foot-links">
+                <a class="btn btn-primary btn-sm" href="https://github.com/Qingyumin/inklet-windows/releases/latest" target="_blank" rel="noopener">Windows 版</a>
+                <a class="btn btn-glass btn-sm" href="https://github.com/Qingyumin/inklet-macos" target="_blank" rel="noopener">macOS 版</a>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-modal="inklet">产品详情</button>
+            </div>
+          </article>
+
+          <!-- 4. InText -->
+          <article class="bento-card" data-cat="system" data-id="intext" data-keywords="intext 字里 文件搜索 全文检索 everything ocr 压缩包 极速搜索 rust">
+            <div class="card-preview" data-open-modal="intext">
+              <img src="./assets/products/intext-screen.png" loading="lazy" alt="字里 InText 实机界面">
+            </div>
+            <div>
+              <div class="card-head">
+                <div class="card-app-id">
+                  <div class="card-icon-glyph">字</div>
+                  <div>
+                    <h3 class="card-title">字里 InText</h3>
+                    <div class="card-sub">Rust 原生双胶囊检索引擎 · 6.7 MB</div>
+                  </div>
+                </div>
+                <span class="ver-pill" data-ver-badge="intext">v1.2.0</span>
+              </div>
+              <p class="card-desc">左侧毫秒级 NTFS 文件名拼音速搜（&lt; 0.6ms），右侧 HoloSig 字级全文、离线图片 OCR 与免解压 .zip/.7z/.rar 穿透深搜，Alt+Space 秒开悬浮窗。</p>
+              <div class="card-tags">
+                <span class="tech-tag">&lt; 0.6ms 简拼速搜</span>
+                <span class="tech-tag">离线图片 OCR</span>
+                <span class="tech-tag">免解压搜压缩包</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="card-foot-links">
+                <a class="btn btn-primary btn-sm" href="https://github.com/Qingyumin/intext/releases/latest" target="_blank" rel="noopener">获取安装包</a>
+                <a class="btn btn-glass btn-sm" href="https://github.com/Qingyumin/intext" target="_blank" rel="noopener">GitHub</a>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-modal="intext">产品详情</button>
+            </div>
+          </article>
+
+          <!-- 5. Formagic -->
+          <article class="bento-card" data-cat="studio" data-id="formagic" data-keywords="formagic 妙排 微信公众号 排版 小红书 ppt 杂志排版">
+            <div class="card-preview" data-open-modal="formagic">
+              <img src="./assets/products/formagic-screen.png" loading="lazy" alt="妙排 Formagic 实机界面">
+            </div>
+            <div>
+              <div class="card-head">
+                <div class="card-app-id">
+                  <img class="card-icon" src="./assets/products/formagic-icon.png" alt="">
+                  <div>
+                    <h3 class="card-title">妙排 Formagic</h3>
+                    <div class="card-sub">公众号与小红书一稿双排工作台</div>
+                  </div>
+                </div>
+                <span class="ver-pill" data-ver-badge="formagic">v1.1.0</span>
+              </div>
+              <p class="card-desc">免配置 Node/Python 环境，内置杂志级五角色色彩主题引擎、PPT 方案原页提炼、公众号全内联 HTML 渲染与小红书竖版多图卡片导出。</p>
+              <div class="card-tags">
+                <span class="tech-tag">杂志内联 HTML</span>
+                <span class="tech-tag">小红书自动分卡</span>
+                <span class="tech-tag">草稿箱直推</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="card-foot-links">
+                <a class="btn btn-primary btn-sm" href="https://github.com/Qingyumin/formagic/releases/latest" target="_blank" rel="noopener">下载便携版</a>
+                <a class="btn btn-glass btn-sm" href="https://github.com/Qingyumin/formagic" target="_blank" rel="noopener">GitHub</a>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-modal="formagic">产品详情</button>
+            </div>
+          </article>
+
+          <!-- 6. FigFig (Span full or 3-col balanced via schematic visual) -->
+          <article class="bento-card" data-cat="studio" data-id="figfig" data-keywords="figfig figma fig deck 查看器 mcp 设计稿 svg">
+            <div class="card-preview" data-open-modal="figfig">
+              <div class="figfig-schematic">
+                <img src="./assets/products/figfig-icon.png" width="58" height="58" alt="" style="width:58px;height:58px;object-fit:contain;border-radius:14px;">
+                <code>.fig / .deck ➔ Kiwi Binary ➔ SVG + MCP 2024-11-05</code>
+                <span style="font-size:12px;color:#94a3b8;">100% 本地物理只读 · 免登录直连 AI 编码工具</span>
+              </div>
+            </div>
+            <div>
+              <div class="card-head">
+                <div class="card-app-id">
+                  <img class="card-icon" src="./assets/products/figfig-icon.png" alt="">
+                  <div>
+                    <h3 class="card-title">FigFig</h3>
+                    <div class="card-sub">本地只读 .fig 解析器与 MCP 服务</div>
+                  </div>
+                </div>
+                <span class="ver-pill" data-ver-badge="figfig">v1.0.0</span>
+              </div>
+              <p class="card-desc">零云端账号登录，采用系统级只读文件流离线毫秒级解码 .fig / .deck 设计原稿，支持图层测量、SVG 提取与标准 MCP 协议供 AI 读取规格。</p>
+              <div class="card-tags">
+                <span class="tech-tag">Kiwi 离线解码</span>
+                <span class="tech-tag">MCP 2024-11-05</span>
+                <span class="tech-tag">SHA-256 防改保护</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="card-foot-links">
+                <a class="btn btn-primary btn-sm" href="https://github.com/Qingyumin/figfig" target="_blank" rel="noopener">访问仓库</a>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-modal="figfig">产品详情</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section-compare" id="workflow">
+    <div class="laser-divider" aria-hidden="true"></div>
+
+    <!-- Live Auto-Update Network & Cryptographic Console -->
+    <section class="section" id="autoupdate">
       <div class="container">
-        <div class="section-head">
+        <div class="section-header">
           <div>
-            <h2>发布与升级体验前后对照</h2>
+            <div class="section-kicker">ZERO-COST GLOBAL AUTO-UPDATE ENGINE</div>
+            <h2 class="section-title">全自动版本同步与客户端更新提示中枢</h2>
+            <p class="section-desc">无需购买任何云服务器或域名备案：每一次发版自动签发静态 JSON 清单，国内客户端经由 jsDelivr CDN 免代理毫秒级感知新版本并提示用户一键升级。</p>
           </div>
+          <button type="button" class="btn btn-primary" id="btn-probe-live">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>立即实测更新源响应与签名</span>
+          </button>
         </div>
-        <div class="compare-grid">
-          <div class="compare-pane cut">
-            <h3>传统网盘与零散仓库分发</h3>
-            <ul class="compare-rows">
-              <li>多款软件散落不同网盘链接，链接频繁失效或强制要求访客登录扫码才能下载</li>
-              <li>国内家庭宽带裸连 GitHub 经常超时，普通用户不知道作者已经发布了修复版本</li>
-              <li>每次迭代需要人工手动修改网页文案、手动重传压缩包并逐群通知老用户覆盖解压</li>
-            </ul>
+
+        <div class="telemetry-shell">
+          <div class="arch-pipeline">
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 01 · LOCAL SIGNING</div>
+              <div class="pipe-title">一键打包与离线私钥签名</div>
+              <div class="pipe-desc">本地运行 Sync-ProductsAndPublish.ps1，自动计算安装包 SHA-256 并以作者离线私钥生成 RSA-2048 签名。</div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 02 · MULTI-CDN SYNC</div>
+              <div class="pipe-title">三通道全球与国内加速</div>
+              <div class="pipe-desc">推送至 Qingyumin.github.io 后，jsDelivr 全球节点与 Cloudflare Pages 自动同步全部产品的 version.json。</div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 03 · SILENT PROBE</div>
+              <div class="pipe-title">启动 1.6s 静默版本比对</div>
+              <div class="pipe-desc">客户端异步只读拉取清单（零遥测上传、断网静默跳过），发现高版本即在窗口顶栏亮起新版升级胶囊。</div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 04 · ATOMIC SWAP</div>
+              <div class="pipe-title">验签通过后 1 秒原地换新</div>
+              <div class="pipe-desc">敏清客户端自动核验 PE 头、SHA-256 与 RSA-2048 签名，无黑框重命名替换自身并重启至最新版。</div>
+            </div>
           </div>
-          <div class="compare-pane compare-pane--after cut">
-            <h3>Qingyumin 静态签名矩阵直连架构</h3>
-            <ul class="compare-rows">
-              <li>单一官方门户集中陈列全部作品、实机截图与离线图文手册，零服务器年费永久在线</li>
-              <li>内置 jsDelivr、Cloudflare 与 GitHub 三通道自动容灾探针，国内免代理秒级获知新版</li>
-              <li>本地私钥一键生成全站目录与 RSA-2048 签名，客户端核验无误后 1 秒原地无感换新</li>
-            </ul>
+
+          <div class="console-split">
+            <div class="feed-matrix" id="feed-matrix">
+              <div style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:12px;">点击任一产品更新源查看实时签名载荷：</div>
+              <div class="feed-row is-selected" data-feed-id="swiftclean">
+                <div>
+                  <div class="feed-name">敏清 SwiftClean</div>
+                  <div class="feed-url-short">releases/swiftclean/version.json</div>
+                </div>
+                <span class="ver-pill">v8.5.0</span>
+                <span class="latency-badge" data-lat="swiftclean">RSA SIGNED</span>
+                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/version.json">复制源</button>
+              </div>
+
+              <div class="feed-row" data-feed-id="inkloom">
+                <div>
+                  <div class="feed-name">Inkloom 墨图</div>
+                  <div class="feed-url-short">releases/inkloom/version.json</div>
+                </div>
+                <span class="ver-pill">v4.2.0</span>
+                <span class="latency-badge" data-lat="inkloom">CDN READY</span>
+                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inkloom/version.json">复制源</button>
+              </div>
+
+              <div class="feed-row" data-feed-id="inklet">
+                <div>
+                  <div class="feed-name">Inklet 墨点</div>
+                  <div class="feed-url-short">releases/inklet/version.json</div>
+                </div>
+                <span class="ver-pill">v0.11.18</span>
+                <span class="latency-badge" data-lat="inklet">CDN READY</span>
+                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/version.json">复制源</button>
+              </div>
+
+              <div class="feed-row" data-feed-id="intext">
+                <div>
+                  <div class="feed-name">字里 InText</div>
+                  <div class="feed-url-short">releases/intext/version.json</div>
+                </div>
+                <span class="ver-pill">v1.2.0</span>
+                <span class="latency-badge" data-lat="intext">RSA SIGNED</span>
+                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/intext/version.json">复制源</button>
+              </div>
+
+              <div class="feed-row" data-feed-id="formagic">
+                <div>
+                  <div class="feed-name">妙排 Formagic</div>
+                  <div class="feed-url-short">releases/formagic/version.json</div>
+                </div>
+                <span class="ver-pill">v1.1.0</span>
+                <span class="latency-badge" data-lat="formagic">CDN READY</span>
+                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/formagic/version.json">复制源</button>
+              </div>
+
+              <div class="feed-row" data-feed-id="figfig">
+                <div>
+                  <div class="feed-name">FigFig</div>
+                  <div class="feed-url-short">releases/figfig/version.json</div>
+                </div>
+                <span class="ver-pill">v1.0.0</span>
+                <span class="latency-badge" data-lat="figfig">CDN READY</span>
+                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/figfig/version.json">复制源</button>
+              </div>
+            </div>
+
+            <div class="live-terminal">
+              <div>
+                <div class="terminal-head">
+                  <span id="terminal-endpoint-label">GET /releases/swiftclean/version.json</span>
+                  <span style="color:#34d399;" id="terminal-status-code">200 OK · RSA-2048</span>
+                </div>
+                <pre class="terminal-pre" id="terminal-json-view">{
+  "productId": "swiftclean",
+  "name": "敏清 SwiftClean",
+  "latestVersion": "8.5.0",
+  "exeUrl": "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/SwiftClean.exe",
+  "sizeBytes": 705536,
+  "sha256": "B865C0113BF116FE4F9D875A72465F53E32FF4ACD89F90405CE02026529A96F6",
+  "rsaSignature": "Nnk0Dl9DvVM68DxgZBF2o3cDC1G8me08JgPTFO3MTIkSp4lHSt..."
+}</pre>
+              </div>
+              <div style="padding-top:14px;border-top:1px solid rgba(148,163,184,0.14);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:12px;color:#94a3b8;">日常发新版仅需本地执行 1 条同步脚本</span>
+                <button type="button" class="btn btn-glass btn-sm js-copy" style="color:#f8fafc;border-color:rgba(148,163,184,0.28);" data-copy="powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -PushToGitHub">复制一键发版命令</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="letter-footer" id="author">
-    <div class="container letter-grid">
-      <div class="letter-note">
-        <h2>致每一位珍惜本地数据的朋友</h2>
-        <p style="margin-top: var(--space-md);">你好，我是达芬奇Vincent。无论是写下百万字笔记的 Inkloom 墨图、安静排版的 Inklet 墨点，还是替系统盘安全减负的敏清 SwiftClean，我都始终遵循同一个造物原则：把性能留给原生代码，把数据主权完整归还你的本地硬盘。</p>
-        <p>本站全部软件均可免费下载使用，不设会员墙，不上传任何文件隐私。如果你在使用中遇到边界问题或有新工具构想，欢迎随时来信交流。</p>
-        <div class="letter-actions">
-          <a class="key key--primary" href="./releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe">下载敏清 SwiftClean</a>
-          <a class="key" href="https://github.com/Qingyumin/inkloom/releases/latest" target="_blank" rel="noopener">下载 Inkloom 墨图</a>
+  <!-- Studio Footer -->
+  <footer class="site-footer" id="maker">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-title" style="margin-bottom:8px;">
+          <span>QINGYUMIN LABS · 达芬奇Vincent 独立软件工作室</span>
         </div>
-        <div class="letter-sign">
-          <span>作者：达芬奇Vincent</span>
-          <span>微信：<code class="mono-val">seveniear_7</code></span>
-          <span>邮箱：<a href="mailto:vincent_sap@163.com">vincent_sap@163.com</a></span>
-          <span>GitHub：<a href="https://github.com/Qingyumin" target="_blank" rel="noopener">@Qingyumin</a></span>
+        <div style="font-size:13.5px;color:var(--text-muted);max-width:560px;">
+          坚持做干净、克制、零残留、把全部数据留在用户本地硬盘的桌面生产力工具。本站托管于 GitHub Pages 与全球 CDN 静态加速网络。
         </div>
       </div>
 
-      <figure class="hero__stage cut">
-        <img class="hero__screen" src="./assets/products/inkloom-screen.png" width="1280" height="800" loading="lazy" alt="Inkloom 墨图双栏清透写作与右侧知识图谱实机画面">
-        <figcaption class="hero__caption">
-          <span>Inkloom 墨图 v4.2.0 本地知识与创作工作台</span>
-          <span class="mono-val">MIT open source</span>
-        </figcaption>
-      </figure>
+      <div class="footer-contact">
+        <span>作者：<strong>达芬奇Vincent</strong></span>
+        <span>微信：<code>seveniear_7</code></span>
+        <span>邮箱：<a href="mailto:vincent_sap@163.com"><code>vincent_sap@163.com</code></a></span>
+        <span>GitHub：<a href="https://github.com/Qingyumin" target="_blank" rel="noopener"><code>github.com/Qingyumin</code></a></span>
+      </div>
     </div>
   </footer>
 
+  <!-- Interactive Product Detail & Changelog Modal -->
+  <div class="modal-backdrop" id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <h3 id="modal-title" style="margin:0;font-size:24px;">敏清 SwiftClean</h3>
+          <span class="ver-pill" id="modal-ver">v8.5.0</span>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" id="modal-close">关闭窗口 (ESC)</button>
+      </div>
+      <img class="modal-screen" id="modal-img" src="./assets/products/swiftclean-screen.png" alt="产品高清界面预览">
+      <div id="modal-gallery" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;"></div>
+      <p id="modal-summary" style="color:var(--text-secondary);font-size:15px;margin:0 0 18px;"></p>
+      <div style="padding:16px;border-radius:14px;background:rgba(148,163,184,0.07);border:1px solid var(--border-subtle);margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--brand-cyan);">核心版本更新记录与安全规格</div>
+        <ul id="modal-changelog" style="margin:0;padding-left:18px;color:var(--text-muted);font-size:13.5px;display:grid;gap:6px;"></ul>
+        <div id="modal-sha" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:12px;color:var(--text-dim);word-break:break-all;"></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="btn btn-primary" id="modal-dl" href="./releases/swiftclean/SwiftClean.exe">立即下载最新版</a>
+        <a class="btn btn-glass" id="modal-manual" href="./releases/swiftclean/manual.html" target="_blank" rel="noopener">阅读使用手册</a>
+        <a class="btn btn-glass" id="modal-repo" href="https://github.com/Qingyumin" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var bar = document.getElementById('site-bar');
-      var lastY = window.scrollY;
-      window.addEventListener('scroll', function () {
-        var y = window.scrollY;
-        if (y > 180 && y > lastY + 6) {
-          bar.classList.add('is-retracted');
-        } else if (y < lastY - 6 || y <= 120) {
-          bar.classList.remove('is-retracted');
-        }
-        lastY = y;
-      }, { passive: true });
-
-      var fallbackCatalog = {
+      var PRODUCTS = {
         swiftclean: {
-          name: '敏清 SwiftClean', latestVersion: '8.5.0', platform: 'Windows 10 / 11 x64',
-          footprint: '689.0 KB 单文件免安装', autoUpdateMode: '内置多源探针 + RSA-2048 验签 1 秒单文件自替换',
-          license: '永久免费，开源白名单共识', screenshot: './assets/products/swiftclean-screen.png',
+          id: 'swiftclean', name: '敏清 SwiftClean', seriesLabel: '系统与检索旗舰', latestVersion: '8.5.0',
+          platform: 'Windows 10 / 11 x64', footprint: '689.0 KB 单文件免安装', autoUpdateMode: 'RSA-2048 验签 1 秒自替换',
+          screenshot: './assets/products/swiftclean-screen.png',
+          gallery: [
+            { label: '动态实机 · 四大工作区漫游 (GIF)', src: './releases/swiftclean/images/gif_03_workspaces_tour.gif' },
+            { label: '动态实机 · 一键清扫释放 (GIF)', src: './releases/swiftclean/images/gif_01_clean_and_burst.gif' },
+            { label: '主界面高清全貌', src: './assets/products/swiftclean-screen.png' },
+            { label: '全盘巨兽空间雷达', src: './releases/swiftclean/images/07_tab_radar_treemap.png' },
+            { label: '系统文件夹无损跨盘搬迁', src: './releases/swiftclean/images/05_tab_relocate_cards.png' }
+          ],
+          downloadUrl: './releases/swiftclean/SwiftClean.exe', isDirectDownload: true,
+          manualUrl: './releases/swiftclean/manual.html', repoUrl: 'https://github.com/Qingyumin/swiftclean',
+          sha256: 'B865C0113BF116FE4F9D875A72465F53E32FF4ACD89F90405CE02026529A96F6',
+          summary: '严格基于开源社区验证白名单清理 C 盘缓存，内置 9 重反向防误删铁锁、后悔隔离仓原路归位、全盘巨兽透视与系统库软链无损搬迁，客户端仅 689 KB。',
           changelog: [
-            '新增 jsDelivr、Cloudflare 与 GitHub 多源免代理自动更新探针与顶栏提示胶囊',
-            '内置 RSA-2048 数字签名与 SHA-256 校验，支持运行态 1 秒无黑框自替换升级',
-            '新增单 C 盘笔记本跨盘转移保护锁、后台异步释放引擎与 54 项靶场自检'
+            '新增 jsDelivr / Cloudflare / GitHub 多源免代理自动更新探针与顶栏新版提示胶囊',
+            '内置 RSA-2048 数字签名 + SHA-256 双重校验与单文件运行态 1 秒无黑框自替换升级',
+            '新增单 C 盘笔记本跨盘转移保护锁、后台异步释放引擎与 54/54 隔离靶场自检'
           ]
         },
         inkloom: {
-          name: 'Inkloom 墨图', latestVersion: '4.2.0', platform: 'Windows 10 / 11 x64',
-          footprint: '便携免安装，MIT 开源', autoUpdateMode: '统一静态 version.json 清单订阅 + GitHub Releases',
-          license: 'MIT License', screenshot: './assets/products/inkloom-screen.png',
+          id: 'inkloom', name: 'Inkloom 墨图', seriesLabel: 'Ink 知识与写作旗舰', latestVersion: '4.2.0',
+          platform: 'Windows 10 / 11 x64', footprint: '便携免安装 · MIT 开源', autoUpdateMode: 'CDN 静态清单订阅 + GitHub Releases',
+          screenshot: './assets/products/inkloom-screen.png',
+          downloadUrl: 'https://github.com/Qingyumin/inkloom/releases/latest', isDirectDownload: false,
+          manualUrl: 'https://github.com/Qingyumin/inkloom/blob/main/docs/USER-MANUAL.md', repoUrl: 'https://github.com/Qingyumin/inkloom',
+          sha256: 'GitHub Releases 官方构建分发',
+          summary: '一念落笔，万象成图。以本地纯文本 Markdown 文件夹为唯一数据真源，融合清透双栏书卷写作、全维双链星图寻路、Excalidraw 空间白板、PDF/EPUB 框选精读与 Karpathy 知识编译。',
           changelog: [
-            '清透双栏书卷写作舞台，支持 CM6 源码栏双链预览、SVG 思维导图与离线金句卡',
+            '清透双栏书卷写作舞台，支持 CM6 源码栏双链预览、SVG 思维导图与四版式离线金句卡',
             '内置万象知识星图双向 BFS 寻路、多维属性数据库看板与 Obsidian .canvas 互通白板',
-            '支持 OneNote 离线高保真迁入、Windows 原生 OCR 知识编译与四格式出版'
+            '支持 OneNote 离线高保真迁入、Windows 原生 OCR 知识编译与 EPUB/DOCX/PDF 出版'
           ]
         },
         inklet: {
-          name: 'Inklet 墨点', latestVersion: '0.11.18', platform: 'Windows x64 / macOS',
-          footprint: '轻量便携包，MIT 开源', autoUpdateMode: '统一静态 version.json 订阅（Windows & macOS）',
-          license: 'MIT / Apache-2.0', screenshot: './assets/products/inklet-screen.png',
+          id: 'inklet', name: 'Inklet 墨点', seriesLabel: 'Ink 知识与写作系列', latestVersion: '0.11.18',
+          platform: 'Windows x64 / macOS', footprint: 'WebView2 轻量便携包 · MIT', autoUpdateMode: 'Windows & macOS 双端同步更新源',
+          screenshot: './assets/products/inklet-screen.png',
+          downloadUrl: 'https://github.com/Qingyumin/inklet-windows/releases/latest', isDirectDownload: false,
+          manualUrl: 'https://github.com/Qingyumin/inklet-windows/blob/main/QUICKSTART.md', repoUrl: 'https://github.com/Qingyumin/inklet-windows',
+          sha256: '随发行包附带 SHA256SUMS 校验清单',
+          summary: '安静纯粹的本地离线 Markdown 阅读、书刊级排版与有声朗读桌面编辑器，提供五类内容独立字体预设与 16 款有声书朗读音色。',
           changelog: [
-            '升级三段式视图切换胶囊、书刊级 H1 至 H4 排版阶梯与目录章节即时过滤折叠树',
+            '升级三段式视图切换胶囊、书刊级 H1~H4 排版阶梯与目录章节即时过滤折叠树',
             '新增五类内容独立字体配置、四套书刊字体预设与右上角非挤压悬浮查找栏',
             '同步维护 Windows 端 (inklet-windows) 与 macOS 端 (inklet-macos) 离线仓库'
           ]
         },
         intext: {
-          name: '字里 InText', latestVersion: '1.2.0', platform: 'Windows 10 / 11 x64',
-          footprint: '6.7 MB 原生 Rust 便携版', autoUpdateMode: '统一静态 version.json 清单订阅',
-          license: '免费桌面工具', screenshot: './assets/products/intext-screen.png',
+          id: 'intext', name: '字里 InText', seriesLabel: '系统与极速检索', latestVersion: '1.2.0',
+          platform: 'Windows 10 / 11 x64', footprint: '6.7 MB 原生 Rust 便携版', autoUpdateMode: 'CDN 静态签名清单订阅',
+          screenshot: './assets/products/intext-screen.png',
+          downloadUrl: 'https://github.com/Qingyumin/intext/releases/latest', isDirectDownload: false,
+          manualUrl: 'https://github.com/Qingyumin/intext#readme', repoUrl: 'https://github.com/Qingyumin/intext',
+          sha256: 'FDCC404F (Portable 便携发行包指纹核验)',
+          summary: '双胶囊独立直达：左侧基于 NTFS/USN 的毫秒级文件名拼音速搜（< 0.6ms），右侧基于 HoloSig 转置块签名的字级正文、离线图片 OCR 与免解压压缩包深搜。',
           changelog: [
-            '双引擎物理分舱：NTFS 文件名零膨胀简拼速搜与 HoloSig 字级全文毫秒级召回',
-            '支持零依赖原生 Markdown 渲染与代码双模高亮预览，双击折叠行自动展开详情',
-            '直连 Windows 原生离线 OCR 与免解压压缩包流式全文检索'
+            '双引擎物理分舱：NTFS 文件名零膨胀简拼速搜 + HoloSig 字级全文毫秒级精准召回',
+            '支持零依赖原生 Markdown [渲染 | 代码] 双模高亮预览与折叠态双击自动展开详情',
+            '直连 Windows 原生离线 OCR 与免解压压缩包流式全文检索，零第三方模型膨胀'
           ]
         },
         formagic: {
-          name: '妙排 Formagic', latestVersion: '1.1.0', platform: 'Windows 10 / 11 x64',
-          footprint: '便携客户端，MIT 开源', autoUpdateMode: '统一静态 version.json 订阅 + GitHub Releases',
-          license: 'MIT License', screenshot: './assets/products/formagic-screen.png',
+          id: 'formagic', name: '妙排 Formagic', seriesLabel: '创意排版与设计', latestVersion: '1.1.0',
+          platform: 'Windows 10 / 11 x64', footprint: '单目录便携客户端 · MIT', autoUpdateMode: 'CDN 静态清单订阅 + GitHub Releases',
+          screenshot: './assets/products/formagic-screen.png',
+          downloadUrl: 'https://github.com/Qingyumin/formagic/releases/latest', isDirectDownload: false,
+          manualUrl: 'https://github.com/Qingyumin/formagic/blob/main/docs/USER-MANUAL.md', repoUrl: 'https://github.com/Qingyumin/formagic',
+          sha256: 'GitHub Releases 官方构建分发',
+          summary: '一稿成章，落笔成排。免配置 Node/Python 环境，支持微信公众号杂志级全内联 HTML 渲染、PPT 方案原页提炼、一稿双排小红书卡片与草稿箱直推。',
           changelog: [
-            '支持 Markdown 一键渲染为微信公众号零样式丢失的全内联杂志级 HTML',
-            '内置 PPT 与 PDF 方案原页提炼及小红书竖版多图卡片自动分页导出',
-            '免配 Node 与 Python 环境，双击 Formagic.exe 即可开箱创作'
+            '支持 Markdown 一键渲染为微信公众号零外部样式丢失的全内联杂志级 HTML',
+            '内置 PPT/PDF 方案原页提炼与一稿双排小红书竖版多图卡片自动分页导出',
+            '免环境配置桌面便携包，双击 Formagic.exe 即可本地离线排版创作'
           ]
         },
         figfig: {
-          name: 'FigFig', latestVersion: '1.0.0', platform: 'Windows 10 / 11 x64',
-          footprint: '只读解析器 + MCP 服务', autoUpdateMode: '统一静态 version.json 订阅 + GitHub Releases',
-          license: 'MIT License', screenshot: './assets/products/swiftclean-screen.png',
+          id: 'figfig', name: 'FigFig', seriesLabel: '创意排版与设计', latestVersion: '1.0.0',
+          platform: 'Windows 10 / 11 x64', footprint: '本地只读解析器 + MCP 服务', autoUpdateMode: 'CDN 静态清单订阅 + GitHub Releases',
+          screenshot: './assets/products/figfig-icon.png',
+          downloadUrl: 'https://github.com/Qingyumin/figfig', isDirectDownload: false,
+          manualUrl: 'https://github.com/Qingyumin/figfig#readme', repoUrl: 'https://github.com/Qingyumin/figfig',
+          sha256: '只读流与原稿 SHA-256 防改核验',
+          summary: '零云端登录的本地 .fig / .deck 极速只读查看器与标准 MCP 2024-11-05 桥接服务，离线解码 Kiwi 二进制画布并供 AI 编码助手读取设计规格。',
           changelog: [
-            '纯本地 Kiwi 二进制解码与实例作用域 SVG 合成预览，100% 物理只读保护设计原稿',
-            '内置标准 MCP 2024-11-05 服务，供 VS Code Copilot、Claude 与 Cursor 读取规格',
-            '支持离线一键导出矢量 SVG、高清 PNG 与原尺寸标注 HTML'
+            '纯本地 Kiwi 二进制解码与实例作用域 SVG 合成预览，100% 物理只读不改源设计稿',
+            '内置标准 MCP 2024-11-05 Stdio 服务，供 VS Code Copilot / Claude / Cursor 读取图层规格',
+            '支持离线一键导出矢量 SVG、高清倍图 PNG 与原尺寸离线 HTML 标注页'
           ]
         }
       };
 
-      function selectProduct(id) {
-        var item = fallbackCatalog[id];
-        if (!item) return;
-        document.querySelectorAll('.product-row').forEach(function (r) {
-          r.classList.toggle('is-active', r.getAttribute('data-id') === id);
+      // Theme Switcher
+      var themeBtn = document.getElementById('theme-toggle');
+      themeBtn.addEventListener('click', function () {
+        var html = document.documentElement;
+        var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+      });
+
+      // Mouse-tracking radial spotlight on Bento cards
+      document.querySelectorAll('.bento-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
         });
-        document.getElementById('dock-title').textContent = item.name;
-        document.getElementById('dock-ver').textContent = 'v' + item.latestVersion;
-        document.getElementById('dock-platform').textContent = item.platform;
-        document.getElementById('dock-footprint').textContent = item.footprint;
-        document.getElementById('dock-update').textContent = item.autoUpdateMode;
-        document.getElementById('dock-license').textContent = item.license;
-        var img = document.getElementById('dock-img');
-        if (item.screenshot) {
-          img.src = item.screenshot;
-          img.alt = item.name + ' 桌面端界面预览';
-        }
-        var ul = document.getElementById('dock-changelog');
+      });
+
+      // Hero Stage Switcher
+      function setStage(id) {
+        var p = PRODUCTS[id];
+        if (!p) return;
+        document.querySelectorAll('.dock-pill').forEach(function (b) {
+          var act = b.getAttribute('data-stage') === id;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        document.getElementById('stage-address').textContent = 'qingyumin.github.io/releases/' + p.id + '/version.json · RSA & CDN Synced';
+        document.getElementById('stage-ver-top').textContent = 'v' + p.latestVersion + ' LATEST';
+        document.getElementById('stage-ver').textContent = 'v' + p.latestVersion;
+        document.getElementById('stage-series').textContent = p.seriesLabel;
+        document.getElementById('stage-title').textContent = p.name;
+        document.getElementById('stage-tagline').textContent = p.summary;
+        document.getElementById('stage-platform').textContent = p.platform;
+        document.getElementById('stage-footprint').textContent = p.footprint;
+        document.getElementById('stage-upmode').textContent = p.autoUpdateMode;
+
+        var img = document.getElementById('stage-img');
+        img.style.opacity = '0.35';
+        setTimeout(function () {
+          img.src = p.screenshot;
+          img.alt = p.name + ' 实机运行界面';
+          img.style.opacity = '1';
+        }, 90);
+
+        var ul = document.getElementById('stage-bullets');
         ul.innerHTML = '';
-        (item.changelog || []).forEach(function (line) {
+        (p.changelog || []).forEach(function (item) {
+          var li = document.createElement('li');
+          li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span></span>';
+          li.querySelector('span').textContent = item;
+          ul.appendChild(li);
+        });
+
+        var dl = document.getElementById('stage-dl');
+        dl.href = p.downloadUrl;
+        if (p.isDirectDownload) {
+          dl.setAttribute('download', 'SwiftClean.exe');
+          dl.removeAttribute('target');
+        } else {
+          dl.removeAttribute('download');
+          dl.setAttribute('target', '_blank');
+        }
+        document.getElementById('stage-doc').href = p.manualUrl;
+        document.getElementById('stage-repo').href = p.repoUrl;
+      }
+
+      document.querySelectorAll('.dock-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setStage(btn.getAttribute('data-stage'));
+        });
+      });
+
+      // Category Filter + Search
+      var currentCat = 'all';
+      var searchInput = document.getElementById('product-search');
+
+      function filterBento() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        document.querySelectorAll('.bento-card').forEach(function (card) {
+          var catOk = currentCat === 'all' || card.getAttribute('data-cat') === currentCat;
+          var text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+          var qOk = !q || text.indexOf(q) !== -1;
+          card.hidden = !(catOk && qOk);
+        });
+      }
+
+      document.querySelectorAll('.filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentCat = tab.getAttribute('data-cat');
+          document.querySelectorAll('.filter-tab').forEach(function (t) {
+            t.classList.toggle('is-active', t === tab);
+          });
+          filterBento();
+        });
+      });
+      searchInput.addEventListener('input', filterBento);
+
+      // Modal Detail Inspector
+      var modal = document.getElementById('product-modal');
+      function openModal(id) {
+        var p = PRODUCTS[id];
+        if (!p) return;
+        document.getElementById('modal-title').textContent = p.name;
+        document.getElementById('modal-ver').textContent = 'v' + p.latestVersion;
+        var modalImg = document.getElementById('modal-img');
+        modalImg.src = p.screenshot;
+        var gal = document.getElementById('modal-gallery');
+        gal.innerHTML = '';
+        if (Array.isArray(p.gallery) && p.gallery.length > 0) {
+          p.gallery.forEach(function (g, idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-glass btn-sm';
+            b.textContent = g.label;
+            if (idx === 2) b.style.borderColor = 'var(--brand-cyan)';
+            b.addEventListener('click', function () {
+              modalImg.src = g.src;
+            });
+            gal.appendChild(b);
+          });
+        }
+        document.getElementById('modal-summary').textContent = p.summary;
+        document.getElementById('modal-sha').textContent = '校验信息 / SHA-256：' + (p.sha256 || 'GitHub Release 官方构建');
+        var ul = document.getElementById('modal-changelog');
+        ul.innerHTML = '';
+        (p.changelog || []).forEach(function (line) {
           var li = document.createElement('li');
           li.textContent = line;
           ul.appendChild(li);
         });
+        document.getElementById('modal-dl').href = p.downloadUrl;
+        document.getElementById('modal-manual').href = p.manualUrl;
+        document.getElementById('modal-repo').href = p.repoUrl;
+        modal.hidden = false;
       }
 
-      document.querySelectorAll('.product-row').forEach(function (row) {
-        row.addEventListener('click', function (e) {
-          if (e.target.closest('a')) return;
-          selectProduct(row.getAttribute('data-id'));
-        });
-        row.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            if (document.activeElement.tagName === 'A') return;
-            e.preventDefault();
-            selectProduct(row.getAttribute('data-id'));
-          }
+      document.querySelectorAll('[data-open-modal]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openModal(el.getAttribute('data-open-modal'));
         });
       });
+      document.getElementById('modal-close').addEventListener('click', function () { modal.hidden = true; });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
 
-      document.querySelectorAll('[data-filter]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var f = btn.getAttribute('data-filter');
-          document.querySelectorAll('[data-filter]').forEach(function (b) {
-            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-          });
-          var firstVisible = null;
-          document.querySelectorAll('.product-row').forEach(function (row) {
-            var match = (f === 'all' || row.getAttribute('data-series') === f);
-            row.hidden = !match;
-            if (match && !firstVisible) firstVisible = row.getAttribute('data-id');
-          });
-          if (firstVisible) selectProduct(firstVisible);
-        });
-      });
-
-      document.querySelectorAll('.js-copy-feed').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var text = btn.getAttribute('data-copy');
-          var orig = btn.textContent;
+      // Copy buttons
+      document.querySelectorAll('.js-copy').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var val = btn.getAttribute('data-copy');
+          var old = btn.textContent;
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              btn.textContent = '已复制';
-              setTimeout(function () { btn.textContent = orig; }, 1400);
+            navigator.clipboard.writeText(val).then(function () {
+              btn.textContent = '已复制 ✓';
+              setTimeout(function () { btn.textContent = old; }, 1400);
             });
           }
         });
       });
 
-      fetch('./releases/catalog.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
-        if (!data || !Array.isArray(data.products)) return;
-        var countEl = document.getElementById('hero-product-count');
-        if (countEl) countEl.textContent = String(data.products.length);
-        data.products.forEach(function (p) {
-          fallbackCatalog[p.id] = {
-            name: p.name,
-            latestVersion: p.latestVersion,
-            platform: p.platform,
-            footprint: p.footprint,
-            autoUpdateMode: p.autoUpdateMode,
-            license: p.license,
-            screenshot: p.screenshot || './assets/products/swiftclean-screen.png',
-            changelog: p.changelog || []
-          };
-          var row = document.querySelector('.product-row[data-id="' + p.id + '"] .product-row__ver');
-          if (row) row.textContent = 'v' + p.latestVersion;
+      // Feed Matrix Inspector & Real Latency Probe
+      function inspectFeed(id) {
+        document.querySelectorAll('.feed-row').forEach(function (r) {
+          r.classList.toggle('is-selected', r.getAttribute('data-feed-id') === id);
+        });
+        var t0 = performance.now();
+        document.getElementById('terminal-endpoint-label').textContent = 'GET /releases/' + id + '/version.json';
+        fetch('./releases/' + id + '/version.json?t=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (json) {
+            var ms = Math.max(1, Math.round(performance.now() - t0));
+            if (json) {
+              document.getElementById('terminal-status-code').textContent = '200 OK · ' + ms + ' ms';
+              document.getElementById('terminal-json-view').textContent = JSON.stringify(json, null, 2);
+              var badge = document.querySelector('[data-lat="' + id + '"]');
+              if (badge) badge.textContent = ms + ' ms · OK';
+            }
+          }).catch(function () {
+            var p = PRODUCTS[id];
+            if (p) {
+              document.getElementById('terminal-json-view').textContent = JSON.stringify({
+                productId: p.id, name: p.name, latestVersion: p.latestVersion, sha256: p.sha256, changelog: p.changelog
+              }, null, 2);
+            }
+          });
+      }
+
+      document.querySelectorAll('.feed-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          inspectFeed(row.getAttribute('data-feed-id'));
+        });
+      });
+
+      document.getElementById('btn-probe-live').addEventListener('click', function () {
+        var ids = ['swiftclean', 'inkloom', 'inklet', 'intext', 'formagic', 'figfig'];
+        ids.forEach(function (id, idx) {
+          setTimeout(function () { inspectFeed(id); }, idx * 110);
+        });
+      });
+
+      // Live catalog auto-sync (automatically updates versions or future added products)
+      fetch('./releases/catalog.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (cat) {
+        if (!cat || !Array.isArray(cat.products)) return;
+        document.getElementById('stat-app-count').textContent = cat.products.length + ' 款';
+        cat.products.forEach(function (item) {
+          if (PRODUCTS[item.id]) {
+            PRODUCTS[item.id].latestVersion = item.latestVersion;
+            PRODUCTS[item.id].changelog = item.changelog || PRODUCTS[item.id].changelog;
+          }
+          var badge = document.querySelector('[data-ver-badge="' + item.id + '"]');
+          if (badge) badge.textContent = 'v' + item.latestVersion;
         });
       }).catch(function () {});
 
-      // Cobalt 8x16 cell generated ASCII stream field (respects prefers-reduced-motion)
-      var canvas = document.getElementById('cobalt-field');
-      if (canvas && canvas.getContext) {
-        var ctx = canvas.getContext('2d');
-        var chars = ['.', ':', '-', '=', '+', '*', '#'];
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var styles = getComputedStyle(document.documentElement);
-        var palette = [
-          styles.getPropertyValue('--color-glyph-1').trim() || '#dce3f0',
-          styles.getPropertyValue('--color-glyph-2').trim() || '#c2d0ea',
-          styles.getPropertyValue('--color-glyph-3').trim() || '#93b0e8',
-          styles.getPropertyValue('--color-glyph-4').trim() || '#5d8be0'
-        ];
-        var t = 0;
-        function drawField() {
-          var rect = canvas.parentElement.getBoundingClientRect();
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          var w = Math.floor(rect.width);
-          var h = Math.floor(rect.height);
-          if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          }
-          ctx.clearRect(0, 0, w, h);
-          ctx.font = '12px "JetBrains Mono", monospace';
-          var cols = Math.ceil(w / 16);
-          var rows = Math.ceil(h / 20);
-          for (var r = 0; r < rows; r++) {
-            for (var c = 0; c < cols; c++) {
-              var nx = c / cols;
-              if (nx < 0.44) continue; // keep text column calm & legible
-              var wave = Math.sin(c * 0.24 - t * 0.8 + r * 0.19) * 0.5 + 0.5;
-              if (wave < 0.42) continue;
-              var idx = Math.min(chars.length - 1, Math.floor(wave * chars.length));
-              var pIdx = Math.min(palette.length - 1, Math.floor(wave * palette.length));
-              ctx.fillStyle = palette[pIdx];
-              ctx.fillText(chars[idx], c * 16, r * 20 + 14);
+      // Interactive 3D perspective subtle tilt on flagship stage window
+      var stageWin = document.getElementById('stage-window');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (stageWin && !reducedMotion) {
+        stageWin.addEventListener('mousemove', function (e) {
+          var r = stageWin.getBoundingClientRect();
+          var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          stageWin.style.transform = 'rotateY(' + (nx * 2.2).toFixed(2) + 'deg) rotateX(' + (-ny * 1.8).toFixed(2) + 'deg)';
+        });
+        stageWin.addEventListener('mouseleave', function () {
+          stageWin.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 60fps Cyber Neural Constellation Canvas
+      var cvs = document.getElementById('cyber-canvas');
+      if (cvs && cvs.getContext && !reducedMotion) {
+        var ctx = cvs.getContext('2d');
+        var nodes = [];
+        var mouse = { x: -9999, y: -9999 };
+        function resizeCanvas() {
+          cvs.width = window.innerWidth;
+          cvs.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+        for (var i = 0; i < 52; i++) {
+          nodes.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vx: (Math.random() - 0.5) * 0.36,
+            vy: (Math.random() - 0.5) * 0.36,
+            r: Math.random() * 1.6 + 0.8
+          });
+        }
+        function tick() {
+          if (!document.hidden) {
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            for (var i = 0; i < nodes.length; i++) {
+              var a = nodes[i];
+              a.x += a.vx; a.y += a.vy;
+              if (a.x < 0 || a.x > cvs.width) a.vx *= -1;
+              if (a.y < 0 || a.y > cvs.height) a.vy *= -1;
+              ctx.beginPath();
+              ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+              ctx.fill();
+              for (var j = i + 1; j < nodes.length; j++) {
+                var b = nodes[j];
+                var dx = a.x - b.x, dy = a.y - b.y;
+                var d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 135) {
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - d / 135) * 0.16).toFixed(3) + ')';
+                  ctx.lineWidth = 1;
+                  ctx.stroke();
+                }
+              }
+              var mdx = a.x - mouse.x, mdy = a.y - mouse.y;
+              var md = Math.sqrt(mdx * mdx + mdy * mdy);
+              if (md < 180) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = 'rgba(34, 211, 238, ' + ((1 - md / 180) * 0.32).toFixed(3) + ')';
+                ctx.stroke();
+              }
             }
           }
+          requestAnimationFrame(tick);
         }
-        drawField();
-        window.addEventListener('resize', drawField);
-        if (!reduced) {
-          setInterval(function () {
-            if (document.hidden) return;
-            t += 0.12;
-            drawField();
-          }, 120);
-        }
+        requestAnimationFrame(tick);
       }
     })();
   </script>
