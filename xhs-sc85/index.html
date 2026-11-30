@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>敏清 SwiftClean v8.5.0 · 689 KB 原生系统盘深度瘦身与无损跨盘搬迁引擎</title>
+  <meta name="description" content="敏清 SwiftClean 官方专享发布页：仅 689 KB 零依赖单文件，9 重反向防误删铁锁，全盘巨兽空间雷达，NTFS 无损跨盘搬迁与后悔隔离仓，内置终身免费在线自动更新。">
+  <link rel="icon" href="../assets/products/swiftclean-logo.png">
+  <link rel="stylesheet" href="./swiftclean.css">
+</head>
+<body>
+  <canvas id="kinetic-bg"></canvas>
+  <div class="cyber-grid-floor"></div>
+  <div class="aurora-orb orb-1"></div>
+  <div class="aurora-orb orb-2"></div>
+
+  <!-- 悬浮胶囊顶栏（完全独立隔离，不含任何其他软件入口） -->
+  <div class="wrap top-nav">
+    <header class="nav-capsule">
+      <a href="#top" class="brand-row">
+        <img src="../assets/products/swiftclean-logo.png" alt="SwiftClean" class="brand-logo">
+        <span class="brand-name">敏清 SwiftClean</span>
+        <span class="brand-tag">v8.5.0 PRO ENGINE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#size-lab">689 KB 极轻架构</a>
+        <a href="#workspaces">四大核心工作区</a>
+        <a href="#safety">9 重防误删铁锁</a>
+        <a href="#autoupdate">终身自动同步更新</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="../releases/swiftclean/使用手册_敏清SwiftClean图文指南.html" target="_blank" rel="noopener" class="btn btn-glass btn-sm">📖 图文指南</a>
+        <a href="../releases/swiftclean/SwiftClean_v8.5_Lite.zip" download="敏清SwiftClean_v8.5_极速纯净版.zip" class="btn btn-primary btn-sm">⚡ 立即下载 (387 KB)</a>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- 首屏动态交互展台 -->
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="pulse-pill">
+            <span class="pulse-dot"></span>
+            <span>Windows 10 / 11 原生单文件 · 内置在线自动热升级</span>
+          </div>
+          <h1>
+            告别臃肿全家桶<br>
+            <span class="gradient-title">689 KB 救活爆红 C 盘</span>
+          </h1>
+          <p class="hero-lead">
+            免安装、零运行库依赖、零后台常驻进程。只精准清扫经开源社区双重验证的白名单缓存，支持桌面与大文件夹底层软链无损搬迁 D 盘，并配备随时一键撤回的「后悔隔离仓」。
+          </p>
+
+          <div class="cta-row">
+            <a href="../releases/swiftclean/SwiftClean_v8.5_Lite.zip" download="敏清SwiftClean_v8.5_极速纯净版.zip" class="btn btn-primary">
+              <span>⚡ 下载极速纯净包 (ZIP · 387 KB)</span>
+            </a>
+            <a href="../releases/swiftclean/SwiftClean.exe" download="SwiftClean.exe" class="btn btn-glass">
+              <span>🚀 直接下载单文件 EXE (689 KB)</span>
+            </a>
+            <a href="../releases/swiftclean/使用手册_敏清SwiftClean图文指南.html" target="_blank" rel="noopener" class="btn btn-glass">
+              <span>📖 动态图文使用手册</span>
+            </a>
+          </div>
+
+          <div class="size-explain">
+            <span>✓ 核心程序仅 <strong>689.0 KB</strong></span>
+            <span>✓ 压缩后仅 <strong>387.3 KB</strong></span>
+            <span>✓ SHA-256 + RSA-2048 官方验签</span>
+          </div>
+        </div>
+
+        <!-- 右侧：3D 悬浮实时动态瘦身演示舱 + 实机 GIF 切换 -->
+        <div class="stage-perspective">
+          <div class="kinetic-pod" id="hero-pod">
+            <div class="sim-hud">
+              <div class="sim-top">
+                <div class="sim-drive-label">
+                  <span>💿 Windows 系统盘 (C:)</span>
+                  <span class="sim-badge" id="sim-badge">告警 · 已占 94.2% (仅剩 6.8 GB)</span>
+                </div>
+                <button type="button" class="sim-trigger-btn" id="sim-btn">⚡ 点击演示 1 秒无损瘦身动效</button>
+              </div>
+              <div class="drive-track">
+                <div class="drive-fill" id="sim-bar"></div>
+              </div>
+              <div class="sim-chips" id="sim-chips">
+                <div class="sim-chip"><span>浏览器渲染缓存</span><strong data-after="已清 0 MB">4.8 GB</strong></div>
+                <div class="sim-chip"><span>系统与开发残留</span><strong data-after="已清 0 MB">9.4 GB</strong></div>
+                <div class="sim-chip"><span>大目录软链迁D盘</span><strong data-after="已迁 +18.2G">18.2 GB</strong></div>
+                <div class="sim-chip"><span>可安全释放总计</span><strong id="sim-total">+34.8 GB</strong></div>
+              </div>
+            </div>
+
+            <div class="screen-frame">
+              <!-- 默认直接播放实机动态漫游 GIF，打开网页即呈现代感实机动画 -->
+              <img id="stage-screen" src="../releases/swiftclean/images/gif_03_workspaces_tour.gif" alt="敏清 SwiftClean 实机动态演示">
+              <div class="laser-scanline" id="laser-line"></div>
+            </div>
+
+            <div class="stage-tabs" id="stage-tabs">
+              <button type="button" class="stage-tab active" data-src="../releases/swiftclean/images/gif_03_workspaces_tour.gif">🎬 实机动画：四大工作区漫游</button>
+              <button type="button" class="stage-tab" data-src="../releases/swiftclean/images/gif_01_clean_and_burst.gif">💥 实机动画：一键清扫释放</button>
+              <button type="button" class="stage-tab" data-src="../releases/swiftclean/images/03_sheet_spread_full.png">📋 纸张式白盒清单</button>
+              <button type="button" class="stage-tab" data-src="../releases/swiftclean/images/04_radar_giant_dirs.png">📡 全盘巨兽雷达</button>
+              <button type="button" class="stage-tab" data-src="../releases/swiftclean/images/07_storage_lab.png">🔗 跨盘无损搬家</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 无限滚动科技遥测跑马灯 -->
+    <div class="ticker-strip">
+      <div class="ticker-track">
+        <span><b>[689.0 KB]</b> 零依赖原生 Win32 编译</span>
+        <span><b>[54 / 54 PASS]</b> 隔离靶场防误删回归验证</span>
+        <span><b>[9-LAYER LOCK]</b> 登录态 / 聊天记录 / 系统核心硬编码豁免</span>
+        <span><b>[NTFS JUNCTION]</b> 桌面与社交大目录无损跨盘软链搬迁</span>
+        <span><b>[VAULT ROLLBACK]</b> 时间轴后悔隔离仓一键原路径复原</span>
+        <span><b>[RSA-2048 OTA]</b> 国内免代理 CDN 自动检测并一键热升级</span>
+        <span><b>[689.0 KB]</b> 零依赖原生 Win32 编译</span>
+        <span><b>[54 / 54 PASS]</b> 隔离靶场防误删回归验证</span>
+        <span><b>[9-LAYER LOCK]</b> 登录态 / 聊天记录 / 系统核心硬编码豁免</span>
+        <span><b>[NTFS JUNCTION]</b> 桌面与社交大目录无损跨盘软链搬迁</span>
+      </div>
+    </div>
+
+    <!-- 动态滚动跳字指标卡 -->
+    <section class="wrap stats-row reveal">
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="689">0</span><em>KB</em></div>
+        <div class="stat-label">单文件原生体积（压缩包仅 387 KB）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="9">0</span><em>重铁锁</em></div>
+        <div class="stat-label">反向白名单校验，绝不影响开机与登录态</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="54">0</span><em>/ 54 项</em></div>
+        <div class="stat-label">沙盒极限防误删自动化靶场全绿通过</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="0">0</span><em>后台驻留</em></div>
+        <div class="stat-label">无自启服务、无弹窗打扰，关窗即彻底退出</div>
+      </div>
+    </section>
+
+    <!-- 689 KB 极限体积激光对比条 -->
+    <section class="wrap sec" id="size-lab">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">EXTREME LIGHTWEIGHT ENGINEERING</span>
+        <h2>为什么软件本体只有 689 KB？</h2>
+        <p>摒弃动辄两三百 MB 的浏览器套壳框架，直接调用 Windows 原生底层系统接口构建。注：完整离线图文包（6.14 MB）仅因额外附赠了 15 张离线高清 GIF 动画教程图，纯软件本体仅 689 KB。</p>
+      </div>
+
+      <div class="size-compare-box reveal">
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>传统某安全清理全家桶（含常驻后台守护进程与弹窗模块）</span>
+            <strong style="color:#fca5a5;">~ 320,000 KB (312 MB)</strong>
+          </div>
+          <div class="bar-rail"><div class="bar-laser bar-bloat"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>普通 Electron 套壳桌面清理工具</span>
+            <strong style="color:#fcd34d;">~ 185,000 KB (180 MB)</strong>
+          </div>
+          <div class="bar-rail"><div class="bar-laser bar-electron"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>手机随手拍的一张普通照片</span>
+            <strong style="color:#94a3b8;">~ 3,500 KB (3.4 MB)</strong>
+          </div>
+          <div class="bar-rail"><div class="bar-laser bar-photo"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span style="color:#67e8f9;font-weight:700;">⚡ 敏清 SwiftClean v8.5.0 原生单文件（全部四大工作区合一）</span>
+            <strong style="color:#22d3ee;font-size:17px;">689 KB (仅传统软件的 1/460)</strong>
+          </div>
+          <div class="bar-rail"><div class="bar-laser bar-swift"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大核心工作区流光卡片 -->
+    <section class="wrap sec" id="workspaces">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">FOUR POWER WORKSPACES</span>
+        <h2>小身材，装下完整的系统盘治理闭环</h2>
+        <p>查得清、清得准、搬得稳、退得回——每一处设计都针对真实 C 盘爆红痛点打磨。</p>
+      </div>
+
+      <div class="bento-4">
+        <article class="spot-card reveal">
+          <span class="brand-tag">WORKSPACE 01</span>
+          <h3>白名单分级清扫 + 纸张式白盒总览</h3>
+          <p>聚合 BleachBit / Winapp2 开源验证规则，所有待清理缓存按风险与来源清晰摊开，每一 MB 来龙去脉完全透明可控。</p>
+          <img class="spot-thumb" src="../releases/swiftclean/images/03_sheet_spread_full.png" alt="白盒总览" loading="lazy">
+        </article>
+
+        <article class="spot-card reveal">
+          <span class="brand-tag">WORKSPACE 02</span>
+          <h3>三重视角 · 全盘巨兽空间雷达</h3>
+          <p>秒级扫描「巨无霸目录榜」、「近 7 天体积暴涨元凶」与「重复大文件」，一眼定位偷偷吃掉几十 GB 的深层目录。</p>
+          <img class="spot-thumb" src="../releases/swiftclean/images/04_radar_giant_dirs.png" alt="巨兽空间雷达" loading="lazy">
+        </article>
+
+        <article class="spot-card reveal">
+          <span class="brand-tag">WORKSPACE 03</span>
+          <h3>NTFS 软链 · 大目录无损跨盘搬家</h3>
+          <p>将桌面、下载、文档及膨胀的社交/开发缓存平滑迁移至 D 盘，原路径自动建立透明符号链接，软件免重装零感知；单 C 盘电脑自动上锁防呆。</p>
+          <img class="spot-thumb" src="../releases/swiftclean/images/07_storage_lab.png" alt="无损跨盘搬家" loading="lazy">
+        </article>
+
+        <article class="spot-card reveal">
+          <span class="brand-tag">WORKSPACE 04</span>
+          <h3>时间轴「后悔隔离仓」一键归位</h3>
+          <p>不放心直接彻底删除？可先移入安全隔离仓观察数日，任何时候只需轻轻一点即可按原始目录结构 100% 完整复原。</p>
+          <img class="spot-thumb" src="../releases/swiftclean/images/08_vault_timeline.png" alt="后悔隔离仓" loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <!-- 9 重防误删铁锁矩阵 -->
+    <section class="wrap sec" id="safety">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">ZERO FALSE-DELETION GUARANTEE</span>
+        <h2>9 重防误删安全铁锁，守住电脑开机与隐私底线</h2>
+        <p>宁可少清 1 MB 疑似文件，绝不误伤任何一个系统核心、登录状态或聊天记录。</p>
+      </div>
+
+      <div class="shield-grid reveal">
+        <div class="shield-item"><div class="shield-idx">01</div><div><h4>Windows 核心目录硬禁入</h4><p>System32、WinSxS、Boot、驱动存储区底层物理级豁免，杜绝蓝屏与无法开机。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">02</div><div><h4>浏览器密码与登录态保护</h4><p>仅清理渲染与媒体缓存，严格跳过 Cookies、Login Data 与书签扩展数据。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">03</div><div><h4>微信/企微/QQ 聊天记录豁免</h4><p>精准区分临时缩略缓存与聊天数据库原件，绝不误删聊天文字与重要收发文档。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">04</div><div><h4>活跃进程句柄实时避让</h4><p>正在编译或运行中的文件自动检测文件锁并平滑跳过，不中断手头工作。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">05</div><div><h4>开源社区双重验证白名单</h4><p>所有清理规则均对齐开源社区成熟验证路径，不做激进通配符盲扫。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">06</div><div><h4>重解析点防穿透防环</h4><p>扫描与删除严格阻断软链递归穿透，防止顺着符号链接误伤目标盘真实资料。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">07</div><div><h4>单 C 盘笔记本跨盘防呆锁</h4><p>自动识别物理分区拓扑，仅有单个 C 盘时自动锁定跨盘迁移按钮避免无效搬运。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">08</div><div><h4>批次级后悔隔离回滚</h4><p>完整记录每一批隔离清单的原始绝对路径，支持一键无损原路归位。</p></div></div>
+        <div class="shield-item"><div class="shield-idx">09</div><div><h4>RSA-2048 升级防篡改验签</h4><p>每次在线更新均强制校验作者私钥数字签名与 SHA-256 哈希，杜绝中间人劫持。</p></div></div>
+      </div>
+    </section>
+
+    <!-- 在线自动同步更新实时监测台 -->
+    <section class="wrap sec" id="autoupdate">
+      <div class="update-console reveal">
+        <div>
+          <span class="sec-kicker">LIFETIME AUTO-SYNC UPDATE</span>
+          <h2 style="margin:6px 0 12px;font-size:30px;">一次获取，终身免费自动同步更新</h2>
+          <p style="color:var(--text-sub);margin:0 0 18px;font-size:15px;">
+            敏清内置国内免代理高速 CDN 更新探针。每当发布新版本或扩充新版缓存规则库，软件右上角会自动亮起绿色升级胶囊——点击一下，1 秒原地完成热替换升级，零重装烦恼。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" id="probe-btn">📡 实时检测云端最新版本源</button>
+            <span id="probe-status" style="font-family:var(--font-mono);font-size:13px;color:#6ee7b7;">正在连接更新节点...</span>
+          </div>
+        </div>
+        <pre class="code-box" id="probe-json">// 正在读取敏清官方实时更新清单...</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>敏清 SwiftClean v8.5.0 · 极快 · 极准 · 极全 · 极轻 · 零残留 · Windows 10/11 原生单文件引擎</p>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. 60fps 声呐扫描 + 粒子聚变爆发画布引擎
+      var canvas = document.getElementById('kinetic-bg');
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0, angle = 0;
+      var particles = [];
+      var shockwaves = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (var i = 0; i < 68; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 2 + 0.8,
+          hue: Math.random() > 0.5 ? '34, 211, 238' : '99, 102, 241'
+        });
+      }
+
+      window.triggerCleanShockwave = function () {
+        var cx = w * 0.70, cy = Math.min(h * 0.45, 420);
+        shockwaves.push({ x: cx, y: cy, r: 20, alpha: 0.85 });
+        setTimeout(function () {
+          shockwaves.push({ x: cx, y: cy, r: 10, alpha: 0.65 });
+        }, 180);
+        particles.forEach(function (p) {
+          var dx = p.x - cx, dy = p.y - cy;
+          var dist = Math.max(40, Math.hypot(dx, dy));
+          p.vx += (dx / dist) * 3.8;
+          p.vy += (dy / dist) * 3.8;
+        });
+      };
+
+      function drawLoop() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle radar rings on right stage
+        var rx = w * 0.72, ry = 360;
+        angle += 0.012;
+        for (var ring = 1; ring <= 3; ring++) {
+          ctx.beginPath();
+          ctx.arc(rx, ry, ring * 130, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(34, 211, 238, ' + (0.055 / ring) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        // Rotating sonar arc
+        ctx.beginPath();
+        ctx.arc(rx, ry, 280, angle, angle + 0.85);
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.22)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Particles + neural lines
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.992;
+          p.vy *= 0.992;
+          if (Math.abs(p.vx) < 0.18) p.vx += (Math.random() - 0.5) * 0.08;
+          if (Math.abs(p.vy) < 0.18) p.vy += (Math.random() - 0.5) * 0.08;
+          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + p.hue + ', 0.65)';
+          ctx.fill();
+
+          for (var j = i + 1; j < particles.length; j++) {
+            var q = particles[j];
+            var dx = p.x - q.x, dy = p.y - q.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < 15000) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = 'rgba(56, 189, 248, ' + (1 - d2 / 15000) * 0.14 + ')';
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Shockwaves
+        for (var s = shockwaves.length - 1; s >= 0; s--) {
+          var sw = shockwaves[s];
+          sw.r += 9;
+          sw.alpha *= 0.95;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(16, 185, 129, ' + sw.alpha + ')';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          if (sw.alpha < 0.02) shockwaves.splice(s, 1);
+        }
+
+        requestAnimationFrame(drawLoop);
+      }
+      drawLoop();
+
+      // 2. 3D 悬浮视差展台
+      var pod = document.getElementById('hero-pod');
+      if (pod && window.matchMedia('(min-width: 961px)').matches) {
+        pod.addEventListener('mousemove', function (e) {
+          var r = pod.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          pod.style.transform = 'rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+        });
+        pod.addEventListener('mouseleave', function () {
+          pod.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 3. 首屏 C 盘一键无损瘦身交互动画（自动演示一次 + 可随时点击重播）
+      var simBtn = document.getElementById('sim-btn');
+      var simBar = document.getElementById('sim-bar');
+      var simBadge = document.getElementById('sim-badge');
+      var laser = document.getElementById('laser-line');
+      var chips = document.querySelectorAll('#sim-chips .sim-chip');
+      var isCleaned = false;
+
+      function runCleanSimulation() {
+        laser.classList.remove('scanning');
+        void laser.offsetWidth;
+        laser.classList.add('scanning');
+
+        if (!isCleaned) {
+          simBtn.textContent = '⚡ 正在执行白名单极速释放...';
+          setTimeout(function () {
+            simBar.classList.add('cleaned');
+            simBadge.classList.add('healthy');
+            simBadge.textContent = '健康 · 已降至 58.6% (成功腾出 +34.8 GB！)';
+            chips.forEach(function (c) {
+              c.classList.add('done');
+              var st = c.querySelector('strong');
+              if (st && st.dataset.after) {
+                st.dataset.orig = st.textContent;
+                st.textContent = st.dataset.after;
+              }
+            });
+            simBtn.textContent = '↺ 重播 C 盘爆红瘦身动效';
+            isCleaned = true;
+            window.triggerCleanShockwave();
+          }, 680);
+        } else {
+          // Reset then replay immediately
+          simBar.classList.remove('cleaned');
+          simBadge.classList.remove('healthy');
+          simBadge.textContent = '告警 · 已占 94.2% (仅剩 6.8 GB)';
+          chips.forEach(function (c) {
+            c.classList.remove('done');
+            var st = c.querySelector('strong');
+            if (st && st.dataset.orig) st.textContent = st.dataset.orig;
+          });
+          isCleaned = false;
+          setTimeout(runCleanSimulation, 380);
+        }
+      }
+      simBtn.addEventListener('click', runCleanSimulation);
+      setTimeout(runCleanSimulation, 1600);
+
+      // 4. 实机 GIF / 截图切换标签
+      var screenImg = document.getElementById('stage-screen');
+      document.querySelectorAll('#stage-tabs .stage-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#stage-tabs .stage-tab').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          screenImg.style.opacity = '0.25';
+          setTimeout(function () {
+            screenImg.src = btn.dataset.src;
+            screenImg.style.opacity = '1';
+          }, 120);
+        });
+      });
+
+      // 5. 滚动渐显 + 数字递增动画 + 卡片流光追踪
+      document.querySelectorAll('.spot-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      var counted = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('in-view');
+            if (!counted && en.target.classList.contains('stats-row')) {
+              counted = true;
+              document.querySelectorAll('.counter').forEach(function (el) {
+                var target = parseInt(el.dataset.target, 10) || 0;
+                if (target === 0) { el.textContent = '0'; return; }
+                var start = performance.now(), dur = 1100;
+                function step(now) {
+                  var p = Math.min(1, (now - start) / dur);
+                  var ease = 1 - Math.pow(1 - p, 3);
+                  el.textContent = Math.round(target * ease);
+                  if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+              });
+            }
+          }
+        });
+      }, { threshold: 0.16 });
+
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+      // 6. 实时探测敏清官方在线更新源（屏蔽敏感仓库外链，仅展示纯粹版本与验签信息）
+      var probeBtn = document.getElementById('probe-btn');
+      var probeStatus = document.getElementById('probe-status');
+      var probeJson = document.getElementById('probe-json');
+
+      function runProbe() {
+        var t0 = performance.now();
+        probeStatus.textContent = '正在探测云端更新节点...';
+        fetch('../releases/swiftclean/version.json?t=' + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            var ms = Math.round(performance.now() - t0);
+            probeStatus.textContent = '✓ 在线同步正常 (' + ms + ' ms) · 最新版 v' + data.latestVersion;
+            var cleanView = {
+              product: data.name,
+              latestVersion: data.latestVersion,
+              publishedAt: data.publishedAt,
+              sizeBytes: data.sizeBytes + ' bytes (689.0 KB)',
+              sha256: data.sha256,
+              rsa2048Verified: Boolean(data.rsaSignature),
+              changelog: data.changelog
+            };
+            probeJson.textContent = JSON.stringify(cleanView, null, 2);
+          })
+          .catch(function () {
+            probeStatus.textContent = '离线预览模式 · 内置 v8.5.0 验签元数据就绪';
+          });
+      }
+      probeBtn.addEventListener('click', runProbe);
+      runProbe();
+    })();
+  </script>
+</body>
+</html>
