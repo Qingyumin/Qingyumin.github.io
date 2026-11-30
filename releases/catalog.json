@@ -5,7 +5,7 @@
     "authorWeChat":  "seveniear_7",
     "portalUrl":  "https://qingyumin.github.io",
     "cdnMirrorBase":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main",
-    "updatedAt":  "2026-11-30 21:17:12",
+    "updatedAt":  "2026-11-30 21:19:48",
     "productCount":  6,
     "products":  [
                      {
@@ -22,7 +22,7 @@
                          "summary":  "严格基于开源社区验证白名单清理 C 盘缓存，新增 D:/E: 非系统盘只读空间分析与免扰白名单，内置 9 重反向防误删铁锁、跨盘后悔隔离仓原路归位、全盘巨兽透视与系统库软链搬迁，客户端体积仅 770 KB，支持联网 RSA 验签 1 秒免装热升级。",
                          "icon":  "./assets/products/swiftclean-icon.png",
                          "screenshot":  "./assets/products/swiftclean-screen.png",
-                         "downloadUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/SwiftClean.exe",
+                         "downloadUrl":  "https://qingyumin.github.io/releases/swiftclean/SwiftClean.exe",
                          "directFallback":  "./releases/swiftclean/SwiftClean.exe",
                          "repoUrl":  "https://github.com/Qingyumin/swiftclean",
                          "manualUrl":  "./releases/swiftclean/manual.html",

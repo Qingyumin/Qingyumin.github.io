@@ -113,7 +113,7 @@ $products = @(
         summary        = ("严格基于开源社区验证白名单清理 C 盘缓存，新增 D:/E: 非系统盘只读空间分析与免扰白名单，内置 9 重反向防误删铁锁、跨盘后悔隔离仓原路归位、全盘巨兽透视与系统库软链搬迁，客户端体积仅 {0:N0} KB，支持联网 RSA 验签 1 秒免装热升级。" -f ($scSize / 1024.0))
         icon           = $scIcon
         screenshot     = $scScreen
-        downloadUrl    = "$cdnBase/releases/swiftclean/SwiftClean.exe"
+        downloadUrl    = "$PortalDomain/releases/swiftclean/SwiftClean.exe"
         directFallback = "./releases/swiftclean/SwiftClean.exe"
         repoUrl        = "https://github.com/$GitHubOwner/swiftclean"
         manualUrl      = "./releases/swiftclean/manual.html"
@@ -285,7 +285,7 @@ foreach ($p in $products) {
         publishedAt    = $p.publishedAt
         summary        = $p.tagline
         exeUrl         = $p.downloadUrl
-        fallbackExeUrl = if ($p.id -eq "swiftclean") { "$PortalDomain/releases/swiftclean/SwiftClean.exe" } else { $p.directFallback }
+        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://raw.githubusercontent.com/$GitHubOwner/$GitHubOwner.github.io/main/releases/swiftclean/SwiftClean.exe" } else { $p.directFallback }
         webUrl         = if ($p.id -eq "swiftclean") { "$PortalDomain/swiftclean/" } else { "$PortalDomain/#$($p.id)" }
         repoUrl        = $p.repoUrl
         sizeBytes      = $p.sizeBytes
