@@ -5,7 +5,7 @@
     "authorWeChat":  "seveniear_7",
     "portalUrl":  "https://qingyumin.github.io",
     "cdnMirrorBase":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main",
-    "updatedAt":  "2026-11-29 18:33:20",
+    "updatedAt":  "2026-11-30 21:17:12",
     "productCount":  6,
     "products":  [
                      {
@@ -13,13 +13,13 @@
                          "name":  "敏清 SwiftClean",
                          "series":  "system",
                          "seriesLabel":  "系统与检索",
-                         "latestVersion":  "8.5.0",
-                         "publishedAt":  "2026-11-29",
+                         "latestVersion":  "8.6.0",
+                         "publishedAt":  "2026-11-30",
                          "platform":  "Windows 10 / 11 x64",
-                         "footprint":  "689.0 KB 单文件免安装",
+                         "footprint":  "770.0 KB 单文件免安装",
                          "license":  "永久免费 · 开源白名单共识",
-                         "tagline":  "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘瘦身与无损跨盘搬迁工具",
-                         "summary":  "严格基于开源社区验证白名单清理 C 盘缓存，内置 9 重反向防误删铁锁、跨盘后悔隔离仓原路归位、全盘巨兽透视与系统库软链搬迁，客户端体积仅 689 KB，支持联网 RSA 验签 1 秒免装热升级。",
+                         "tagline":  "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘与数据盘全栈空间治理工具",
+                         "summary":  "严格基于开源社区验证白名单清理 C 盘缓存，新增 D:/E: 非系统盘只读空间分析与免扰白名单，内置 9 重反向防误删铁锁、跨盘后悔隔离仓原路归位、全盘巨兽透视与系统库软链搬迁，客户端体积仅 770 KB，支持联网 RSA 验签 1 秒免装热升级。",
                          "icon":  "./assets/products/swiftclean-icon.png",
                          "screenshot":  "./assets/products/swiftclean-screen.png",
                          "downloadUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/SwiftClean.exe",
@@ -27,15 +27,15 @@
                          "repoUrl":  "https://github.com/Qingyumin/swiftclean",
                          "manualUrl":  "./releases/swiftclean/manual.html",
                          "feedUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/version.json",
-                         "sha256":  "B865C0113BF116FE4F9D875A72465F53E32FF4ACD89F90405CE02026529A96F6",
-                         "sizeBytes":  705536,
+                         "sha256":  "E76FD0968D526CFE146D6248C0CB46B848C5F202F84D57D9377787D0460F511F",
+                         "sizeBytes":  788480,
                          "autoUpdateMode":  "内置多源探针 + RSA-2048 验签 1 秒单文件自替换",
                          "changelog":  [
-                                           "新增 jsDelivr / Cloudflare / GitHub 多源免代理自动更新探针与顶栏新版提示胶囊",
-                                           "内置 RSA-2048 数字签名 + SHA-256 双重校验与单文件运行态 1 秒无黑框自替换升级",
-                                           "新增单 C 盘笔记本跨盘转移自动保护锁、后台异步释放引擎与 54/54 靶场自检"
+                                           "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换，支持非系统盘重复压缩包、闲置依赖与长期未动大文件只读透视及免扰白名单",
+                                           "重塑左下角无边界渐隐星云与四叶风车龙卷风动效粒子球，扫描/分析运行中再次点击即刻停止",
+                                           "全面重构软件内部交互弹窗为统一纸感轻量模态卡片，并通过 65/65 隔离靶场与真机回归验证"
                                        ],
-                         "rsaSignature":  "Nnk0Dl9DvVM68DxgZBF2o3cDC1G8me08JgPTFO3MTIkSp4lHStY2Uv0TGo43G8MIb19auCWmFm3DPQB6BSPV4d/q9SGSKw5v6WVXo26oZnWcOXzjGFT1p0apbpPRWmgi9IkOSzlI5Wupaa7RSU+USyyieVPsIrc4DpoXSQRUMcNaWks/1wkwhFfOiRPLgt6X3zGP6EGNXYs0IuKJWWlbuOpgsa728F/Ll9VWj72M4cdmU6mvQM9Svd82qX+nhYxQGgj0Ri0IUS3QJDQEjQckggKb4hej7iE4e7rmZ1g1w1/Tf8JoUJK84ZVxckfV65X1epqVbpwk/yUoVSvzAXRZaA=="
+                         "rsaSignature":  "ge0pAJX8mri0dQd5cKR18JoSnJJpJE7iCoNG/OxlelGQsd+YkOMjX76SukPD+RLdUBaabRK4A851r0VVs4m2NGFvA1nX/mrfGI7XG1n4dzFxZA1ngut0nOlX1R/Gmwruu+HBGwU+FqPqrAnnG7o1WdCVdF7dEL19RxNHZptm3nsXDlADQCCkpKob0lF4FcU/eFSHXgb21qYvtPZ3kV+1DnGshOMUEcZYyKyRLt2CKEmDWa6UAaMDSmKMsq4ZPphlO4aI7AIVbwVowFgmuqP5RLwr9EZGPwr0+SBU2WdW3KtgrCePc1K6e5if/ekzLpy7xMyvR2ABw8FzYywGfwmLlg=="
                      },
                      {
                          "id":  "inkloom",

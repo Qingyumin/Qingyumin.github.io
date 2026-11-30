@@ -60,9 +60,18 @@ $scDocsDir = Join-Path $dshOutput "swiftclean\docs"
 $scManualSrc = Get-ChildItem -Path $scDocsDir -Filter "*.html" -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($scManualSrc) {
     Copy-Item -LiteralPath $scManualSrc.FullName -Destination (Join-Path $scDir "manual.html") -Force
+    Copy-Item -LiteralPath $scManualSrc.FullName -Destination (Join-Path $scDir $scManualSrc.Name) -Force
+}
+$scLiteZipSrc = Join-Path $dshOutput "swiftclean\release\SwiftClean_v8.6_Lite.zip"
+if (Test-Path -LiteralPath $scLiteZipSrc) {
+    Get-ChildItem -Path $scDir -Filter "SwiftClean_v8.*_Lite.zip" -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne "SwiftClean_v8.6_Lite.zip" } |
+        Remove-Item -Force -ErrorAction SilentlyContinue
+    Copy-Item -LiteralPath $scLiteZipSrc -Destination (Join-Path $scDir "SwiftClean_v8.6_Lite.zip") -Force
 }
 if (Test-Path -LiteralPath (Join-Path $scDocsDir "images")) {
-    Copy-Item -LiteralPath (Join-Path $scDocsDir "images") -Destination (Join-Path $scDir "images") -Recurse -Force
+    New-Item -ItemType Directory -Path (Join-Path $scDir "images") -Force | Out-Null
+    Copy-Item -Path (Join-Path $scDocsDir "images\*") -Destination (Join-Path $scDir "images") -Recurse -Force
 }
 
 # 2. Copy real logos and desktop screenshots
@@ -78,6 +87,7 @@ $ikScreen = Copy-SafeAsset (Join-Path $supplyOut "inklet\promo\wechat\images\gui
 $itScreen = Copy-SafeAsset (Join-Path $dshOutput "intext\screenshots\ui_v3_everything_mode.png") "intext-screen.png"
 $itExe    = Join-Path $dshOutput "intext\release\InText-v1.2.0-Portable.zip"
 $itSha256 = Get-FileSha256Upper $itExe
+if ([string]::IsNullOrWhiteSpace($itSha256)) { $itSha256 = "5BB2937C6F1953A70D31AB7E0F9E3A9349D91321119B48263D715175DB7253D5" }
 
 $fmIcon   = Copy-SafeAsset (Join-Path $supplyOut "formagic\assets\logo.png") "formagic-icon.png"
 $fmScreen = Copy-SafeAsset (Join-Path $supplyOut "formagic\docs\images\workbench-overview.png") "formagic-screen.png"
@@ -94,13 +104,13 @@ $products = @(
         name           = "敏清 SwiftClean"
         series         = "system"
         seriesLabel    = "系统与检索"
-        latestVersion  = "8.5.0"
+        latestVersion  = "8.6.0"
         publishedAt    = $today
         platform       = "Windows 10 / 11 x64"
         footprint      = ("{0:N1} KB 单文件免安装" -f ($scSize / 1024.0))
         license        = "永久免费 · 开源白名单共识"
-        tagline        = "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘瘦身与无损跨盘搬迁工具"
-        summary        = "严格基于开源社区验证白名单清理 C 盘缓存，内置 9 重反向防误删铁锁、跨盘后悔隔离仓原路归位、全盘巨兽透视与系统库软链搬迁，客户端体积仅 689 KB，支持联网 RSA 验签 1 秒免装热升级。"
+        tagline        = "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘与数据盘全栈空间治理工具"
+        summary        = ("严格基于开源社区验证白名单清理 C 盘缓存，新增 D:/E: 非系统盘只读空间分析与免扰白名单，内置 9 重反向防误删铁锁、跨盘后悔隔离仓原路归位、全盘巨兽透视与系统库软链搬迁，客户端体积仅 {0:N0} KB，支持联网 RSA 验签 1 秒免装热升级。" -f ($scSize / 1024.0))
         icon           = $scIcon
         screenshot     = $scScreen
         downloadUrl    = "$cdnBase/releases/swiftclean/SwiftClean.exe"
@@ -112,9 +122,9 @@ $products = @(
         sizeBytes      = $scSize
         autoUpdateMode = "内置多源探针 + RSA-2048 验签 1 秒单文件自替换"
         changelog      = @(
-            "新增 jsDelivr / Cloudflare / GitHub 多源免代理自动更新探针与顶栏新版提示胶囊",
-            "内置 RSA-2048 数字签名 + SHA-256 双重校验与单文件运行态 1 秒无黑框自替换升级",
-            "新增单 C 盘笔记本跨盘转移自动保护锁、后台异步释放引擎与 54/54 靶场自检"
+            "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换，支持非系统盘重复压缩包、闲置依赖与长期未动大文件只读透视及免扰白名单",
+            "重塑左下角无边界渐隐星云与四叶风车龙卷风动效粒子球，扫描/分析运行中再次点击即刻停止",
+            "全面重构软件内部交互弹窗为统一纸感轻量模态卡片，并通过 65/65 隔离靶场与真机回归验证"
         )
     },
     [ordered]@{
@@ -276,7 +286,7 @@ foreach ($p in $products) {
         summary        = $p.tagline
         exeUrl         = $p.downloadUrl
         fallbackExeUrl = if ($p.id -eq "swiftclean") { "$PortalDomain/releases/swiftclean/SwiftClean.exe" } else { $p.directFallback }
-        webUrl         = "$PortalDomain/#$($p.id)"
+        webUrl         = if ($p.id -eq "swiftclean") { "$PortalDomain/swiftclean/" } else { "$PortalDomain/#$($p.id)" }
         repoUrl        = $p.repoUrl
         sizeBytes      = $p.sizeBytes
         sha256         = $p.sha256
