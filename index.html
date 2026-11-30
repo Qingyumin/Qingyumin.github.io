@@ -588,8 +588,6 @@
             { label: '系统文件夹跨盘搬迁', src: './releases/swiftclean/images/07_storage_lab.png' },
             { label: '后悔隔离仓一键归位', src: './releases/swiftclean/images/08_vault_timeline.png' }
           ],
-          downloadUrl: './releases/swiftclean/SwiftClean.exe', isDirectDownload: true,
-          manualUrl: './releases/swiftclean/manual.html', repoUrl: 'https://github.com/Qingyumin/swiftclean',
           sha256: 'B865C0113BF116FE4F9D875A72465F53E32FF4ACD89F90405CE02026529A96F6',
           summary: '严格基于开源社区验证白名单清理 C 盘缓存，内置 9 重反向防误删铁锁、后悔隔离仓原路归位、全盘巨兽透视与系统库软链无损搬迁，客户端仅 689 KB。',
           changelog: [
@@ -600,11 +598,9 @@
         },
         inkloom: {
           id: 'inkloom', name: 'Inkloom 墨图', seriesLabel: 'Ink 知识与写作旗舰', latestVersion: '4.2.0',
-          platform: 'Windows 10 / 11 x64', footprint: '便携免安装 · MIT 开源', autoUpdateMode: 'CDN 静态清单订阅 + GitHub Releases',
+          platform: 'Windows 10 / 11 x64', footprint: '便携免安装 · 本地优先', autoUpdateMode: 'CDN 静态签名清单自动同步',
           screenshot: './assets/products/inkloom-screen.png',
-          downloadUrl: 'https://github.com/Qingyumin/inkloom/releases/latest', isDirectDownload: false,
-          manualUrl: 'https://github.com/Qingyumin/inkloom/blob/main/docs/USER-MANUAL.md', repoUrl: 'https://github.com/Qingyumin/inkloom',
-          sha256: 'GitHub Releases 官方构建分发',
+          sha256: '官方签名构建分发',
           summary: '一念落笔，万象成图。以本地纯文本 Markdown 文件夹为唯一数据真源，融合清透双栏书卷写作、全维双链星图寻路、Excalidraw 空间白板、PDF/EPUB 框选精读与 Karpathy 知识编译。',
           changelog: [
             '清透双栏书卷写作舞台，支持 CM6 源码栏双链预览、SVG 思维导图与四版式离线金句卡',
@@ -614,24 +610,20 @@
         },
         inklet: {
           id: 'inklet', name: 'Inklet 墨点', seriesLabel: 'Ink 知识与写作系列', latestVersion: '0.11.18',
-          platform: 'Windows x64 / macOS', footprint: 'WebView2 轻量便携包 · MIT', autoUpdateMode: 'Windows & macOS 双端同步更新源',
+          platform: 'Windows x64 / macOS', footprint: 'WebView2 轻量便携包', autoUpdateMode: 'Windows & macOS 双端同步更新源',
           screenshot: './assets/products/inklet-screen.png',
-          downloadUrl: 'https://github.com/Qingyumin/inklet-windows/releases/latest', isDirectDownload: false,
-          manualUrl: 'https://github.com/Qingyumin/inklet-windows/blob/main/QUICKSTART.md', repoUrl: 'https://github.com/Qingyumin/inklet-windows',
           sha256: '随发行包附带 SHA256SUMS 校验清单',
           summary: '安静纯粹的本地离线 Markdown 阅读、书刊级排版与有声朗读桌面编辑器，提供五类内容独立字体预设与 16 款有声书朗读音色。',
           changelog: [
             '升级三段式视图切换胶囊、书刊级 H1~H4 排版阶梯与目录章节即时过滤折叠树',
             '新增五类内容独立字体配置、四套书刊字体预设与右上角非挤压悬浮查找栏',
-            '同步维护 Windows 端 (inklet-windows) 与 macOS 端 (inklet-macos) 离线仓库'
+            '同步支持 Windows 端与 macOS 端原生运行'
           ]
         },
         intext: {
           id: 'intext', name: '字里 InText', seriesLabel: '系统与极速检索', latestVersion: '1.2.0',
           platform: 'Windows 10 / 11 x64', footprint: '6.7 MB 原生 Rust 便携版', autoUpdateMode: 'CDN 静态签名清单订阅',
           screenshot: './assets/products/intext-screen.png',
-          downloadUrl: 'https://github.com/Qingyumin/intext/releases/latest', isDirectDownload: false,
-          manualUrl: 'https://github.com/Qingyumin/intext#readme', repoUrl: 'https://github.com/Qingyumin/intext',
           sha256: 'FDCC404F (Portable 便携发行包指纹核验)',
           summary: '双胶囊独立直达：左侧基于 NTFS/USN 的毫秒级文件名拼音速搜（< 0.6ms），右侧基于 HoloSig 转置块签名的字级正文、离线图片 OCR 与免解压压缩包深搜。',
           changelog: [
@@ -642,11 +634,9 @@
         },
         formagic: {
           id: 'formagic', name: '妙排 Formagic', seriesLabel: '创意排版与设计', latestVersion: '1.1.0',
-          platform: 'Windows 10 / 11 x64', footprint: '单目录便携客户端 · MIT', autoUpdateMode: 'CDN 静态清单订阅 + GitHub Releases',
+          platform: 'Windows 10 / 11 x64', footprint: '单目录便携客户端', autoUpdateMode: 'CDN 静态签名清单自动同步',
           screenshot: './assets/products/formagic-screen.png',
-          downloadUrl: 'https://github.com/Qingyumin/formagic/releases/latest', isDirectDownload: false,
-          manualUrl: 'https://github.com/Qingyumin/formagic/blob/main/docs/USER-MANUAL.md', repoUrl: 'https://github.com/Qingyumin/formagic',
-          sha256: 'GitHub Releases 官方构建分发',
+          sha256: '官方签名构建分发',
           summary: '一稿成章，落笔成排。免配置 Node/Python 环境，支持微信公众号杂志级全内联 HTML 渲染、PPT 方案原页提炼、一稿双排小红书卡片与草稿箱直推。',
           changelog: [
             '支持 Markdown 一键渲染为微信公众号零外部样式丢失的全内联杂志级 HTML',
@@ -656,10 +646,8 @@
         },
         figfig: {
           id: 'figfig', name: 'FigFig', seriesLabel: '创意排版与设计', latestVersion: '1.0.0',
-          platform: 'Windows 10 / 11 x64', footprint: '本地只读解析器 + MCP 服务', autoUpdateMode: 'CDN 静态清单订阅 + GitHub Releases',
+          platform: 'Windows 10 / 11 x64', footprint: '本地只读解析器 + MCP 服务', autoUpdateMode: 'CDN 静态签名清单自动同步',
           screenshot: './assets/products/figfig-icon.png',
-          downloadUrl: 'https://github.com/Qingyumin/figfig', isDirectDownload: false,
-          manualUrl: 'https://github.com/Qingyumin/figfig#readme', repoUrl: 'https://github.com/Qingyumin/figfig',
           sha256: '只读流与原稿 SHA-256 防改核验',
           summary: '零云端登录的本地 .fig / .deck 极速只读查看器与标准 MCP 2024-11-05 桥接服务，离线解码 Kiwi 二进制画布并供 AI 编码助手读取设计规格。',
           changelog: [
