@@ -5,7 +5,7 @@
     "authorWeChat":  "seveniear_7",
     "portalUrl":  "https://qingyumin.github.io",
     "cdnMirrorBase":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main",
-    "updatedAt":  "2026-11-30 22:05:05",
+    "updatedAt":  "2026-11-30 22:10:47",
     "productCount":  6,
     "products":  [
                      {
@@ -27,7 +27,7 @@
                          "repoUrl":  "https://github.com/Qingyumin/swiftclean",
                          "manualUrl":  "./releases/swiftclean/manual.html",
                          "feedUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/version.json",
-                         "sha256":  "7D6549C5AB7108DFA2DFA55BD8743E92593BACEACCE8C497E6037B92CA105AFB",
+                         "sha256":  "0949F03758E739B353E7942EB21836552956C45C0CBFA5DCB21F72CFC6A20EA0",
                          "sizeBytes":  797696,
                          "autoUpdateMode":  "内置多源探针 + RSA-2048 验签 1 秒单文件自替换",
                          "changelog":  [
@@ -35,7 +35,7 @@
                                            "内置行内实时安全下载与 RSA-2048 数字签名核验进度提示，1 秒原地无感热替换并完整保留白名单与隔离仓记录",
                                            "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换与无边界四叶风车龙卷风动效粒子球，通过 66/66 隔离靶场与真机验证"
                                        ],
-                         "rsaSignature":  "BX6S3hvaU/RAZRsWzUfJT2no06CNalax4P3uQGLC8R1TziZfNIMQh8+9axUW0I3ZIjzGcsSDWu+EXv606CjivPos1hAebYpvHR4+AkVBpBGbUsyhIkTTe+qgFhiw6kDtWnHBoFN20R3RHutJIQlYy9U9R65fKjjlLcg6wj9p5wm/ZMX3VYfgWUFu5c+7+J34cN9TVmVFUJPyihYw85v6VxeS1vViecyTETOym/Ea7nDWJRLhVkdvLNni5qNT5/a3c/hFlGHOzDSCT8jdMIS1i1EXGfLLDRQTuBNsxGvIggp5YTposYtoqyc2TSLp2rkljmV5G76CWHFnrLb3/J+qww=="
+                         "rsaSignature":  "cuWtd8Nbzjn+0xrB27ONGDIMk/wEOJ04OroNM3SwyW79r0VlNUXNOSofZHJvDyfTx6vaFCV82Cj1xgb0/K0v3pV5VjbvGr4x7Sc7aBXQHWndpqr9HskuYLigi0zFt4jXxXutZt/wQ3nDhPe/u5a3qScG4NAy0eNV7akNmV1gXo601LgeFigmVZo8HN9rDi6UayGbJZVWyoslG7MUGKOLltag1kNiK/+LWqwarCOT7LHJjovuCYgKofbyNo3LnSieGthZ4M8qB/9pfvwiWCqKRI+kTz4uSdU5wcVdwySDhGE1Kp43hiPTuM4iBnzyPN/075Zu/nny7m7wQvwSwZeqOg=="
                      },
                      {
                          "id":  "inkloom",
