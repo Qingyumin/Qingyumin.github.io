@@ -62,12 +62,12 @@ if ($scManualSrc) {
     Copy-Item -LiteralPath $scManualSrc.FullName -Destination (Join-Path $scDir "manual.html") -Force
     Copy-Item -LiteralPath $scManualSrc.FullName -Destination (Join-Path $scDir $scManualSrc.Name) -Force
 }
-$scLiteZipSrc = Join-Path $dshOutput "swiftclean\release\SwiftClean_v8.6_Lite.zip"
+$scLiteZipSrc = Join-Path $dshOutput "swiftclean\release\SwiftClean_v8.7_Lite.zip"
 if (Test-Path -LiteralPath $scLiteZipSrc) {
     Get-ChildItem -Path $scDir -Filter "SwiftClean_v8.*_Lite.zip" -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -ne "SwiftClean_v8.6_Lite.zip" } |
+        Where-Object { $_.Name -ne "SwiftClean_v8.7_Lite.zip" } |
         Remove-Item -Force -ErrorAction SilentlyContinue
-    Copy-Item -LiteralPath $scLiteZipSrc -Destination (Join-Path $scDir "SwiftClean_v8.6_Lite.zip") -Force
+    Copy-Item -LiteralPath $scLiteZipSrc -Destination (Join-Path $scDir "SwiftClean_v8.7_Lite.zip") -Force
 }
 if (Test-Path -LiteralPath (Join-Path $scDocsDir "images")) {
     New-Item -ItemType Directory -Path (Join-Path $scDir "images") -Force | Out-Null
@@ -104,7 +104,7 @@ $products = @(
         name           = "敏清 SwiftClean"
         series         = "system"
         seriesLabel    = "系统与检索"
-        latestVersion  = "8.6.0"
+        latestVersion  = "8.7.0"
         publishedAt    = $today
         platform       = "Windows 10 / 11 x64"
         footprint      = ("{0:N1} KB 单文件免安装" -f ($scSize / 1024.0))
@@ -122,9 +122,9 @@ $products = @(
         sizeBytes      = $scSize
         autoUpdateMode = "内置多源探针 + RSA-2048 验签 1 秒单文件自替换"
         changelog      = @(
-            "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换，支持非系统盘重复压缩包、闲置依赖与长期未动大文件只读透视及免扰白名单",
-            "重塑左下角无边界渐隐星云与四叶风车龙卷风动效粒子球，扫描/分析运行中再次点击即刻停止",
-            "全面重构软件内部交互弹窗为统一纸感轻量模态卡片，并通过 65/65 隔离靶场与真机回归验证"
+            "上线启动后主动弹出的原生纸感版本升级卡片与顶栏翠绿新版本胶囊，多行完整展示更新亮点，彻底告别传统灰色系统弹窗",
+            "内置行内实时安全下载与 RSA-2048 数字签名核验进度提示，1 秒原地无感热替换并完整保留白名单与隔离仓记录",
+            "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换与无边界四叶风车龙卷风动效粒子球，通过 66/66 隔离靶场与真机验证"
         )
     },
     [ordered]@{

@@ -1,19 +1,19 @@
 {
     "productId":  "swiftclean",
     "name":  "敏清 SwiftClean",
-    "latestVersion":  "8.6.0",
+    "latestVersion":  "8.7.0",
     "publishedAt":  "2026-11-30",
     "summary":  "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘与数据盘全栈空间治理工具",
     "exeUrl":  "https://qingyumin.github.io/releases/swiftclean/SwiftClean.exe",
     "fallbackExeUrl":  "https://raw.githubusercontent.com/Qingyumin/Qingyumin.github.io/main/releases/swiftclean/SwiftClean.exe",
     "webUrl":  "https://qingyumin.github.io/swiftclean/",
     "repoUrl":  "https://github.com/Qingyumin/swiftclean",
-    "sizeBytes":  788480,
-    "sha256":  "E76FD0968D526CFE146D6248C0CB46B848C5F202F84D57D9377787D0460F511F",
-    "rsaSignature":  "ge0pAJX8mri0dQd5cKR18JoSnJJpJE7iCoNG/OxlelGQsd+YkOMjX76SukPD+RLdUBaabRK4A851r0VVs4m2NGFvA1nX/mrfGI7XG1n4dzFxZA1ngut0nOlX1R/Gmwruu+HBGwU+FqPqrAnnG7o1WdCVdF7dEL19RxNHZptm3nsXDlADQCCkpKob0lF4FcU/eFSHXgb21qYvtPZ3kV+1DnGshOMUEcZYyKyRLt2CKEmDWa6UAaMDSmKMsq4ZPphlO4aI7AIVbwVowFgmuqP5RLwr9EZGPwr0+SBU2WdW3KtgrCePc1K6e5if/ekzLpy7xMyvR2ABw8FzYywGfwmLlg==",
+    "sizeBytes":  797696,
+    "sha256":  "7D6549C5AB7108DFA2DFA55BD8743E92593BACEACCE8C497E6037B92CA105AFB",
+    "rsaSignature":  "BX6S3hvaU/RAZRsWzUfJT2no06CNalax4P3uQGLC8R1TziZfNIMQh8+9axUW0I3ZIjzGcsSDWu+EXv606CjivPos1hAebYpvHR4+AkVBpBGbUsyhIkTTe+qgFhiw6kDtWnHBoFN20R3RHutJIQlYy9U9R65fKjjlLcg6wj9p5wm/ZMX3VYfgWUFu5c+7+J34cN9TVmVFUJPyihYw85v6VxeS1vViecyTETOym/Ea7nDWJRLhVkdvLNni5qNT5/a3c/hFlGHOzDSCT8jdMIS1i1EXGfLLDRQTuBNsxGvIggp5YTposYtoqyc2TSLp2rkljmV5G76CWHFnrLb3/J+qww==",
     "changelog":  [
-                      "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换，支持非系统盘重复压缩包、闲置依赖与长期未动大文件只读透视及免扰白名单",
-                      "重塑左下角无边界渐隐星云与四叶风车龙卷风动效粒子球，扫描/分析运行中再次点击即刻停止",
-                      "全面重构软件内部交互弹窗为统一纸感轻量模态卡片，并通过 65/65 隔离靶场与真机回归验证"
+                      "上线启动后主动弹出的原生纸感版本升级卡片与顶栏翠绿新版本胶囊，多行完整展示更新亮点，彻底告别传统灰色系统弹窗",
+                      "内置行内实时安全下载与 RSA-2048 数字签名核验进度提示，1 秒原地无感热替换并完整保留白名单与隔离仓记录",
+                      "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换与无边界四叶风车龙卷风动效粒子球，通过 66/66 隔离靶场与真机验证"
                   ]
 }
