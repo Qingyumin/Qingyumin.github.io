@@ -13,9 +13,9 @@
     "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.20-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
     "repoUrl":  "https://github.com/Qingyumin/inklet-windows",
-    "sizeBytes":  4835236,
-    "sha256":  "BBE32CCE0F4FBFA7A60D6587F211CE724FCDEE59E276DD65A2ABB334EA07335A",
-    "rsaSignature":  "Lcd1KUhEQXK9JXIS2DAW6gOhzAXSkeu8Y/nV6DYzm7DRiXIzJ+y3ylxiuGAxuPcBlhFTWZcy5IuZ921cAAyAN+UcqqLLwWkEad0tzUiyt1aD7z+TLO/dl4azy9Jtc4IbclmdbZfIoC9AbEX4YlAceNbo7zHwlIPLgHge3NEQH5gCyHE08Js37Ditl4y+WHcRj+Q/WmmnX6KUKjG2oLc5z3EeaWa4kTiGg9a0C3Xcnc3pQtgY2DffGFwcjDCAuMpPbeUehXi0SYtu+v9ZFC3eGx8vWiXUTX7lArTqIwr/xWgkRXosQTgX8E/UnV7GWWofN4/cGU6CsGACPFnItE08Pw==",
+    "sizeBytes":  4835172,
+    "sha256":  "C2A802C35F33A38E17BA863F1903A05613E9BD32B62A5F3716410C9FFBB8F5E9",
+    "rsaSignature":  "BmdZZpuuTNt3bR03pi8+mhnRappzURr+Hx4P/fRUaYmdHsJOawZyTZmydwcQWY05QDBI6H9QcuErn2E+n0jkNG+jPwg/uTQmig15Lx690DvUR5FuLcO3cLcRJps5jJs478fUYh3OUS/iGkrHYm2yqkMjRdCB1eLpf/nszDM2eIbSNCmVzvSuYNJ2z4SQuq9iS+siWzd5ml4oB6dQKiWHf6Yf1xFKunoRl8YvuGRyqIftRigCdZkidsW6GWSjHTmWTHcHNTNvWwmh1toSsy+ETbeYLE5iSi/teFzO6u+sNpbZ4QvUkKtD1Htk98C9GJ+2xGg0hO+XAIdMYW0DA4/tHA==",
     "notes":  [
                   "优化「软件说明」在线更新布局为上下两行（产品官方主页 + 自动版本提示），对齐桌面原生阅读动线",
                   "软件启动就绪后自动探测多源更新清单，发现新版自动点亮顶栏胶囊并弹出墨点翡翠毛玻璃升级窗",
