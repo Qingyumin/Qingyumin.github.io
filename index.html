@@ -4,42 +4,58 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>私人发布与热更新管理后台 · Access Restricted</title>
+  <title>Qingyumin Studio · 多产品独立发布与在线更新管理后台</title>
   <style>
     :root {
-      --bg-main: #0b1116;
-      --bg-panel: #121b22;
-      --bg-card: #16222b;
-      --bg-input: #0e161c;
-      --text-main: #e6f1f5;
-      --text-sub: #8fa6b2;
-      --text-muted: #5d7480;
-      --accent: #10b981;
-      --accent-cyan: #0ea5e9;
-      --border: rgba(56, 189, 248, 0.16);
-      --border-strong: rgba(16, 185, 129, 0.36);
-      --font-sans: "Inter", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+      --bg-page: #f3f6fb;
+      --bg-panel: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --bg-active: #ecfdf5;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-brand: #10b981;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --brand: #059669;
+      --brand-hover: #047857;
+      --brand-soft: rgba(16, 185, 129, 0.1);
+      --accent-blue: #0284c7;
+      --accent-blue-soft: rgba(2, 132, 199, 0.1);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-gate: 0 20px 50px rgba(15, 23, 42, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.10), transparent 36%),
-        radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.10), transparent 38%),
-        var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-    .wrap {
-      width: min(1280px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-    [hidden] { display: none !important; }
 
-    /* 私人后台门禁锁屏 */
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(2, 132, 199, 0.07), transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------------- 1. 私人管理门禁屏（明亮清新科技卡片） ---------------- */
     .gate-screen {
       min-height: 100vh;
       display: flex;
@@ -47,451 +63,1031 @@
       justify-content: center;
       padding: 24px;
     }
+    .gate-screen[hidden] { display: none !important; }
+
     .gate-card {
-      width: min(460px, 100%);
-      padding: 34px 30px;
+      width: 100%;
+      max-width: 460px;
+      padding: 36px 34px;
       border-radius: 20px;
-      background: rgba(18, 27, 34, 0.92);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-gate);
+      backdrop-filter: blur(12px);
     }
+
     .gate-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 12px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      margin-bottom: 14px;
+      background: var(--brand-soft);
+      border: 1px solid rgba(5, 150, 105, 0.24);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
     }
-    .gate-card h1 {
+
+    .gate-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 8px rgba(5, 150, 105, 0.5);
+    }
+
+    .gate-title {
       margin: 0 0 10px;
-      font-size: 22px;
-      letter-spacing: -0.01em;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
     }
-    .gate-card p {
-      margin: 0 0 20px;
-      font-size: 13.5px;
-      color: var(--text-sub);
+
+    .gate-desc {
+      margin: 0 0 24px;
+      color: var(--text-body);
+      font-size: 14.5px;
+      line-height: 1.65;
     }
+
     .gate-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
-    .input {
-      width: 100%;
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
+
+    .gate-label {
+      font-size: 14px;
+      font-weight: 700;
       color: var(--text-main);
-      font: inherit;
-      font-size: 13.5px;
     }
-    .input:focus, textarea.input:focus, select.input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
-    }
-    textarea.input {
-      height: auto;
-      padding: 10px 14px;
+
+    .gate-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      resize: vertical;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
     }
+    .gate-input:focus {
+      background: #ffffff;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .gate-btn {
+      height: 46px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .gate-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
+    }
+
+    .gate-err {
+      min-height: 20px;
+      color: var(--danger);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .gate-foot {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ---------------- 2. 后台主工作台（顶部栏 + 左侧产品清单 + 右侧详情管理区） ---------------- */
+    .admin-console {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .admin-console[hidden] { display: none !important; }
+
+    .topbar {
+      flex-shrink: 0;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 20;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .topbar-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+
+    .topbar-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .topbar-meta {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      height: 40px;
-      padding: 0 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font: inherit;
-      font-size: 13px;
+      gap: 6px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
       text-decoration: none;
-      transition: all 0.16s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
       white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.2);
+    }
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border-color: rgba(2, 132, 199, 0.25);
+    }
+    .btn-secondary:hover {
+      background: rgba(2, 132, 199, 0.16);
+    }
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text-body);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: #94a3b8;
     }
     .btn-sm {
       height: 32px;
       padding: 0 11px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #10b981, #0d9488);
-      color: #04130e;
-      font-weight: 700;
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .gate-err {
-      color: #f87171;
-      font-size: 12.5px;
-      min-height: 18px;
+      font-size: 13px;
+      border-radius: 7px;
     }
 
-    /* 解锁后的私人发布管理总控台 */
-    .admin-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 17, 22, 0.88);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-    }
-    .admin-topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .admin-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .pill-private {
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-    .kpi-grid {
+    /* ---------------- 主体双栏结构：左侧固定软件清单 + 右侧管理工作区 ---------------- */
+    .workbench-body {
+      flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin: 24px 0;
+      grid-template-columns: 340px minmax(0, 1fr);
+      overflow: hidden;
     }
-    .kpi-card {
-      padding: 16px 18px;
-      border-radius: 14px;
+
+    /* 左侧软件导航清单栏 */
+    .sidebar {
       background: var(--bg-panel);
-      border: 1px solid var(--border);
-    }
-    .kpi-label {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-    .kpi-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-top: 4px;
-    }
-    .sec-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 28px 0 14px;
-    }
-    .sec-title-row h2 {
-      margin: 0;
-      font-size: 19px;
-    }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .prod-card {
-      padding: 20px;
-      border-radius: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      min-height: 0;
+    }
+
+    .sidebar-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .sidebar-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-tab {
+      flex: 1;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .filter-tab:hover {
+      background: var(--bg-hover);
+    }
+    .filter-tab.is-active {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    .product-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-nav-item {
+      display: flex;
+      align-items: center;
       gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all 0.15s ease;
     }
-    .prod-card.is-editing {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
+    .product-nav-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--border);
     }
-    .prod-head {
+    .product-nav-item.is-selected {
+      background: var(--bg-active);
+      border-color: rgba(5, 150, 105, 0.42);
+      box-shadow: 0 3px 12px rgba(5, 150, 105, 0.08);
+    }
+
+    .product-nav-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px;
+      object-fit: contain;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-nav-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-nav-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .product-nav-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-nav-ver {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+    .product-nav-item.is-selected .product-nav-ver {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    .product-nav-sub {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .product-nav-series {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-nav-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .status-dot.is-ok { background: #10b981; }
+    .status-dot.is-warn { background: #f59e0b; }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ---------------- 右侧选中产品详情与 OTA 管理工作区 ---------------- */
+    .detail-pane {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 选中产品头部概览卡片 */
+    .selected-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .selected-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .selected-icon {
+      width: 60px;
+      height: 60px;
+      flex: 0 0 60px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 8px;
+      object-fit: contain;
+    }
+
+    .selected-title-row {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .prod-name {
-      font-size: 17px;
-      font-weight: 700;
+
+    .selected-title {
       margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
     }
-    .prod-meta {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-    .status-chip {
-      padding: 3px 9px;
-      border-radius: 999px;
+
+    .ver-pill {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      background: rgba(14, 165, 233, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(14, 165, 233, 0.28);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid rgba(5, 150, 105, 0.25);
     }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      border: 1px solid var(--border);
+    }
+    .status-chip.is-live {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: rgba(5, 150, 105, 0.28);
+    }
+    .status-chip.is-diff {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: rgba(217, 119, 6, 0.3);
+    }
+
+    .selected-summary {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .selected-meta-strip {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .selected-meta-strip strong {
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    .selected-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 独立地址与分发直链矩阵 */
+    .route-matrix {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
     .route-box {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
-    .route-line {
+
+    .route-box-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .route-url {
-      font-family: var(--font-mono);
+
+    .route-box-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-body);
+    }
+
+    .route-box-tag {
       font-size: 11.5px;
-      color: #a7f3d0;
-      word-break: break-all;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
     }
-    .action-bar {
+
+    .route-url-row {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
-      margin-top: auto;
     }
-    .publisher-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 20px;
-      padding: 22px;
-      border-radius: 18px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      margin-bottom: 48px;
-    }
-    .publisher-layout > div {
+
+    .route-url {
+      flex: 1;
       min-width: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-blue);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
     }
-    .field-grid {
+    .route-url:hover {
+      border-color: var(--accent-blue);
+      text-decoration: underline;
+    }
+
+    /* 在线更新发布与签名工作台 */
+    .publisher-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .publisher-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .publisher-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .publisher-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
     }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
     .field-label {
       display: block;
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 5px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-body);
+      margin-bottom: 6px;
     }
+
+    .input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input.mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    textarea.input {
+      height: auto;
+      padding: 10px 12px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .code-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .code-pre {
       margin: 0;
       padding: 14px;
-      border-radius: 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: #a7f3d0;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #f8fafc;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      max-height: 290px;
+      overflow-y: auto;
       white-space: pre-wrap;
       word-break: break-all;
-      overflow-y: auto;
-      max-height: 290px;
     }
-    @media (max-width: 960px) {
-      .kpi-grid, .product-grid, .publisher-layout { grid-template-columns: 1fr; }
+
+    .cmd-pre {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #f0fdf4;
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    @media (max-width: 1120px) {
+      .route-matrix { grid-template-columns: 1fr; }
+      .publisher-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .admin-console { height: auto; overflow: visible; }
+      .workbench-body { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--border); max-height: 360px; }
     }
   </style>
 </head>
 <body>
-  <!-- 1. 默认锁屏门禁：不向公众展示任何软件列表与下载链接 -->
+  <!-- 1. 口令解锁屏（未输入正确口令前不渲染任何业务数据） -->
   <section class="gate-screen" id="gate-screen">
     <div class="gate-card">
-      <div class="gate-badge">🔒 PRIVATE RELEASE CONSOLE · 非公开后台</div>
-      <h1>私人软件发布与热更新管理台</h1>
-      <p>
-        本页面为作者私人发布管理后台，已关闭前台汇总展示。各软件均通过各自的独立发布页单独分发，互不串联。请输入管理口令解锁后台：
+      <div class="gate-badge">
+        <span class="gate-dot"></span>
+        <span>Qingyumin Studio · 私人发布与更新管理后台</span>
+      </div>
+      <h1 class="gate-title">多产品独立发布管理台</h1>
+      <p class="gate-desc">
+        本入口仅供软件作者本人管理旗下各款桌面软件的对外独立发布页、下载直链与客户端 <code>version.json</code> 在线热更新配置。普通用户请直接访问对应软件的专属独立网址。
       </p>
-      <form class="gate-form" id="gate-form">
+      <form class="gate-form" id="gate-form" autocomplete="off">
+        <label class="gate-label" for="admin-key-input">管理员授权口令</label>
         <input
           type="password"
-          class="input"
           id="admin-key-input"
-          placeholder="请输入作者管理口令..."
-          autocomplete="off"
+          class="gate-input"
+          placeholder="请输入管理口令解锁产品清单..."
           required
         />
-        <button type="submit" class="btn btn-primary" id="admin-unlock-btn">解锁进入私人发布后台</button>
+        <button type="submit" class="gate-btn">解锁进入多产品管理后台</button>
         <div class="gate-err" id="gate-err" role="alert"></div>
       </form>
+      <div class="gate-foot">
+        🔒 架构隔离策略：各款软件拥有各自独立的发布网址（如 <code>/inklet/</code>、<code>/swiftclean/</code>）与独立更新源，彼此零互链、零交叉曝光。
+      </div>
     </div>
   </section>
 
-  <!-- 2. 解锁后渲染的私人发布后台（锁屏状态下 DOM 为空） -->
-  <div id="admin-console" hidden>
-    <header class="admin-topbar">
-      <div class="wrap admin-topbar-inner">
-        <div class="admin-brand">
-          <span>🛡 达芬奇Vincent · 私人软件发布与在线热更新后台</span>
-          <span class="pill-private">前台已封闭 · 单品独立发布页隔离模式</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-ghost btn-sm" id="probe-all-btn">📡 全量探测在线更新源</button>
-          <a href="#ota-publisher-sec" class="btn btn-primary btn-sm">🚀 在线更新发布工作台</a>
-          <button type="button" class="btn btn-ghost btn-sm" id="lock-console-btn">🔒 锁定退出后台</button>
-        </div>
+  <!-- 2. 解锁后的明亮清新科技风：左侧软件清单 + 右侧选中软件详情工作台 -->
+  <div class="admin-console" id="admin-console" hidden>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-logo">Q</span>
+        <span>Qingyumin 多产品发布与热更新后台</span>
+        <span class="topbar-tag" id="total-products-badge">已纳管 6 款软件</span>
+        <span class="topbar-meta">左侧点选软件 · 右侧一键管理发布页与 OTA 升级源</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="probe-all-btn">🔄 巡检全部线上 version.json</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lock-console-btn">🔒 锁定退出</button>
       </div>
     </header>
 
-    <main class="wrap">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">纳管独立软件总数</div>
-          <div class="kpi-val" id="kpi-total">6 款</div>
+    <div class="workbench-body">
+      <!-- 左侧：可搜索、可分类筛选的软件清单（产品不断增加也无需上下翻找） -->
+      <aside class="sidebar" aria-label="纳管软件目录清单">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <span class="sidebar-title">软件目录清单</span>
+            <span class="sidebar-count" id="sidebar-visible-count">6 / 6 款</span>
+          </div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              id="product-search-input"
+              class="search-input"
+              placeholder="搜索软件名称、ID 或版本号..."
+              aria-label="搜索软件名称、ID 或版本号"
+            />
+          </div>
+          <div class="filter-tabs" id="category-filter-tabs" role="tablist">
+            <button type="button" class="filter-tab is-active" data-cat="all">全部</button>
+            <button type="button" class="filter-tab" data-cat="ink">写作与排版</button>
+            <button type="button" class="filter-tab" data-cat="system">系统与效率</button>
+          </div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">防顺藤摸瓜隔离状态</div>
-          <div class="kpi-val">100% 独立页隔离</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">在线热更新源 (version.json)</div>
-          <div class="kpi-val" id="kpi-online">实时探测中...</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">数字签名防篡改体系</div>
-          <div class="kpi-val">RSA-2048 + SHA-256</div>
-        </div>
-      </div>
 
-      <div class="sec-title-row">
-        <div>
-          <h2>一、各软件独立发布地址页与在线更新汇总管理</h2>
-          <span style="font-size:13px;color:var(--text-sub);">每款软件均拥有独立发布页地址（外部访客仅能访问单品页，无法跨软件浏览或批量下载其他软件）</span>
+        <div class="product-list" id="sidebar-product-list" role="listbox" aria-label="软件列表"></div>
+
+        <div class="sidebar-footer">
+          <span>支持无限横向扩容纳管</span>
+          <span>独立路由 100% 隔离</span>
         </div>
-      </div>
+      </aside>
 
-      <div class="product-grid" id="product-grid"></div>
+      <!-- 右侧：当前选中软件的独立发布地址、下载直链与在线更新发布台 -->
+      <main class="detail-pane" id="detail-pane">
+        <!-- 卡片 1：当前选中软件概览与对外独立网址/直链分发 -->
+        <section class="panel-card" aria-labelledby="selected-prod-name">
+          <div class="selected-header">
+            <div class="selected-brand">
+              <img class="selected-icon" id="selected-prod-icon" src="./assets/products/inklet-icon.png" alt="" />
+              <div>
+                <div class="selected-title-row">
+                  <h2 class="selected-title" id="selected-prod-name">Inklet 墨点</h2>
+                  <span class="ver-pill" id="selected-prod-ver">v0.11.20</span>
+                  <span class="status-chip" id="selected-live-chip">正在检测线上源...</span>
+                </div>
+                <p class="selected-summary" id="selected-prod-summary"></p>
+                <div class="selected-meta-strip">
+                  <span>所属系列：<strong id="selected-prod-series"></strong></span>
+                  <span>运行平台：<strong id="selected-prod-platform"></strong></span>
+                  <span>包体规格：<strong id="selected-prod-footprint"></strong></span>
+                  <span>更新机制：<strong id="selected-prod-mode"></strong></span>
+                </div>
+              </div>
+            </div>
 
-      <div class="sec-title-row" id="ota-publisher-sec">
-        <div>
-          <h2>二、软件在线更新发布与 version.json 签名配置台</h2>
-          <span style="font-size:13px;color:var(--text-sub);">选择任一软件，配置新版本号、下载直链、SHA-256 与更新说明，一键生成或下载对应的 <code>releases/&lt;id&gt;/version.json</code> 并推送全网热更新</span>
-        </div>
-      </div>
+            <div class="selected-cta-group">
+              <a class="btn btn-primary" id="selected-open-page-btn" href="./inklet/" target="_blank" rel="noopener">
+                🌐 打开对外独立发布页 ↗
+              </a>
+              <button type="button" class="btn btn-secondary" id="selected-copy-page-btn">
+                📋 复制独立发布页网址
+              </button>
+              <a class="btn btn-ghost" id="selected-open-repo-btn" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">
+                GitHub 仓库 ↗
+              </a>
+            </div>
+          </div>
 
-      <section class="publisher-layout">
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="field-grid">
+          <div class="route-matrix">
+            <div class="route-box">
+              <div class="route-box-head">
+                <span class="route-box-label">① 对外独立发布页网址（发给用户）</span>
+                <span class="route-box-tag">单品专属入口</span>
+              </div>
+              <div class="route-url-row">
+                <a class="route-url" id="route-page-link" href="https://qingyumin.github.io/inklet/" target="_blank" rel="noopener">https://qingyumin.github.io/inklet/</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-page-btn">复制</button>
+              </div>
+            </div>
+
+            <div class="route-box">
+              <div class="route-box-head">
+                <span class="route-box-label">② 客户端在线更新源（version.json）</span>
+                <span class="route-box-tag">OTA 自动检测</span>
+              </div>
+              <div class="route-url-row">
+                <a class="route-url" id="route-feed-link" href="https://qingyumin.github.io/releases/inklet/version.json" target="_blank" rel="noopener">https://qingyumin.github.io/releases/inklet/version.json</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-feed-btn">复制</button>
+              </div>
+            </div>
+
+            <div class="route-box">
+              <div class="route-box-head">
+                <span class="route-box-label">③ 发行包 CDN 下载直链</span>
+                <span class="route-box-tag">高速分发</span>
+              </div>
+              <div class="route-url-row">
+                <a class="route-url" id="route-dl-link" href="https://qingyumin.github.io/releases/inklet/Inklet-0.11.20-Windows-x64.zip" target="_blank" rel="noopener">https://qingyumin.github.io/releases/inklet/Inklet-0.11.20-Windows-x64.zip</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-dl-btn">复制</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 卡片 2：当前选中软件的在线更新（version.json）可视化编辑与签名发布台 -->
+        <section class="panel-card" aria-labelledby="publisher-heading">
+          <div class="publisher-head">
             <div>
-              <label class="field-label" for="pub-select">目标发布软件</label>
-              <select class="input" id="pub-select"></select>
+              <h3 class="publisher-title" id="publisher-heading">
+                <span>🚀 在线更新配置与 <code>version.json</code> 发布工作台</span>
+                <span class="ver-pill" id="publisher-target-badge">当前管理：Inklet 墨点</span>
+              </h3>
+              <p class="publisher-sub">
+                在左侧清单切换软件后，此处自动加载该软件的版本清单。修改参数可实时生成标准 <code>version.json</code>，支持客户端启动自动提示新版本与一键升级。
+              </p>
             </div>
-            <div>
-              <label class="field-label" for="pub-version">最新版本号 (latestVersion)</label>
-              <input type="text" class="input" id="pub-version" />
-            </div>
-          </div>
-
-          <div class="field-grid">
-            <div>
-              <label class="field-label" for="pub-date">发布日期 (publishedAt)</label>
-              <input type="text" class="input" id="pub-date" />
-            </div>
-            <div>
-              <label class="field-label" for="pub-page-url">对应独立发布页地址 (webUrl)</label>
-              <input type="text" class="input" id="pub-page-url" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="pull-live-manifest-btn">🔄 读取线上实时 version.json</button>
+              <button type="button" class="btn btn-primary btn-sm" id="download-manifest-btn">💾 下载 version.json 文件</button>
             </div>
           </div>
 
-          <div>
-            <label class="field-label" for="pub-dl-url">在线更新安装包 / 便携包直链 (downloadUrl / exeUrl)</label>
-            <input type="text" class="input" id="pub-dl-url" />
-          </div>
+          <div class="publisher-grid">
+            <!-- 左侧表单 -->
+            <div class="form-stack">
+              <div class="field-row">
+                <div>
+                  <label class="field-label" for="pub-version">最新版本号 (latestVersion)</label>
+                  <input type="text" class="input mono" id="pub-version" />
+                </div>
+                <div>
+                  <label class="field-label" for="pub-date">发布日期 (publishedAt)</label>
+                  <input type="text" class="input mono" id="pub-date" />
+                </div>
+              </div>
 
-          <div class="field-grid">
-            <div>
-              <label class="field-label" for="pub-size">文件大小字节数 (sizeBytes)</label>
-              <input type="number" class="input" id="pub-size" />
+              <div class="field-row">
+                <div>
+                  <label class="field-label" for="pub-page-url">对外独立发布页网址 (webUrl)</label>
+                  <input type="text" class="input mono" id="pub-page-url" />
+                </div>
+                <div>
+                  <label class="field-label" for="pub-dl-url">在线升级包下载直链 (downloadUrl / exeUrl)</label>
+                  <input type="text" class="input mono" id="pub-dl-url" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div>
+                  <label class="field-label" for="pub-size">安装包字节大小 (sizeBytes)</label>
+                  <input type="number" class="input mono" id="pub-size" />
+                </div>
+                <div>
+                  <label class="field-label" for="pub-sha256">SHA-256 完整性校验值</label>
+                  <input type="text" class="input mono" id="pub-sha256" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="pub-summary">版本更新一句话摘要 (summary)</label>
+                <input type="text" class="input" id="pub-summary" />
+              </div>
+
+              <div>
+                <label class="field-label" for="pub-notes">客户端新版本弹窗更新说明 (notes / changelog，每行一条)</label>
+                <textarea class="input" id="pub-notes" rows="4"></textarea>
+              </div>
             </div>
-            <div>
-              <label class="field-label" for="pub-sha256">SHA-256 哈希校验值</label>
-              <input type="text" class="input" id="pub-sha256" />
+
+            <!-- 右侧实时生成的 JSON 与签名命令 -->
+            <div class="code-panel">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="field-label" style="margin:0;" id="manifest-target-label">生成预览：releases/inklet/version.json</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-manifest-btn">📋 复制 JSON</button>
+              </div>
+              <pre class="code-pre" id="generated-manifest-box"></pre>
+
+              <div style="margin-top:4px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span class="field-label" style="margin:0;">一键 RSA-2048 签名并推送至 GitHub Pages 命令</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="copy-cmd-btn">⚡ 复制发布命令</button>
+                </div>
+                <pre class="cmd-pre" id="publish-cmd-box">pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -PushToGitHub</pre>
+              </div>
             </div>
           </div>
-
-          <div>
-            <label class="field-label" for="pub-summary">版本更新摘要 (summary)</label>
-            <input type="text" class="input" id="pub-summary" />
-          </div>
-
-          <div>
-            <label class="field-label" for="pub-notes">更新说明条目 (notes / changelog，每行一条)</label>
-            <textarea class="input" id="pub-notes" rows="4"></textarea>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="field-label" style="margin:0;" id="manifest-target-label">生成预览: releases/inklet/version.json</span>
-            <span class="status-chip" id="live-probe-chip">就绪</span>
-          </div>
-          <pre class="code-pre" id="generated-manifest-box"></pre>
-
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="btn btn-primary btn-sm" id="download-manifest-btn">💾 下载 version.json</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="copy-manifest-btn">📋 复制 version.json 内容</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="pull-live-manifest-btn">🔄 读取线上实时 version.json</button>
-          </div>
-
-          <div style="margin-top:6px;">
-            <span class="field-label">一键 RSA-2048 签名并同步发布至 GitHub Pages 命令</span>
-            <pre class="code-pre" id="publish-cmd-box" style="max-height:92px;color:#7dd3fc;">powershell -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -Push</pre>
-            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-ghost btn-sm" id="copy-cmd-btn">⚡ 复制一键签名发布命令</button>
-              <a class="btn btn-ghost btn-sm" id="open-target-page-btn" href="./inklet/" target="_blank" rel="noopener">🔗 打开该软件独立发布页 ↗</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   </div>
 
   <script>
     (function () {
-      var ENCRYPTED_CATALOG = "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";
+      var ENCRYPTED_CATALOG = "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";
       var STORAGE_KEY = "qy_private_admin_token_v1";
       var products = [];
       var liveManifests = {};
       var currentProductId = "inklet";
+      var currentCategory = "all";
+      var searchKeyword = "";
 
       function decryptCatalog(key) {
         try {
@@ -518,202 +1114,196 @@
         var old = btn.textContent;
         navigator.clipboard.writeText(text).then(function () {
           btn.textContent = "✓ 已复制";
-          setTimeout(function () { btn.textContent = old; }, 1300);
+          setTimeout(function () { btn.textContent = old; }, 1200);
         });
       }
 
-      function renderCards() {
-        var grid = document.getElementById("product-grid");
-        grid.innerHTML = "";
-        products.forEach(function (p) {
-          var card = document.createElement("article");
-          card.className = "prod-card" + (p.id === currentProductId ? " is-editing" : "");
-          card.id = "admin-card-" + p.id;
-          card.innerHTML =
-            '<div class="prod-head">' +
-              '<div>' +
-                '<h3 class="prod-name">' + p.name + ' <span style="color:var(--accent);font-family:var(--font-mono);font-size:14px;">v' + p.latestVersion + '</span></h3>' +
-                '<div class="prod-meta">' + p.series + ' · ' + p.platform + ' · ' + p.footprint + '</div>' +
+      function getFilteredProducts() {
+        return products.filter(function (p) {
+          var matchCat = currentCategory === "all" || p.category === currentCategory;
+          if (!matchCat) return false;
+          if (!searchKeyword) return true;
+          var kw = searchKeyword.toLowerCase();
+          return (
+            p.name.toLowerCase().indexOf(kw) >= 0 ||
+            p.id.toLowerCase().indexOf(kw) >= 0 ||
+            p.latestVersion.toLowerCase().indexOf(kw) >= 0 ||
+            p.series.toLowerCase().indexOf(kw) >= 0
+          );
+        });
+      }
+
+      function renderSidebarList() {
+        var listEl = document.getElementById("sidebar-product-list");
+        listEl.innerHTML = "";
+        var filtered = getFilteredProducts();
+        document.getElementById("total-products-badge").textContent = "已纳管 " + products.length + " 款软件";
+        document.getElementById("sidebar-visible-count").textContent = filtered.length + " / " + products.length + " 款";
+
+        filtered.forEach(function (p) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "product-nav-item" + (p.id === currentProductId ? " is-selected" : "");
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", p.id === currentProductId ? "true" : "false");
+
+          var live = liveManifests[p.id];
+          var statusDotClass = "status-dot";
+          var statusText = "待检测";
+          if (live && live.latestVersion) {
+            if (live.latestVersion === p.latestVersion) {
+              statusDotClass = "status-dot is-ok";
+              statusText = "线上已同步";
+            } else {
+              statusDotClass = "status-dot is-warn";
+              statusText = "线上 v" + live.latestVersion;
+            }
+          }
+
+          btn.innerHTML =
+            '<img class="product-nav-icon" src="' + p.icon + '" alt="" />' +
+            '<div class="product-nav-info">' +
+              '<div class="product-nav-name-row">' +
+                '<span class="product-nav-name">' + p.name + '</span>' +
+                '<span class="product-nav-ver">v' + p.latestVersion + '</span>' +
               '</div>' +
-              '<span class="status-chip" id="probe-badge-' + p.id + '">待探测</span>' +
-            '</div>' +
-            '<div class="route-box">' +
-              '<div class="route-line">' +
-                '<span style="color:var(--text-sub);">独立发布页地址:</span>' +
-                '<a class="route-url" href="' + p.pagePath + '" target="_blank" rel="noopener">' + p.pageUrl + ' ↗</a>' +
+              '<div class="product-nav-sub">' +
+                '<span class="product-nav-series">' + p.series + '</span>' +
+                '<span class="product-nav-status"><span class="' + statusDotClass + '"></span><span>' + statusText + '</span></span>' +
               '</div>' +
-              '<div class="route-line">' +
-                '<span style="color:var(--text-sub);">在线更新清单源:</span>' +
-                '<span class="route-url">' + p.feedUrl + '</span>' +
-              '</div>' +
-              '<div class="route-line">' +
-                '<span style="color:var(--text-sub);">热更新策略:</span>' +
-                '<span style="color:var(--text-main);">' + p.autoUpdateMode + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="action-bar">' +
-              '<a class="btn btn-primary btn-sm" href="' + p.pagePath + '" target="_blank" rel="noopener">🔗 打开独立发布页</a>' +
-              '<button type="button" class="btn btn-ghost btn-sm" data-copy-page="' + p.pageUrl + '">📋 复制独立页地址</button>' +
-              '<button type="button" class="btn btn-ghost btn-sm" data-edit-ota="' + p.id + '">🚀 在线更新发布</button>' +
-              '<button type="button" class="btn btn-ghost btn-sm" data-copy-feed="' + p.feedUrl + '">📋 复制更新源</button>' +
-              '<button type="button" class="btn btn-ghost btn-sm" data-copy-dl="' + p.downloadUrl + '">📦 复制下载直链</button>' +
             '</div>';
-          grid.appendChild(card);
-        });
 
-        grid.querySelectorAll("[data-copy-page]").forEach(function (b) {
-          b.addEventListener("click", function () { copyText(b.getAttribute("data-copy-page"), b); });
-        });
-        grid.querySelectorAll("[data-copy-feed]").forEach(function (b) {
-          b.addEventListener("click", function () { copyText(b.getAttribute("data-copy-feed"), b); });
-        });
-        grid.querySelectorAll("[data-copy-dl]").forEach(function (b) {
-          b.addEventListener("click", function () { copyText(b.getAttribute("data-copy-dl"), b); });
-        });
-        grid.querySelectorAll("[data-edit-ota]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            selectProductForPublisher(b.getAttribute("data-edit-ota"));
-            document.getElementById("ota-publisher-sec").scrollIntoView({ behavior: "smooth" });
+          btn.addEventListener("click", function () {
+            selectProduct(p.id);
           });
+          listEl.appendChild(btn);
         });
       }
 
-      function populateSelect() {
-        var sel = document.getElementById("pub-select");
-        sel.innerHTML = "";
-        products.forEach(function (p) {
-          var opt = document.createElement("option");
-          opt.value = p.id;
-          opt.textContent = p.name + " (" + p.id + " · v" + p.latestVersion + ")";
-          sel.appendChild(opt);
-        });
-        sel.value = currentProductId;
-      }
+      function selectProduct(prodId) {
+        var p = products.find(function (x) { return x.id === prodId; }) || products[0];
+        if (!p) return;
+        currentProductId = p.id;
+        renderSidebarList();
 
-      function selectProductForPublisher(id) {
-        currentProductId = id;
-        var p = products.find(function (x) { return x.id === id; }) || products[0];
-        var live = liveManifests[id] || {};
-        document.getElementById("pub-select").value = p.id;
-        document.getElementById("pub-version").value = live.latestVersion || p.latestVersion;
-        document.getElementById("pub-date").value = live.publishedAt || p.publishedAt;
-        document.getElementById("pub-page-url").value = p.pageUrl;
-        document.getElementById("pub-dl-url").value = live.downloadUrl || live.exeUrl || p.downloadUrl;
-        document.getElementById("pub-size").value = live.sizeBytes !== undefined ? live.sizeBytes : p.sizeBytes;
-        document.getElementById("pub-sha256").value = live.sha256 || p.sha256 || "";
-        document.getElementById("pub-summary").value = live.summary || p.summary || "";
-        var notesArr = live.notes || live.changelog || p.notes || [];
+        var live = liveManifests[p.id];
+        var eff = live || p;
+
+        document.getElementById("selected-prod-icon").src = p.icon;
+        document.getElementById("selected-prod-name").textContent = p.name;
+        document.getElementById("selected-prod-ver").textContent = "v" + (eff.latestVersion || p.latestVersion);
+        document.getElementById("selected-prod-summary").textContent = eff.summary || p.summary;
+        document.getElementById("selected-prod-series").textContent = p.series;
+        document.getElementById("selected-prod-platform").textContent = p.platform;
+        document.getElementById("selected-prod-footprint").textContent = p.footprint;
+        document.getElementById("selected-prod-mode").textContent = p.autoUpdateMode;
+
+        var liveChip = document.getElementById("selected-live-chip");
+        if (live && live.latestVersion) {
+          liveChip.className = "status-chip is-live";
+          liveChip.textContent = "● 线上 version.json 已就绪 (v" + live.latestVersion + ")";
+        } else {
+          liveChip.className = "status-chip";
+          liveChip.textContent = "● 本地就绪 v" + p.latestVersion;
+        }
+
+        document.getElementById("selected-open-page-btn").href = p.pagePath;
+        document.getElementById("selected-open-repo-btn").href = p.repoUrl;
+
+        var pageLink = document.getElementById("route-page-link");
+        pageLink.href = p.pageUrl;
+        pageLink.textContent = p.pageUrl;
+
+        var feedLink = document.getElementById("route-feed-link");
+        feedLink.href = p.feedUrl;
+        feedLink.textContent = p.feedUrl;
+
+        var dlUrl = eff.downloadUrl || p.downloadUrl;
+        var dlLink = document.getElementById("route-dl-link");
+        dlLink.href = dlUrl;
+        dlLink.textContent = dlUrl;
+
+        document.getElementById("publisher-target-badge").textContent = "当前管理：" + p.name;
+        document.getElementById("pub-version").value = eff.latestVersion || p.latestVersion;
+        document.getElementById("pub-date").value = eff.publishedAt || p.publishedAt;
+        document.getElementById("pub-page-url").value = eff.webUrl || p.pageUrl;
+        document.getElementById("pub-dl-url").value = dlUrl;
+        document.getElementById("pub-size").value = eff.sizeBytes != null ? eff.sizeBytes : p.sizeBytes;
+        document.getElementById("pub-sha256").value = eff.sha256 != null ? eff.sha256 : p.sha256;
+        document.getElementById("pub-summary").value = eff.summary || p.summary;
+        var notesArr = (eff.notes && eff.notes.length) ? eff.notes : (p.notes || []);
         document.getElementById("pub-notes").value = notesArr.join("\n");
-        document.getElementById("manifest-target-label").textContent = "生成预览: releases/" + p.id + "/version.json";
-        document.getElementById("open-target-page-btn").href = p.pagePath;
-        document.querySelectorAll(".prod-card").forEach(function (c) {
-          c.classList.toggle("is-editing", c.id === "admin-card-" + p.id);
-        });
+
         updateGeneratedManifestPreview();
       }
 
-      function buildManifestObject() {
+      function buildManifestFromForm() {
         var p = products.find(function (x) { return x.id === currentProductId; }) || products[0];
-        var live = liveManifests[currentProductId] || {};
-        var ver = document.getElementById("pub-version").value.trim();
-        var date = document.getElementById("pub-date").value.trim();
-        var pageUrl = document.getElementById("pub-page-url").value.trim();
-        var dlUrl = document.getElementById("pub-dl-url").value.trim();
-        var size = Number(document.getElementById("pub-size").value) || 0;
-        var sha = document.getElementById("pub-sha256").value.trim().toUpperCase();
-        var summary = document.getElementById("pub-summary").value.trim();
-        var notes = document.getElementById("pub-notes").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        var live = liveManifests[p.id] || {};
+        var ver = document.getElementById("pub-version").value.trim() || p.latestVersion;
+        var dateStr = document.getElementById("pub-date").value.trim() || p.publishedAt;
+        var webUrl = document.getElementById("pub-page-url").value.trim() || p.pageUrl;
+        var dlUrl = document.getElementById("pub-dl-url").value.trim() || p.downloadUrl;
+        var sizeNum = parseInt(document.getElementById("pub-size").value, 10) || 0;
+        var shaStr = document.getElementById("pub-sha256").value.trim().toUpperCase();
+        var summaryStr = document.getElementById("pub-summary").value.trim() || p.summary;
+        var notesLines = document.getElementById("pub-notes").value
+          .split(/\r?\n/)
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean);
 
         return {
           productId: p.id,
           name: p.name,
           latestVersion: ver,
-          minVersion: live.minVersion || "0.11.0",
-          publishedAt: date,
-          summary: summary,
+          minVersion: "0.11.0",
+          publishedAt: dateStr,
+          summary: summaryStr,
           downloadUrl: dlUrl,
           exeUrl: dlUrl,
-          fallbackUrl: p.cdnFeedUrl.replace("/version.json", "/" + dlUrl.split("/").pop()),
-          webUrl: pageUrl,
+          fallbackUrl: live.fallbackUrl || dlUrl,
+          fallbackExeUrl: live.fallbackExeUrl || dlUrl,
+          portableUrl: dlUrl,
+          webUrl: webUrl,
           repoUrl: p.repoUrl,
-          sizeBytes: size,
-          sha256: sha,
-          rsaSignature: live.rsaSignature || "由 Sync-ProductsAndPublish.ps1 使用作者 RSA-2048 私钥自动签名注入",
-          notes: notes,
-          changelog: notes
+          sizeBytes: sizeNum,
+          sha256: shaStr,
+          rsaSignature: live.rsaSignature || "<由 Sync-ProductsAndPublish.ps1 使用私钥自动计算 RSA-2048 签名>",
+          notes: notesLines,
+          changelog: notesLines
         };
       }
 
       function updateGeneratedManifestPreview() {
-        var obj = buildManifestObject();
-        document.getElementById("generated-manifest-box").textContent = JSON.stringify(obj, null, 2);
+        var m = buildManifestFromForm();
+        document.getElementById("manifest-target-label").textContent = "生成预览：releases/" + m.productId + "/version.json";
+        document.getElementById("generated-manifest-box").textContent = JSON.stringify(m, null, 2);
+        document.getElementById("publish-cmd-box").textContent =
+          "pwsh -NoProfile -ExecutionPolicy Bypass -File .\\tools\\Sync-ProductsAndPublish.ps1 -PushToGitHub";
       }
 
-      ["pub-version", "pub-date", "pub-page-url", "pub-dl-url", "pub-size", "pub-sha256", "pub-summary", "pub-notes"].forEach(function (id) {
-        document.getElementById(id).addEventListener("input", updateGeneratedManifestPreview);
-      });
-
-      document.getElementById("pub-select").addEventListener("change", function (e) {
-        selectProductForPublisher(e.target.value);
-      });
-
-      document.getElementById("copy-manifest-btn").addEventListener("click", function () {
-        copyText(document.getElementById("generated-manifest-box").textContent, this);
-      });
-
-      document.getElementById("copy-cmd-btn").addEventListener("click", function () {
-        copyText(document.getElementById("publish-cmd-box").textContent, this);
-      });
-
-      document.getElementById("download-manifest-btn").addEventListener("click", function () {
-        var blob = new Blob([document.getElementById("generated-manifest-box").textContent + "\n"], { type: "application/json;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "version.json";
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 500);
-      });
+      function probeProductFeed(p) {
+        return fetch(p.feedPath + "?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && data.latestVersion) {
+              liveManifests[p.id] = data;
+            }
+          })
+          .catch(function () {})
+          .finally(function () {
+            renderSidebarList();
+            if (p.id === currentProductId) {
+              selectProduct(currentProductId);
+            }
+          });
+      }
 
       function probeAllFeeds() {
-        var onlineCount = 0;
-        var doneCount = 0;
         products.forEach(function (p) {
-          var badge = document.getElementById("probe-badge-" + p.id);
-          if (badge) badge.textContent = "探测中...";
-          var t0 = performance.now();
-          fetch(p.feedPath + "?t=" + Date.now(), { cache: "no-store" })
-            .then(function (r) {
-              if (!r.ok) throw new Error("HTTP " + r.status);
-              return r.json();
-            })
-            .then(function (data) {
-              var ms = Math.max(1, Math.round(performance.now() - t0));
-              onlineCount++;
-              liveManifests[p.id] = data;
-              if (data.latestVersion) p.latestVersion = data.latestVersion;
-              if (badge) {
-                badge.textContent = "✓ v" + (data.latestVersion || p.latestVersion) + " · " + ms + "ms";
-              }
-              if (p.id === currentProductId) {
-                selectProductForPublisher(currentProductId);
-                document.getElementById("live-probe-chip").textContent = "线上同步 v" + (data.latestVersion || p.latestVersion);
-              }
-            })
-            .catch(function () {
-              if (badge) badge.textContent = "离线快照 v" + p.latestVersion;
-            })
-            .finally(function () {
-              doneCount++;
-              if (doneCount === products.length) {
-                document.getElementById("kpi-online").textContent = onlineCount + " / " + products.length + " 在线";
-              }
-            });
+          probeProductFeed(p);
         });
       }
-
-      document.getElementById("probe-all-btn").addEventListener("click", probeAllFeeds);
-      document.getElementById("pull-live-manifest-btn").addEventListener("click", probeAllFeeds);
 
       function unlockWithKey(key) {
         var decoded = decryptCatalog(key);
@@ -722,10 +1312,8 @@
         sessionStorage.setItem(STORAGE_KEY, key);
         document.getElementById("gate-screen").hidden = true;
         document.getElementById("admin-console").hidden = false;
-        document.getElementById("kpi-total").textContent = products.length + " 款";
-        populateSelect();
-        renderCards();
-        selectProductForPublisher("inklet");
+        renderSidebarList();
+        selectProduct(products[0].id);
         probeAllFeeds();
         return true;
       }
@@ -734,7 +1322,7 @@
         e.preventDefault();
         var key = document.getElementById("admin-key-input").value.trim();
         if (!unlockWithKey(key)) {
-          document.getElementById("gate-err").textContent = "管理口令不正确，无法解密私人发布台数据。";
+          document.getElementById("gate-err").textContent = "管理口令不正确，无法解锁多产品管理后台。";
         } else {
           document.getElementById("gate-err").textContent = "";
         }
@@ -743,13 +1331,73 @@
       document.getElementById("lock-console-btn").addEventListener("click", function () {
         sessionStorage.removeItem(STORAGE_KEY);
         products = [];
-        document.getElementById("product-grid").innerHTML = "";
+        document.getElementById("sidebar-product-list").innerHTML = "";
         document.getElementById("admin-console").hidden = true;
         document.getElementById("gate-screen").hidden = false;
         document.getElementById("admin-key-input").value = "";
       });
 
-      // 支持已登录会话恢复
+      document.getElementById("product-search-input").addEventListener("input", function (e) {
+        searchKeyword = e.target.value.trim();
+        renderSidebarList();
+      });
+
+      document.getElementById("category-filter-tabs").addEventListener("click", function (e) {
+        var tab = e.target.closest("[data-cat]");
+        if (!tab) return;
+        currentCategory = tab.getAttribute("data-cat");
+        document.querySelectorAll("#category-filter-tabs .filter-tab").forEach(function (b) {
+          b.classList.toggle("is-active", b === tab);
+        });
+        renderSidebarList();
+      });
+
+      ["pub-version", "pub-date", "pub-page-url", "pub-dl-url", "pub-size", "pub-sha256", "pub-summary", "pub-notes"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", updateGeneratedManifestPreview);
+      });
+
+      document.getElementById("selected-copy-page-btn").addEventListener("click", function () {
+        copyText(document.getElementById("route-page-link").textContent, this);
+      });
+      document.getElementById("copy-route-page-btn").addEventListener("click", function () {
+        copyText(document.getElementById("route-page-link").textContent, this);
+      });
+      document.getElementById("copy-route-feed-btn").addEventListener("click", function () {
+        copyText(document.getElementById("route-feed-link").textContent, this);
+      });
+      document.getElementById("copy-route-dl-btn").addEventListener("click", function () {
+        copyText(document.getElementById("route-dl-link").textContent, this);
+      });
+
+      document.getElementById("copy-manifest-btn").addEventListener("click", function () {
+        copyText(document.getElementById("generated-manifest-box").textContent, this);
+      });
+      document.getElementById("copy-cmd-btn").addEventListener("click", function () {
+        copyText(document.getElementById("publish-cmd-box").textContent, this);
+      });
+
+      document.getElementById("download-manifest-btn").addEventListener("click", function () {
+        var m = buildManifestFromForm();
+        var blob = new Blob([JSON.stringify(m, null, 2)], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "version.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      document.getElementById("pull-live-manifest-btn").addEventListener("click", function () {
+        var p = products.find(function (x) { return x.id === currentProductId; });
+        if (p) probeProductFeed(p);
+      });
+
+      document.getElementById("probe-all-btn").addEventListener("click", function () {
+        probeAllFeeds();
+      });
+
       var saved = sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
         unlockWithKey(saved);
