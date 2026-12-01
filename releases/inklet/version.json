@@ -12,17 +12,17 @@
     "setupUrl":  "",
     "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.20-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4835408,
-    "sha256":  "14C678F1A36BD79BC23160D4C36C25D33A70AC29D886EC4B665B5866F33FBE5F",
-    "rsaSignature":  "FYjF/SEFRN0Sx4X9HSTOrnMcELHLZhzgCRq8yzZrnR0KHO9E1+AszlC65EqJ+uIWeM+w2T+pw3cKOVwmpeHDRxYlH7VkDttcusK9KefbwBWyywCyQG+OC0NIrT9XOIDVCYQSyXbzRKACle53sqvpJRNwbTvqWS19vaR2ZVsDWeFaSSw5n2Bk5WR8VKH8lzuTMgLWNag2aPseNp3Su0iIxiQ8dXS+EPKtLc5eejWO1PatJCoSt020gn9SzoWBkTO4qnlJBpiVg8ChUR+H1NzQh5AeNb4vMd6CYH+ooDCwFmjPnSS9RvtWc3rUA++/KI1BlWT8fV3svt5ZYXSnWv4AHA==",
+    "sizeBytes":  4835612,
+    "sha256":  "0F7DFFC21B2FC522B472D4CF6137480F803E098074909522B31D7B46940607A0",
+    "rsaSignature":  "g2/QaJAKD9l4s5yXgl/3tYQL8/4QfwqBWc2PWajIymqZQfmz84t73I3Xz4AwL/3VcvJCOH0c3QpQIc+qBYapa7Au+KVQbmCf8aR79Se6wbcHy7Sm1X6CSL60nmLSgdIaOa6b060TC6EUICAtqveOI6X9vo+ligWhb0VS2HK3wBmZNX5u4HYSVangvepWQY0ZEMDF8Tcj2I2ak13N0hwXDLF72tWh8szhm0w9ZOE1A1gkbmouYm4xPM47aUAZBocs/X+SiLySo/qgnUuAm3L4bXnHXI4iMAjj28GHQkaQnmiVgz7rjbBrjxCMFB4+Dsia6mczlxEQZ9zOxOl3Px4KHA==",
     "notes":  [
-                  "优化「软件说明」在线更新布局为上下两行（产品官方主页 + 自动版本提示），对齐桌面原生阅读动线",
-                  "软件启动就绪后自动探测多源更新清单，发现新版自动点亮顶栏胶囊并弹出墨点翡翠毛玻璃升级窗",
-                  "支持 RSA-2048 官方签名与 SHA-256 完整性核验，便携包自动解锁资源并原地热替换重启"
+                  "重构文档目录树层级引导线，同级与子级竖线连续贯通",
+                  "优化软件说明双行更新布局，对齐桌面原生阅读动线",
+                  "支持启动自动检测新版弹窗与 RSA-2048 验签原地热更新"
               ],
     "changelog":  [
-                      "优化「软件说明」在线更新布局为上下两行（产品官方主页 + 自动版本提示），对齐桌面原生阅读动线",
-                      "软件启动就绪后自动探测多源更新清单，发现新版自动点亮顶栏胶囊并弹出墨点翡翠毛玻璃升级窗",
-                      "支持 RSA-2048 官方签名与 SHA-256 完整性核验，便携包自动解锁资源并原地热替换重启"
+                      "重构文档目录树层级引导线，同级与子级竖线连续贯通",
+                      "优化软件说明双行更新布局，对齐桌面原生阅读动线",
+                      "支持启动自动检测新版弹窗与 RSA-2048 验签原地热更新"
                   ]
 }
