@@ -80,9 +80,6 @@
             <button type="button" class="btn btn-ghost" id="open-demo-update-btn">
               ✨ 预览软件内自动弹窗一键更新
             </button>
-            <a class="btn btn-ghost" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">
-              GitHub 开源仓库 ↗
-            </a>
           </div>
 
           <div class="meta-subline">
@@ -95,8 +92,8 @@
 
           <details class="verify-drawer">
             <summary>🛡 查看 v0.11.20 官方发行包 SHA-256 校验值与 PowerShell 核验命令</summary>
-            <pre id="sha256-box">文件: Inklet-0.11.20-Windows-x64.zip (4,835,235 字节)
-SHA-256: A9CF68500F073C601B497CF87E3B951FA06C7FF164B0D3E15E044C5B455FD48B
+            <pre id="sha256-box">文件: Inklet-0.11.20-Windows-x64.zip (4,835,408 字节)
+SHA-256: 14C678F1A36BD79BC23160D4C36C25D33A70AC29D886EC4B665B5866F33FBE5F
 核验命令: Get-FileHash .\Inklet-0.11.20-Windows-x64.zip -Algorithm SHA256</pre>
           </details>
         </div>
@@ -285,7 +282,7 @@ SHA-256: A9CF68500F073C601B497CF87E3B951FA06C7FF164B0D3E15E044C5B455FD48B
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;">
-          <a href="https://github.com/Qingyumin/inklet-windows/releases" target="_blank" rel="noopener" style="font-size:12px;color:var(--ink-muted);">查看历史版本记录 ↗</a>
+          <a href="#ota-section" style="font-size:12px;color:var(--ink-muted);" onclick="document.getElementById('demo-update-modal').classList.remove('open')">查看在线更新签名清单 ↓</a>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn btn-ghost btn-sm" id="demo-later-btn">稍后再说</button>
             <button type="button" class="btn btn-primary btn-sm" id="demo-run-update-btn">立即一键升级</button>
@@ -486,9 +483,9 @@ SHA-256: A9CF68500F073C601B497CF87E3B951FA06C7FF164B0D3E15E044C5B455FD48B
         name: "Inklet 墨点",
         latestVersion: "0.11.20",
         publishedAt: "2026-12-01",
-        sizeBytes: 4871778,
-        sha256: "8FF412C0C60A4D754AB7638EFE9DA3A94B7F486D54C0AF438A718D768837F7C1",
-        downloadUrl: "https://github.com/Qingyumin/inklet-windows/releases/download/v0.11.20/Inklet-0.11.20-Windows-x64.zip",
+        sizeBytes: 4835408,
+        sha256: "14C678F1A36BD79BC23160D4C36C25D33A70AC29D886EC4B665B5866F33FBE5F",
+        downloadUrl: "../releases/inklet/Inklet-0.11.20-Windows-x64.zip",
         webUrl: "https://qingyumin.github.io/inklet/",
         summary: "软件说明新增在线更新，支持启动自动弹窗一键升级",
         notes: [

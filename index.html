@@ -648,7 +648,7 @@
     .route-matrix {
       margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -989,6 +989,17 @@
                 <button type="button" class="btn btn-ghost btn-sm" id="copy-route-dl-btn">复制</button>
               </div>
             </div>
+
+            <div class="route-box">
+              <div class="route-box-head">
+                <span class="route-box-label">④ GitHub 开源仓库地址（仅后台管理带出）</span>
+                <span class="route-box-tag">对外页已隐藏</span>
+              </div>
+              <div class="route-url-row">
+                <a class="route-url" id="route-repo-link" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">https://github.com/Qingyumin/inklet-windows</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-repo-btn">复制</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1223,6 +1234,10 @@
         dlLink.href = dlUrl;
         dlLink.textContent = dlUrl;
 
+        var repoLink = document.getElementById("route-repo-link");
+        repoLink.href = p.repoUrl;
+        repoLink.textContent = p.repoUrl;
+
         document.getElementById("publisher-target-badge").textContent = "当前管理：" + p.name;
         document.getElementById("pub-version").value = eff.latestVersion || p.latestVersion;
         document.getElementById("pub-date").value = eff.publishedAt || p.publishedAt;
@@ -1265,7 +1280,6 @@
           fallbackExeUrl: live.fallbackExeUrl || dlUrl,
           portableUrl: dlUrl,
           webUrl: webUrl,
-          repoUrl: p.repoUrl,
           sizeBytes: sizeNum,
           sha256: shaStr,
           rsaSignature: live.rsaSignature || "<由 Sync-ProductsAndPublish.ps1 使用私钥自动计算 RSA-2048 签名>",
@@ -1367,6 +1381,9 @@
       });
       document.getElementById("copy-route-dl-btn").addEventListener("click", function () {
         copyText(document.getElementById("route-dl-link").textContent, this);
+      });
+      document.getElementById("copy-route-repo-btn").addEventListener("click", function () {
+        copyText(document.getElementById("route-repo-link").textContent, this);
       });
 
       document.getElementById("copy-manifest-btn").addEventListener("click", function () {

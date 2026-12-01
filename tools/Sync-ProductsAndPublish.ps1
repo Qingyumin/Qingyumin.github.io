@@ -172,14 +172,14 @@ $products = @(
         summary        = "以本地纯文本 Markdown 文件夹为唯一数据真源，融合清透双栏书卷写作、Dataview 原位查询、全维双链星图寻路、Excalidraw 空间白板、PDF/EPUB 框选精读、Karpathy 知识编译与 Anki 记忆闪卡。"
         icon           = $ilIcon
         screenshot     = $ilScreen
-        downloadUrl    = "https://github.com/$GitHubOwner/inkloom/releases/latest"
-        directFallback = "https://github.com/$GitHubOwner/inkloom/releases/tag/v4.2.0"
+        downloadUrl    = "$PortalDomain/releases/inkloom/Inkloom-4.2.0-Windows-x64.zip"
+        directFallback = "$cdnBase/releases/inkloom/Inkloom-4.2.0-Windows-x64.zip"
         repoUrl        = "https://github.com/$GitHubOwner/inkloom"
-        manualUrl      = "https://github.com/$GitHubOwner/inkloom/blob/main/docs/USER-MANUAL.md"
+        manualUrl      = "$PortalDomain/inkloom/#features"
         feedUrl        = "$cdnBase/releases/inkloom/version.json"
         sha256         = ""
         sizeBytes      = 0
-        autoUpdateMode = "统一静态 version.json 清单订阅 + GitHub Releases 分发"
+        autoUpdateMode = "统一静态 version.json 清单订阅 + CDN 分发"
         changelog      = @(
             "清透双栏书卷写作舞台，支持 CM6 源码栏双链预览、SVG 思维导图与四版式离线金句卡",
             "内置万象知识星图双向 BFS 寻路、多维属性数据库看板与 Obsidian .canvas 互通白板",
@@ -259,14 +259,14 @@ $products = @(
         summary        = "无需配置 Node 或 Python 环境，内置精选杂志级五角色色彩主题生成器、去 AI 腔润色、一稿双排（公众号全内联 HTML + 小红书分页图文卡片）以及公众号草稿箱直推能力。"
         icon           = $fmIcon
         screenshot     = $fmScreen
-        downloadUrl    = "https://github.com/$GitHubOwner/formagic/releases/latest"
-        directFallback = "https://github.com/$GitHubOwner/formagic/releases/tag/v1.1.0"
+        downloadUrl    = "$PortalDomain/releases/formagic/Formagic-1.1.0-Windows-x64.zip"
+        directFallback = "$cdnBase/releases/formagic/Formagic-1.1.0-Windows-x64.zip"
         repoUrl        = "https://github.com/$GitHubOwner/formagic"
-        manualUrl      = "https://github.com/$GitHubOwner/formagic/blob/main/docs/USER-MANUAL.md"
+        manualUrl      = "$PortalDomain/formagic/#features"
         feedUrl        = "$cdnBase/releases/formagic/version.json"
         sha256         = ""
         sizeBytes      = 0
-        autoUpdateMode = "统一静态 version.json 清单订阅 + GitHub Releases 分发"
+        autoUpdateMode = "统一静态 version.json 清单订阅 + CDN 分发"
         changelog      = @(
             "支持 Markdown 一键渲染为微信公众号零外部样式丢失的全内联杂志级 HTML",
             "内置 PPT/PDF 方案原页提炼与一稿双排小红书竖版多图卡片自动分页导出",
@@ -287,14 +287,14 @@ $products = @(
         summary        = "采用操作系统级只读文件流与 SHA-256 原稿防改核验，离线毫秒级解码 .fig / .deck 设计归档，支持图层尺寸测量、矢量 SVG / 高清 PNG 提取，并通过标准 MCP 2024-11-05 协议供 AI 编程工具直接读取规格。"
         icon           = $ffIcon
         screenshot     = ""
-        downloadUrl    = "https://github.com/$GitHubOwner/figfig/releases/latest"
-        directFallback = "https://github.com/$GitHubOwner/figfig"
+        downloadUrl    = "$PortalDomain/releases/figfig/FigFig-1.0.0-Windows-x64.zip"
+        directFallback = "$cdnBase/releases/figfig/FigFig-1.0.0-Windows-x64.zip"
         repoUrl        = "https://github.com/$GitHubOwner/figfig"
-        manualUrl      = "https://github.com/$GitHubOwner/figfig#readme"
+        manualUrl      = "$PortalDomain/figfig/#features"
         feedUrl        = "$cdnBase/releases/figfig/version.json"
         sha256         = ""
         sizeBytes      = 0
-        autoUpdateMode = "统一静态 version.json 清单订阅 + GitHub Releases 分发"
+        autoUpdateMode = "统一静态 version.json 清单订阅 + CDN 分发"
         changelog      = @(
             "纯本地 Kiwi 二进制解码与实例作用域 SVG 合成预览，100% 物理只读不改源设计稿",
             "内置标准 MCP 2024-11-05 Stdio 服务，供 VS Code Copilot / Claude / Cursor 读取图层规格",
@@ -321,12 +321,11 @@ foreach ($p in $products) {
         summary        = $p.tagline
         downloadUrl    = $p.downloadUrl
         exeUrl         = $p.downloadUrl
-        fallbackUrl    = if ($p.id -eq "swiftclean") { "https://raw.githubusercontent.com/$GitHubOwner/$GitHubOwner.github.io/main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.20-Windows-x64.zip" } else { $p.directFallback }
-        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://raw.githubusercontent.com/$GitHubOwner/$GitHubOwner.github.io/main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://github.com/$GitHubOwner/inklet-windows/releases/download/v0.11.20/Inklet-0.11.20-Windows-x64.zip" } else { $p.directFallback }
+        fallbackUrl    = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.20-Windows-x64.zip" } else { $p.directFallback }
+        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.20-Windows-x64.zip" } else { $p.directFallback }
         setupUrl       = if ($p.Contains("setupUrl")) { $p.setupUrl } else { "" }
         portableUrl    = if ($p.Contains("portableUrl")) { $p.portableUrl } else { "" }
         webUrl         = "$PortalDomain/$($p.id)/"
-        repoUrl        = $p.repoUrl
         sizeBytes      = $p.sizeBytes
         sha256         = $p.sha256
         rsaSignature   = $sig
