@@ -1,19 +1,19 @@
 {
     "productId":  "swiftclean",
     "name":  "敏清 SwiftClean",
-    "latestVersion":  "8.7.0",
-    "publishedAt":  "2026-11-30",
+    "latestVersion":  "8.7.1",
+    "publishedAt":  "2026-12-01",
     "summary":  "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘与数据盘全栈空间治理工具",
     "exeUrl":  "https://qingyumin.github.io/releases/swiftclean/SwiftClean.exe",
     "fallbackExeUrl":  "https://raw.githubusercontent.com/Qingyumin/Qingyumin.github.io/main/releases/swiftclean/SwiftClean.exe",
     "webUrl":  "https://qingyumin.github.io/swiftclean/",
     "repoUrl":  "https://github.com/Qingyumin/swiftclean",
-    "sizeBytes":  797696,
-    "sha256":  "0949F03758E739B353E7942EB21836552956C45C0CBFA5DCB21F72CFC6A20EA0",
-    "rsaSignature":  "cuWtd8Nbzjn+0xrB27ONGDIMk/wEOJ04OroNM3SwyW79r0VlNUXNOSofZHJvDyfTx6vaFCV82Cj1xgb0/K0v3pV5VjbvGr4x7Sc7aBXQHWndpqr9HskuYLigi0zFt4jXxXutZt/wQ3nDhPe/u5a3qScG4NAy0eNV7akNmV1gXo601LgeFigmVZo8HN9rDi6UayGbJZVWyoslG7MUGKOLltag1kNiK/+LWqwarCOT7LHJjovuCYgKofbyNo3LnSieGthZ4M8qB/9pfvwiWCqKRI+kTz4uSdU5wcVdwySDhGE1Kp43hiPTuM4iBnzyPN/075Zu/nny7m7wQvwSwZeqOg==",
+    "sizeBytes":  785920,
+    "sha256":  "493425789F75CC68175AEE50A7E28A21380B023BA9ACD835B3756F5DC617FDDF",
+    "rsaSignature":  "as41z59AtfTH7/zojomXulkeqP7KDuyBpaEAdQ/d0f8AjF9gUt+GHzT6WfBWNOHM0NVpT36B+1sES3pZ6fCEKv/sw2BVIex2L2giCLtI8wVap0ZSAYmhQRR/iTJ33wCa0pw0Lg9HIc4d+JZW/fi0eBZTpuw2lN2fVf6mSMpSujduirqBkyphE6H5CHSgigrXVTbd0f1n3sZsDHcqztXBuranEtXo+ADybwihfQX+VAK5o61CYMpPkoIpJC6XUl3Thw17LrBC2Qds8QYdE65SeJOVxtUS8ohfbY91FH1M84Reep8ZTg5PCzh/nlx0ndQG42xbobaGUS0Q5AnPaDz6kQ==",
     "changelog":  [
-                      "上线启动后主动弹出的原生纸感版本升级卡片与顶栏翠绿新版本胶囊，多行完整展示更新亮点，彻底告别传统灰色系统弹窗",
-                      "内置行内实时安全下载与 RSA-2048 数字签名核验进度提示，1 秒原地无感热替换并完整保留白名单与隔离仓记录",
-                      "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换与无边界四叶风车龙卷风动效粒子球，通过 66/66 隔离靶场与真机验证"
+                      "升级图文手册在线/离线智能双模路由：单文件版本一键直达官网高清截图 + GIF 动图手册（零本地临时残留、零裂图），完整便携包自动识别同目录离线版",
+                      "核心单文件进一步精简瘦身至 767.5 KB（压缩包仅 404 KB），同步校对内置 6 章离线速查字典与 9 重反向防误删铁锁说明",
+                      "保留启动主动纸感版本升级卡片、多源实时防旧缓存更新探针与 RSA-2048 签名核验，全量通过 67/67 隔离靶场与真机验证"
                   ]
 }

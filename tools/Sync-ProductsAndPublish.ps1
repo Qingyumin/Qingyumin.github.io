@@ -62,12 +62,12 @@ if ($scManualSrc) {
     Copy-Item -LiteralPath $scManualSrc.FullName -Destination (Join-Path $scDir "manual.html") -Force
     Copy-Item -LiteralPath $scManualSrc.FullName -Destination (Join-Path $scDir $scManualSrc.Name) -Force
 }
-$scLiteZipSrc = Join-Path $dshOutput "swiftclean\release\SwiftClean_v8.7_Lite.zip"
+$scLiteZipSrc = Join-Path $dshOutput "swiftclean\release\SwiftClean_v8.7.1_Lite.zip"
 if (Test-Path -LiteralPath $scLiteZipSrc) {
     Get-ChildItem -Path $scDir -Filter "SwiftClean_v8.*_Lite.zip" -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -ne "SwiftClean_v8.7_Lite.zip" } |
+        Where-Object { $_.Name -ne "SwiftClean_v8.7.1_Lite.zip" } |
         Remove-Item -Force -ErrorAction SilentlyContinue
-    Copy-Item -LiteralPath $scLiteZipSrc -Destination (Join-Path $scDir "SwiftClean_v8.7_Lite.zip") -Force
+    Copy-Item -LiteralPath $scLiteZipSrc -Destination (Join-Path $scDir "SwiftClean_v8.7.1_Lite.zip") -Force
 }
 if (Test-Path -LiteralPath (Join-Path $scDocsDir "images")) {
     New-Item -ItemType Directory -Path (Join-Path $scDir "images") -Force | Out-Null
@@ -104,7 +104,7 @@ $products = @(
         name           = "敏清 SwiftClean"
         series         = "system"
         seriesLabel    = "系统与检索"
-        latestVersion  = "8.7.0"
+        latestVersion  = "8.7.1"
         publishedAt    = $today
         platform       = "Windows 10 / 11 x64"
         footprint      = ("{0:N1} KB 单文件免安装" -f ($scSize / 1024.0))
@@ -122,9 +122,9 @@ $products = @(
         sizeBytes      = $scSize
         autoUpdateMode = "内置多源探针 + RSA-2048 验签 1 秒单文件自替换"
         changelog      = @(
-            "上线启动后主动弹出的原生纸感版本升级卡片与顶栏翠绿新版本胶囊，多行完整展示更新亮点，彻底告别传统灰色系统弹窗",
-            "内置行内实时安全下载与 RSA-2048 数字签名核验进度提示，1 秒原地无感热替换并完整保留白名单与隔离仓记录",
-            "新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换与无边界四叶风车龙卷风动效粒子球，通过 66/66 隔离靶场与真机验证"
+            "升级图文手册在线/离线智能双模路由：单文件版本一键直达官网高清截图 + GIF 动图手册（零本地临时残留、零裂图），完整便携包自动识别同目录离线版",
+            "核心单文件进一步精简瘦身至 767.5 KB（压缩包仅 404 KB），同步校对内置 6 章离线速查字典与 9 重反向防误删铁锁说明",
+            "保留启动主动纸感版本升级卡片、多源实时防旧缓存更新探针与 RSA-2048 签名核验，全量通过 67/67 隔离靶场与真机验证"
         )
     },
     [ordered]@{
