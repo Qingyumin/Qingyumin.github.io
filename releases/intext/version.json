@@ -1,19 +1,29 @@
 {
     "productId":  "intext",
     "name":  "字里 InText",
-    "latestVersion":  "1.2.0",
-    "publishedAt":  "2026-11-29",
-    "summary":  "双胶囊独立直达：左侧毫秒级文件名拼音速搜，右侧字级正文 / OCR / 压缩包极速深搜",
-    "exeUrl":  "https://github.com/Qingyumin/intext/releases/latest",
-    "fallbackExeUrl":  "https://github.com/Qingyumin",
-    "webUrl":  "https://qingyumin.github.io/#intext",
+    "latestVersion":  "2.2.0",
+    "minVersion":  "0.11.0",
+    "publishedAt":  "2026-12-01",
+    "summary":  "双胶囊独立直达：左侧毫秒级文件名简拼速搜，右侧字级全文 / OCR / 电子书 / 邮件归档极速深搜",
+    "downloadUrl":  "https://qingyumin.github.io/releases/intext/intext.exe",
+    "exeUrl":  "https://qingyumin.github.io/releases/intext/intext.exe",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/intext/intext.exe",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/intext/intext.exe",
+    "setupUrl":  "https://qingyumin.github.io/releases/intext/InText-v2.2.0-Setup.exe",
+    "portableUrl":  "https://qingyumin.github.io/releases/intext/InText-v2.2.0-Portable.zip",
+    "webUrl":  "https://qingyumin.github.io/intext/",
     "repoUrl":  "https://github.com/Qingyumin/intext",
-    "sizeBytes":  0,
-    "sha256":  "5BB2937C6F1953A70D31AB7E0F9E3A9349D91321119B48263D715175DB7253D5",
-    "rsaSignature":  "KKWraga8jmSIf6MRgBm3RTcNbq2NUGzbqRqvKK4fzUAcUv36KbFqI7GfhPpzkGkofBvUwDk5uzr+lpx3aj+lQwRwAlCZe5TY/tVMxksU015DYmySTCKPkijidGli8BfeC+KjlBNje46xVDk88ZShKMOcUJNRCLzKFy5MC0pgAEo5DRzOutegdDcB+NASPHWUXJTQeXH5/PrOkMHNB5elp4iZQY5qJb7sKMaGKTnlLpeXqMb76CV2z+sais3R/ApXvf8L/Fr0J+Ss5eFQ3KGGr/l6U0do08BqTuy9R4k8KCo/3HrfK1hGrGldMUntFnZ7DOuTrVXNejnmfx4gfRLScw==",
+    "sizeBytes":  10621952,
+    "sha256":  "FA1DECE51F381C385CDC5D63F33499DA07172CB659B1A63A73FF4227B5E0CB24",
+    "rsaSignature":  "PKh9o69kxY56A2Cjqvqt6SWGPsAL48CwnSVtAp93nFmXrtcCtl9jPjCQizMqS6eBX30Nl9Zs+9raiLrHlC+TJWKdQmQ3pBivt5PaJGsa8AObSNt+zHRQOOQyvugbxIBbABtLMD94gBKdK4oV8XbKKPjLOZRLMTJ4RMgVX2ds8nXf/9A5j/ZG6xMosQUZ+eI4nf+x27dwkwiQTZyMrXfVAV4XevO/8Y9KYgP58SWUdOT7WMeSDGfUFyUlcFrMljtA5bPua8MpmSzoZRlQAjMzGve3YbPjX77P2nF8LjeHiT5mpBHpcIrltAsaP8C7KNT/6xHseHsniM8RpkQ7rUh/Dw==",
+    "notes":  [
+                  "M20 在线热更新与独立发布页版：内置多源免代理 OTA 探针（GitHub Pages + jsDelivr + Fastly 自动故障转移）与纯 Rust 原生 RSA-2048 + SHA-256 双重防篡改校验",
+                  "同步上线「字里 InText」黑金粒子动态感独立官方发布页 (/intext/)，涵盖双舱交互检索演示、全格式能力矩阵与三形态直连下载",
+                  "全格式零依赖流式直读：覆盖 EPUB/MOBI/AZW3 电子书章节树、MHTML 离线网页、Word/Excel/PPT 97-2003、EML/MSG 邮件内嵌附件及 AES-256 加密归档穿透"
+              ],
     "changelog":  [
-                      "双引擎物理分舱：NTFS 文件名零膨胀简拼速搜 + HoloSig 字级全文毫秒级精准召回",
-                      "支持零依赖原生 Markdown [渲染 | 代码] 双模高亮预览与折叠态双击自动展开详情",
-                      "直连 Windows 原生离线 OCR 与免解压压缩包流式全文检索，零第三方模型膨胀"
+                      "M20 在线热更新与独立发布页版：内置多源免代理 OTA 探针（GitHub Pages + jsDelivr + Fastly 自动故障转移）与纯 Rust 原生 RSA-2048 + SHA-256 双重防篡改校验",
+                      "同步上线「字里 InText」黑金粒子动态感独立官方发布页 (/intext/)，涵盖双舱交互检索演示、全格式能力矩阵与三形态直连下载",
+                      "全格式零依赖流式直读：覆盖 EPUB/MOBI/AZW3 电子书章节树、MHTML 离线网页、Word/Excel/PPT 97-2003、EML/MSG 邮件内嵌附件及 AES-256 加密归档穿透"
                   ]
 }

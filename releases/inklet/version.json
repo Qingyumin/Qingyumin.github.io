@@ -1,19 +1,29 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.18",
-    "publishedAt":  "2026-11-29",
-    "summary":  "安静纯粹的本地离线 Markdown 阅读、书刊级排版与有声朗读桌面编辑器",
-    "exeUrl":  "https://github.com/Qingyumin/inklet-windows/releases/latest",
-    "fallbackExeUrl":  "https://github.com/Qingyumin/inklet-macos",
-    "webUrl":  "https://qingyumin.github.io/#inklet",
+    "latestVersion":  "0.11.19",
+    "minVersion":  "0.11.0",
+    "publishedAt":  "2026-12-01",
+    "summary":  "软件说明新增在线更新，支持启动自动弹窗一键升级",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.19-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.19-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.19-Windows-x64.zip",
+    "fallbackExeUrl":  "https://github.com/Qingyumin/inklet-windows/releases/download/v0.11.19/Inklet-0.11.19-Windows-x64.zip",
+    "setupUrl":  "",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.19-Windows-x64.zip",
+    "webUrl":  "https://qingyumin.github.io/inklet/",
     "repoUrl":  "https://github.com/Qingyumin/inklet-windows",
-    "sizeBytes":  0,
-    "sha256":  "",
-    "rsaSignature":  "",
+    "sizeBytes":  4871778,
+    "sha256":  "8FF412C0C60A4D754AB7638EFE9DA3A94B7F486D54C0AF438A718D768837F7C1",
+    "rsaSignature":  "JMK8A2va+UpFJq9jF6y2z3/z9PuQt7AiORx7JBBQMftV0aOoegyt75suHUeVL3JjCYKoeemB1Y56rzdbOFNvl75x2QH52DjsUXWYCh9kX/atT7VRqgRkyfGm3DCdrtK6RhdX6CDRg69YlbEnszd5hwTbFMUIvZZ4RwzCm513cFvu8KJoBDuaflnxYdAxqNaMXk9uNu4k+FW5pVGso1PhEVM/WGZ/wn3oljg41jUe7T5PUXkhQhTSLGtT6jd05IYwb58V01OO61lD84v7QlzRIXn6DSe7fDx7cgcadymI4QOzy/NWnKTpELZMy0ofnOI+u1mLGrNP1B51uBEF5t2AYw==",
+    "notes":  [
+                  "在「软件说明」中新增官方独立发布页入口、启动自动提示开关与即时检查新版按钮",
+                  "软件启动后静默检测多源更新清单，发现新版自动点亮顶栏胶囊并弹出墨点翡翠毛玻璃升级窗",
+                  "支持 RSA-2048 官方签名与 SHA-256 完整性核验，便携包自动解锁资源并原地热替换重启"
+              ],
     "changelog":  [
-                      "升级三段式视图切换胶囊、书刊级 H1~H4 排版阶梯与目录章节即时过滤折叠树",
-                      "新增五类内容独立字体配置、四套书刊字体预设与右上角非挤压悬浮查找栏",
-                      "同步维护 Windows 端 (inklet-windows) 与 macOS 端 (inklet-macos) 离线仓库"
+                      "在「软件说明」中新增官方独立发布页入口、启动自动提示开关与即时检查新版按钮",
+                      "软件启动后静默检测多源更新清单，发现新版自动点亮顶栏胶囊并弹出墨点翡翠毛玻璃升级窗",
+                      "支持 RSA-2048 官方签名与 SHA-256 完整性核验，便携包自动解锁资源并原地热替换重启"
                   ]
 }

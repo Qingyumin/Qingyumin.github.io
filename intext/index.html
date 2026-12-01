@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>字里 InText v2.2.0 · 毫秒级双胶囊文件名与字级全文深搜引擎</title>
+  <meta name="description" content="字里 InText v2.2.0 官方独立发布页：黑金点睛交互美学，左侧 GramBit 毫秒级文件名简拼速搜，右侧 HoloSig 字级全文/OCR/电子书/邮件/加密归档极速深搜，缓存体积仅 3%~6%，内置 RSA-2048 验签在线热更新。">
+  <link rel="icon" href="../assets/products/intext-icon.png">
+  <link rel="stylesheet" href="./intext.css">
+</head>
+<body>
+  <canvas id="kinetic-bg"></canvas>
+  <div class="cyber-grid-floor"></div>
+  <div class="aurora-orb orb-1"></div>
+  <div class="aurora-orb orb-2"></div>
+
+  <!-- 悬浮黑金胶囊顶栏 -->
+  <div class="wrap top-nav">
+    <header class="nav-capsule">
+      <a href="#top" class="brand-row">
+        <img src="../assets/products/intext-icon.png" alt="字里 InText" class="brand-logo">
+        <span class="brand-name">字里 InText</span>
+        <span class="brand-tag">v2.2.0 DUAL-ENGINE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#engine-lab">双擎极轻架构</a>
+        <a href="#capabilities">全格式穿透矩阵</a>
+        <a href="#downloads">多形态极速下载</a>
+        <a href="#autoupdate">RSA 在线热更新</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-glass btn-sm" id="btnNavTrySim">🔍 交互速搜体验</button>
+        <a href="../releases/intext/InText-v2.2.0-Setup.exe" download="InText-v2.2.0-Setup.exe" class="btn btn-primary btn-sm">⚡ 立即下载 v2.2.0</a>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- 首屏动态交互展台 -->
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="pulse-pill">
+            <span class="pulse-dot"></span>
+            <span>Windows 10 / 11 原生 Rust 引擎 · M20 在线热更新版 · 100% 纯本地零上传</span>
+          </div>
+          <h1>
+            告别卡顿与百兆索引膨胀<br>
+            <span class="gradient-title">0.2ms 洞穿千万字里行间</span>
+          </h1>
+          <p class="hero-lead">
+            首创「左胶囊文件名简拼速搜 + 右胶囊字级正文深搜」物理分舱架构。基于 GramBit 位片矩阵与 HoloSig 转置块签名，40 万+ 文件名检索低至 0.19ms，全文签名缓存仅为源文档 3%~6%；原生直读新旧 Office、PDF/图片离线 OCR、EPUB/MOBI/AZW3 电子书、EML/MSG 邮件及 AES-256 加密压缩包。
+          </p>
+
+          <div class="cta-row">
+            <a href="../releases/intext/InText-v2.2.0-Setup.exe" download="InText-v2.2.0-Setup.exe" class="btn btn-primary" id="btnHeroSetup">
+              <span>⚡ 下载安装向导 (Setup · 7.2 MB)</span>
+            </a>
+            <a href="../releases/intext/InText-v2.2.0-Portable.zip" download="InText-v2.2.0-Portable.zip" class="btn btn-glass" id="btnHeroPortable">
+              <span>📦 下载绿色便携包 (ZIP · 7.2 MB)</span>
+            </a>
+            <a href="../releases/intext/intext.exe" download="intext.exe" class="btn btn-glass" id="btnHeroExe">
+              <span>🚀 单文件核心直下 (EXE · 10.1 MB)</span>
+            </a>
+          </div>
+
+          <div class="size-explain">
+            <span>✓ 缓存体积仅 <strong>3% ~ 6%</strong></span>
+            <span>✓ 紧凑内存池省 <strong>69.5% RAM</strong></span>
+            <span>✓ SHA-256 + RSA-2048 官方验签</span>
+          </div>
+        </div>
+
+        <!-- 右侧：3D 悬浮双胶囊实时检索模拟舱 + 实机高清画面切换 -->
+        <div class="stage-perspective">
+          <div class="kinetic-pod" id="hero-pod">
+            <div class="sim-hud">
+              <div class="sim-top">
+                <div class="sim-drive-label">
+                  <span>⚡ 双胶囊并发搜索引擎</span>
+                  <span class="sim-badge healthy" id="sim-badge">就绪 · 432,226 文件已托管 · 0.19ms 响应</span>
+                </div>
+                <button type="button" class="sim-trigger-btn" id="sim-btn">⚡ 点击演示双舱并发检索</button>
+              </div>
+
+              <div class="sim-dual-capsules">
+                <div class="sim-capsule-box gold-focus">
+                  <span class="sim-capsule-tag tag-file">文件名速搜</span>
+                  <input type="text" id="sim-file-input" class="sim-capsule-input" value="cght *.pdf" aria-label="文件名速搜模拟输入" readonly>
+                </div>
+                <div class="sim-capsule-box cyan-focus">
+                  <span class="sim-capsule-tag tag-body">全文深搜</span>
+                  <input type="text" id="sim-content-input" class="sim-capsule-input" value="违约金 NEAR/5 赔偿" aria-label="全文深搜模拟输入" readonly>
+                </div>
+              </div>
+
+              <div class="sim-preset-row" id="sim-presets">
+                <button type="button" class="sim-preset-pill active"
+                  data-file="cght *.pdf"
+                  data-body="违约金 NEAR/5 赔偿"
+                  data-hit="命中《2026年度核心设备采购合同.pdf》第 14 页：逾期交付须支付合同总额 5% <mark>违约金</mark>并承担连带<mark>赔偿</mark>"
+                  data-lat="0.19 ms"
+                  data-bodylat="0.31 ms"
+                  data-view="./images/01_dual_capsule_main.png">① 简拼 + 邻近算子</button>
+                <button type="button" class="sim-preset-pill"
+                  data-file="*.epub | *.azw3 | *.mhtml"
+                  data-body="HoloSig AND 位片签名"
+                  data-hit="命中《深入系统架构设计.epub》[Ch.04 搜索引擎内核]：<mark>HoloSig</mark> 转置<mark>位片签名</mark>将索引压缩至 4.8%"
+                  data-lat="0.16 ms"
+                  data-bodylat="0.28 ms"
+                  data-view="./images/02_ebook_epub_toc.png">② 电子书章节树直跳</button>
+                <button type="button" class="sim-preset-pill"
+                  data-file="*.zip | *.7z | *.eml"
+                  data-body="AES-256 AND 授信批复"
+                  data-hit="免解压穿透《机密归档_WinZipAES256.zip → 集团授信批复.msg》：已完成 <mark>AES-256</mark> 硬件保险箱<mark>授信批复</mark>"
+                  data-lat="0.21 ms"
+                  data-bodylat="0.42 ms"
+                  data-view="./images/01_dual_capsule_main.png">③ 加密包 + 邮件穿透</button>
+                <button type="button" class="sim-preset-pill"
+                  data-file="version.json"
+                  data-body="RSA-2048 AND SHA-256"
+                  data-hit="OTA 探针验证通过：v2.2.0 官方清单已完成 <mark>RSA-2048</mark> 公钥验签与 <mark>SHA-256</mark> 防篡改校验"
+                  data-lat="0.12 ms"
+                  data-bodylat="0.18 ms"
+                  data-view="./images/03_update_modal_rsa.png">④ RSA 在线热更新验签</button>
+              </div>
+
+              <div class="sim-result-strip" id="sim-result-strip">
+                <span id="sim-result-text">命中《2026年度核心设备采购合同.pdf》第 14 页：逾期交付须支付合同总额 5% <mark>违约金</mark>并承担连带<mark>赔偿</mark></span>
+              </div>
+
+              <div class="sim-chips">
+                <div class="sim-chip done"><span>GramBit 简拼召回</span><strong id="chip-file-lat">0.19 ms</strong></div>
+                <div class="sim-chip done"><span>HoloSig 块签名深搜</span><strong id="chip-body-lat">0.31 ms</strong></div>
+                <div class="sim-chip done"><span>ZPack 缓存体积比</span><strong id="chip-ratio">4.8 %</strong></div>
+                <div class="sim-chip done"><span>10万条目内存池</span><strong id="chip-ram">18.8 MB</strong></div>
+              </div>
+            </div>
+
+            <div class="viewport-frame">
+              <div class="laser-scanline"></div>
+              <img id="viewport-img" src="./images/01_dual_capsule_main.png" alt="字里 InText v2.2.0 实机界面预览">
+            </div>
+
+            <div class="view-tabs" id="view-tabs">
+              <button type="button" class="view-tab active" data-src="./images/01_dual_capsule_main.png">
+                ⚡ 双胶囊毫秒主工作台
+              </button>
+              <button type="button" class="view-tab" data-src="./images/02_ebook_epub_toc.png">
+                📚 电子书章节树与网页归档
+              </button>
+              <button type="button" class="view-tab" data-src="./images/03_update_modal_rsa.png">
+                🛡️ RSA-2048 在线热更新舱
+              </button>
+              <button type="button" class="view-tab" data-src="./images/04_manual_ch09.png">
+                📖 内置 9 章全彩离线手册
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 动态滚动计数指标带 -->
+      <div class="stats-row reveal">
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="0.19" data-decimals="2">0.19</span> <span>ms</span></div>
+          <div class="stat-label">40 万+ 文件名简拼/全拼/多音字零排序响应</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="4.8" data-decimals="1">4.8</span> <span>%</span></div>
+          <div class="stat-label">HoloSig + ZPack 极微签名缓存占源文档体积比</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="69.5" data-decimals="1">69.5</span> <span>%</span></div>
+          <div class="stat-label">M17 64B 紧凑内存池相比传统结构节省 RAM</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="28" data-decimals="0">28</span> <span>+</span></div>
+          <div class="stat-label">原生零依赖流式直读文档、电子书、邮件与归档格式</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 极微索引体积与内存效率激光对比实验室 -->
+    <section class="wrap sec" id="engine-lab">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">MINIMAL INDEX FOOTPRINT LAB</span>
+        <h2>为什么字里 InText 既能毫秒级深搜全文，又几乎不占磁盘？</h2>
+        <p>摒弃动辄膨胀数 GB 的传统全文倒排索引，采用自研 2048-bit HoloSig 转置位片块签名 + LZ4 ZPack 压缩段缓存，让十万级文档库常驻如羽。</p>
+      </div>
+
+      <div class="size-compare-box reveal" id="laser-box">
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>传统桌面全文倒排索引软件（索引库常膨胀至源文档体积的 35% ~ 60%，后台持续扫盘卡顿）</span>
+            <strong style="color:#f87171;">~ 48.0% 源文档体积膨胀</strong>
+          </div>
+          <div class="bar-rail"><div class="bar-laser bar-bloat"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>Electron / Chromium 套壳搜索工具（自带庞大运行时与冗余 Node 依赖）</span>
+            <strong style="color:#fbbf24;">~ 220 MB 安装包 + 常驻 600 MB 内存</strong>
+          </div>
+          <div class="bar-rail"><div class="bar-laser bar-electron"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span style="color:var(--gold-bright);font-weight:700;">⚡ 字里 InText v2.2.0（Rust 原生双擎 · HoloSig 位片签名 + 64B Arena 紧凑内存池）</span>
+            <strong style="color:var(--gold);">仅 3% ~ 6% 缓存体积比（10万条目仅占 18.8 MB 内存）</strong>
+          </div>
+          <div class="bar-rail"><div class="bar-laser bar-intext"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大核心产品能力矩阵 -->
+    <section class="wrap sec" id="capabilities">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">FOUR CORE ENGINE PILLARS</span>
+        <h2>丝滑 · 轻快 · 准确：四大核心技术底座</h2>
+        <p>悬停卡片体验聚光灯透视，每一项能力均经过百万人名/合同/电子书/加密包真机基准测试验证。</p>
+      </div>
+
+      <div class="bento-4" id="spotlight-grid">
+        <article class="spot-card reveal">
+          <span class="brand-tag">ENGINE 01 · GRAMBIT &amp; PINYIN</span>
+          <h3>NTFS 内核并发扫描 + 简拼/多音字零膨胀速搜</h3>
+          <p>左胶囊专注文件名极速定位：支持中文简拼（如输入 <code>cght</code> 秒出《采购合同》）、全拼、首字母混拼及行/重/长/调等多音字族精准召回；结合 M17.2 Delta-Ring 增量合并环，文件变动 0.25ms 无感同步、零界面抖动。</p>
+          <img class="spot-thumb" src="./images/01_dual_capsule_main.png" alt="双胶囊毫秒主工作台">
+        </article>
+
+        <article class="spot-card reveal">
+          <span class="brand-tag">ENGINE 02 · EBOOK &amp; WEB ARCHIVE</span>
+          <h3>电子书章节目录树直跳 + 28+ 全格式流式直读</h3>
+          <p>纯 Rust 原生解析新旧版 Office (<code>.docx/.xlsx/.pptx/.doc/.xls/.ppt/.rtf</code>)、PDF、电子书 (<code>.epub/.mobi/.azw3</code> 交互式章节目录树点击即跳)、网页归档 (<code>.mhtml</code>) 与邮件 (<code>.eml/.msg</code>)，乱码自动感知修復。</p>
+          <img class="spot-thumb" src="./images/02_ebook_epub_toc.png" alt="电子书章节目录树与预览">
+        </article>
+
+        <article class="spot-card reveal">
+          <span class="brand-tag">ENGINE 03 · RSA-2048 OTA UPDATE</span>
+          <h3>多节点免代理在线热更新 + RSA-2048 验签自替换</h3>
+          <p>M20 全新内置在线更新探针：启动静默轮询 GitHub Pages / jsDelivr / Fastly 多镜像源，发现新版本自动点亮顶栏黑金胶囊；升级包强制执行 RSA-2048 非对称签名与 SHA-256 双重校验，纯 Rust 原子热替换并自动留存 <code>.bak</code> 备份。</p>
+          <img class="spot-thumb" src="./images/03_update_modal_rsa.png" alt="RSA-2048 在线热更新弹窗">
+        </article>
+
+        <article class="spot-card reveal">
+          <span class="brand-tag">ENGINE 04 · DPAPI VAULT &amp; MANUAL</span>
+          <h3>加密压缩包免解压穿透 + 内置 9 章全彩离线手册</h3>
+          <p>支持免解压流式穿透 <code>.zip/.7z/.rar/.tar.gz</code> 及 WinZip AES-128/256 加密归档，密码由 Windows DPAPI 硬件级加密托管；内置 9 章搜索式全彩使用手册与语法速查表，零网络亦能随时查阅。</p>
+          <img class="spot-thumb" src="./images/04_manual_ch09.png" alt="内置 9 章离线手册">
+        </article>
+      </div>
+    </section>
+
+    <!-- 三形态清晰下载矩阵 -->
+    <section class="wrap sec" id="downloads">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">OFFICIAL RELEASE PACKAGES</span>
+        <h2>选择适合你的获取方式，全部直连零 404</h2>
+        <p>三种形态底层核心 100% 字节级同源，均内置 RSA-2048 在线热更新引擎与完整双舱检索能力。</p>
+      </div>
+
+      <div class="dl-grid reveal">
+        <div class="dl-card featured">
+          <div>
+            <span class="brand-tag">RECOMMENDED · 标准向导版</span>
+            <h3>InText-v2.2.0-Setup.exe</h3>
+            <div class="dl-meta">体积：7.26 MB · WPF 极速安装器 · 支持静默部署</div>
+            <p class="dl-desc">一键完成安装目录配置、桌面快捷方式与开始菜单注册，支持 <code>--silent</code> 命令行静默安装与随时在线热升级。</p>
+          </div>
+          <a href="../releases/intext/InText-v2.2.0-Setup.exe" download="InText-v2.2.0-Setup.exe" class="btn btn-primary" id="btnDlCardSetup">
+            ⚡ 下载 Setup 安装向导
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <span class="brand-tag">PORTABLE · 绿色免安装版</span>
+            <h3>InText-v2.2.0-Portable.zip</h3>
+            <div class="dl-meta">体积：7.20 MB · 含 GUI + CLI 双引擎与启动脚本</div>
+            <p class="dl-desc">解压即用，零注册表写入，完整包含 <code>intext.exe</code> 桌面端与 <code>intext-cli.exe</code> 命令行检索工具，适合随身 U 盘或受限办公机。</p>
+          </div>
+          <a href="../releases/intext/InText-v2.2.0-Portable.zip" download="InText-v2.2.0-Portable.zip" class="btn btn-glass" id="btnDlCardPortable">
+            📦 下载 Portable 便携包
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <span class="brand-tag">SINGLE BINARY · 核心单文件</span>
+            <h3>intext.exe</h3>
+            <div class="dl-meta">体积：10.12 MB · Rust 原生单文件可执行程序</div>
+            <p class="dl-desc">零外部依赖的纯原生单文件程序，落地双击即刻启动，也是应用内 OTA 在线热更新直接拉取并校验的官方源二进制。</p>
+          </div>
+          <a href="../releases/intext/intext.exe" download="intext.exe" class="btn btn-glass" id="btnDlCardExe">
+            🚀 下载 intext.exe 单文件
+          </a>
+        </div>
+      </div>
+
+      <div class="sha-bar reveal">
+        <div>
+          <span style="color:var(--text-sub);">v2.2.0 官方核心单文件 (<code>intext.exe</code>) SHA-256 校验值：</span>
+          <code id="sha256-text">48854F09A2D040110225E2837DFE672D8F4BD6627E06E0BE0B5E3322AFD9F7F2</code>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" id="copy-sha-btn">📋 复制 SHA-256</button>
+      </div>
+    </section>
+
+    <!-- 在线自动同步更新实时监测台 -->
+    <section class="wrap sec" id="autoupdate">
+      <div class="update-console reveal">
+        <div>
+          <span class="sec-kicker">RSA-2048 LIVE OTA TELEMETRY</span>
+          <h2 style="margin:6px 0 12px;font-size:30px;">内置多源免代理探针，终身安全在线热升级</h2>
+          <p style="color:var(--text-sub);margin:0 0 18px;font-size:15px;">
+            字里 InText v2.2.0 内置多源免代理 OTA 更新探针（GitHub Pages + jsDelivr + Fastly 自动故障转移）。软件启动后静默比对云端 <code>version.json</code>，发现新版本即点亮顶栏黑金胶囊提示；点击「立即一键升级」后，经纯 Rust 原生 RSA-2048 数字签名与 SHA-256 哈希双重校验，原地完成原子自替换。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" id="probe-btn">📡 实时探测云端最新版本源</button>
+            <span id="probe-status" style="font-family:var(--font-mono);font-size:13px;color:#6ee7b7;">正在连接官方更新节点...</span>
+          </div>
+        </div>
+        <pre class="code-box" id="probe-json">// 正在读取字里 InText 官方实时更新清单 (releases/intext/version.json)...</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>
+      字里 InText v2.2.0 · 丝滑 · 轻快 · 准确 · 黑金点睛双胶囊全文检索引擎 ·
+      <a href="#top">返回顶部 ↑</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. 60fps 黑金声呐扫描 + 粒子脉冲画布引擎
+      var canvas = document.getElementById('kinetic-bg');
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0, angle = 0;
+      var particles = [];
+      var shockwaves = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (var i = 0; i < 64; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 1.9 + 0.7,
+          gold: i % 3 !== 0
+        });
+      }
+
+      window.triggerSearchShockwave = function () {
+        shockwaves.push({
+          x: w * 0.68,
+          y: h * 0.36,
+          r: 20,
+          alpha: 0.85
+        });
+      };
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Radar sweep in top-right stage
+        var cx = w * 0.72, cy = h * 0.34;
+        angle += 0.012;
+        var grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 340);
+        grad.addColorStop(0, 'rgba(246, 200, 95, 0.09)');
+        grad.addColorStop(0.6, 'rgba(34, 211, 238, 0.03)');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, 340, angle, angle + 0.85);
+        ctx.closePath();
+        ctx.fill();
+
+        // Shockwave rings
+        for (var s = shockwaves.length - 1; s >= 0; s--) {
+          var sw = shockwaves[s];
+          sw.r += 14;
+          sw.alpha *= 0.93;
+          ctx.strokeStyle = 'rgba(246, 200, 95, ' + sw.alpha.toFixed(3) + ')';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+          if (sw.alpha < 0.02) shockwaves.splice(s, 1);
+        }
+
+        // Particles & constellation lines
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+
+          ctx.fillStyle = p.gold ? 'rgba(246, 200, 95, 0.55)' : 'rgba(34, 211, 238, 0.48)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (var j = i + 1; j < particles.length; j++) {
+            var q = particles[j];
+            var dx = p.x - q.x, dy = p.y - q.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 115) {
+              ctx.strokeStyle = 'rgba(246, 200, 95, ' + ((1 - dist / 115) * 0.12).toFixed(3) + ')';
+              ctx.lineWidth = 0.7;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawFrame);
+      }
+      requestAnimationFrame(drawFrame);
+
+      // 2. 3D Parallax Pod Tilt
+      var pod = document.getElementById('hero-pod');
+      if (pod) {
+        pod.addEventListener('mousemove', function (e) {
+          var rect = pod.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          pod.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+        });
+        pod.addEventListener('mouseleave', function () {
+          pod.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 3. Interactive Dual-Capsule Search Simulator & Preset Cycling
+      var presetBtns = Array.prototype.slice.call(document.querySelectorAll('#sim-presets .sim-preset-pill'));
+      var simBtn = document.getElementById('sim-btn');
+      var simBadge = document.getElementById('sim-badge');
+      var fileInput = document.getElementById('sim-file-input');
+      var bodyInput = document.getElementById('sim-content-input');
+      var resultText = document.getElementById('sim-result-text');
+      var chipFileLat = document.getElementById('chip-file-lat');
+      var chipBodyLat = document.getElementById('chip-body-lat');
+      var viewportImg = document.getElementById('viewport-img');
+      var viewTabs = Array.prototype.slice.call(document.querySelectorAll('#view-tabs .view-tab'));
+      var currentPresetIdx = 0;
+
+      function activateScreenshotTab(src) {
+        if (!src || !viewportImg) return;
+        viewportImg.style.opacity = '0.35';
+        setTimeout(function () {
+          viewportImg.src = src;
+          viewportImg.style.opacity = '1';
+        }, 90);
+        viewTabs.forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-src') === src);
+        });
+      }
+
+      function applyPreset(btn) {
+        if (!btn) return;
+        presetBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        if (fileInput) fileInput.value = btn.getAttribute('data-file') || '';
+        if (bodyInput) bodyInput.value = btn.getAttribute('data-body') || '';
+        if (resultText) resultText.innerHTML = btn.getAttribute('data-hit') || '';
+        if (chipFileLat) chipFileLat.textContent = btn.getAttribute('data-lat') || '0.19 ms';
+        if (chipBodyLat) chipBodyLat.textContent = btn.getAttribute('data-bodylat') || '0.31 ms';
+        if (simBadge) {
+          simBadge.textContent = '并发命中 · 文件名 ' + (btn.getAttribute('data-lat') || '0.19 ms') + ' + 正文 ' + (btn.getAttribute('data-bodylat') || '0.31 ms');
+        }
+        var viewSrc = btn.getAttribute('data-view');
+        if (viewSrc) activateScreenshotTab(viewSrc);
+        window.triggerSearchShockwave();
+      }
+
+      presetBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          currentPresetIdx = idx;
+          applyPreset(btn);
+        });
+      });
+
+      if (simBtn) {
+        simBtn.addEventListener('click', function () {
+          currentPresetIdx = (currentPresetIdx + 1) % presetBtns.length;
+          applyPreset(presetBtns[currentPresetIdx]);
+        });
+      }
+
+      var btnNavTrySim = document.getElementById('btnNavTrySim');
+      if (btnNavTrySim) {
+        btnNavTrySim.addEventListener('click', function () {
+          currentPresetIdx = (currentPresetIdx + 1) % presetBtns.length;
+          applyPreset(presetBtns[currentPresetIdx]);
+          if (pod) pod.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      // 4. Screenshot View Switcher Tabs
+      viewTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var src = tab.getAttribute('data-src');
+          activateScreenshotTab(src);
+        });
+      });
+
+      // 5. Spotlight Mouse Tracker on Bento Cards
+      document.querySelectorAll('.spot-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // 6. Scroll Reveal & Animated Counters
+      var reveals = document.querySelectorAll('.reveal');
+      function checkReveal() {
+        var trigger = window.innerHeight * 0.92;
+        reveals.forEach(function (el) {
+          var top = el.getBoundingClientRect().top;
+          if (top < trigger) {
+            el.classList.add('in-view');
+          }
+        });
+      }
+      window.addEventListener('scroll', checkReveal);
+      checkReveal();
+
+      // 7. Copy SHA-256 Button
+      var copyShaBtn = document.getElementById('copy-sha-btn');
+      var shaTextEl = document.getElementById('sha256-text');
+      if (copyShaBtn && shaTextEl) {
+        copyShaBtn.addEventListener('click', function () {
+          var sha = shaTextEl.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(sha).catch(function () {});
+          }
+          copyShaBtn.textContent = '✓ 已复制 SHA-256 (' + sha.slice(0, 10) + '...)';
+          setTimeout(function () {
+            copyShaBtn.textContent = '📋 复制 SHA-256';
+          }, 2200);
+        });
+      }
+
+      // 8. Live OTA version.json Probe Console
+      var probeBtn = document.getElementById('probe-btn');
+      var probeStatus = document.getElementById('probe-status');
+      var probeJson = document.getElementById('probe-json');
+
+      function runLiveProbe() {
+        if (!probeStatus || !probeJson) return;
+        probeStatus.style.color = '#fde68a';
+        probeStatus.textContent = '正在探测 ../releases/intext/version.json ...';
+        var t0 = performance.now();
+        fetch('../releases/intext/version.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            var dt = Math.max(1, Math.round(performance.now() - t0));
+            probeStatus.style.color = '#6ee7b7';
+            probeStatus.textContent = '✓ 节点在线 (' + dt + ' ms) · 最新版本 v' + data.latestVersion + ' · RSA-2048 签名就绪';
+            probeJson.textContent = JSON.stringify(data, null, 2);
+          })
+          .catch(function (err) {
+            probeStatus.style.color = '#fca5a5';
+            probeStatus.textContent = '探测异常：' + String(err.message || err);
+          });
+      }
+
+      if (probeBtn) {
+        probeBtn.addEventListener('click', function () {
+          runLiveProbe();
+          window.triggerSearchShockwave();
+        });
+      }
+      runLiveProbe();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inklet 墨点 v0.11.19 · 轻快落笔，顺手成文 | 清新科技感本地 Markdown 创作与阅读工作台</title>
+  <meta name="description" content="Inklet 墨点 v0.11.19 官方独立发布页。免费、开源、本地运行的 Windows Markdown 双栏创作与阅读工作台，支持大表智能列宽、Mermaid 流程图、16款多语种有声书朗读及 RSA-2048 签名在线一键热更新。" />
+  <link rel="icon" type="image/png" href="assets/inklet.png" />
+  <link rel="stylesheet" href="inklet.css" />
+</head>
+<body>
+  <canvas id="ink-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/inklet.png" width="32" height="32" alt="Inklet 墨点" />
+        <span>Inklet 墨点</span>
+        <span class="brand-tag" id="nav-version-tag">v0.11.19 Official</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#studio">双栏交互展台</a>
+        <a href="#capabilities">核心能力矩阵</a>
+        <a href="#gallery">实机界面巡礼</a>
+        <a href="#autoupdate">在线一键热更新</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换浅色或深色主题">
+          <span id="theme-icon">🌿</span>
+          <span id="theme-label">青瓷浅色</span>
+        </button>
+        <a class="btn btn-primary btn-sm" id="nav-download-btn" href="../releases/inklet/Inklet-0.11.19-Windows-x64.zip" download="Inklet-0.11.19-Windows-x64.zip">
+          立即下载 v0.11.19
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏展台 -->
+    <section class="hero wrap" id="studio">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker-pill">
+            <span class="kicker-dot"></span>
+            <span id="hero-kicker-text">Inklet 墨点 v0.11.19 · MIT 开源免费 · 启动自动弹窗一键升级</span>
+          </div>
+          <h1 class="hero-title">
+            轻快落笔，顺手成文。<br />
+            <span class="grad">清新科技感 Markdown 创作台</span>
+          </h1>
+          <p class="hero-lead">
+            把双栏同步编辑、60 万字宽表按需渲染、Mermaid 流程图与 KaTeX 公式、五类独立字体排版、16 款有声书 AI 朗读，以及 HTML / PDF / Word 多格式交付装进一个仅 <strong>4.8 MB</strong> 的纯净本地窗口。无需注册账号，文档永远属于你自己的 <code>.md</code> 文件。
+          </p>
+
+          <div class="metric-strip">
+            <div class="metric-item">
+              <span class="metric-val" id="metric-size">4.8 MB</span>
+              <span class="metric-lbl">纯净便携包</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">&lt; 1 帧</span>
+              <span class="metric-lbl">双栏同步滚动</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">16 款</span>
+              <span class="metric-lbl">AI 讲书音色</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">RSA-2048</span>
+              <span class="metric-lbl">签名在线热更新</span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" id="hero-download-btn" href="../releases/inklet/Inklet-0.11.19-Windows-x64.zip" download="Inklet-0.11.19-Windows-x64.zip">
+              <span>⬇ 下载 Windows x64 便携版</span>
+              <span id="hero-download-ver" style="opacity:0.88;font-size:12.5px;">(v0.11.19)</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="open-demo-update-btn">
+              ✨ 预览软件内自动弹窗一键更新
+            </button>
+            <a class="btn btn-ghost" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">
+              GitHub 开源仓库 ↗
+            </a>
+          </div>
+
+          <div class="meta-subline">
+            <span>🖥 Windows 10 / 11 x64</span>
+            <span>·</span>
+            <span>🔒 100% 本地离线编辑，零遥测追踪</span>
+            <span>·</span>
+            <span>🔄 软件说明内置在线检测与自动弹窗热升级</span>
+          </div>
+
+          <details class="verify-drawer">
+            <summary>🛡 查看 v0.11.19 官方发行包 SHA-256 校验值与 PowerShell 核验命令</summary>
+            <pre id="sha256-box">文件: Inklet-0.11.19-Windows-x64.zip (4,871,778 字节)
+SHA-256: 8FF412C0C60A4D754AB7638EFE9DA3A94B7F486D54C0AF438A718D768837F7C1
+核验命令: Get-FileHash .\Inklet-0.11.19-Windows-x64.zip -Algorithm SHA256</pre>
+          </details>
+        </div>
+
+        <!-- 右侧交互式 Inklet 双栏仿真工作台 -->
+        <div class="studio-stage">
+          <div class="studio-window" id="hero-pod" data-skin="celadon">
+            <div class="studio-titlebar">
+              <div class="studio-brand">
+                <img src="assets/inklet.png" alt="" />
+                <span>Inklet 墨点</span>
+                <span style="opacity:0.65;font-weight:500;font-size:11.5px;" id="studio-doc-name">产品架构与排版手记.md</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="studio-update-pill" id="studio-pill-btn" title="点击体验软件启动自动弹出的新版本一键升级弹窗">
+                  <span class="dot"></span>
+                  <span>新版 v0.11.19</span>
+                </button>
+                <div class="studio-seg" role="group" aria-label="视图模式切换">
+                  <button type="button" data-view="source">源码</button>
+                  <button type="button" data-view="dual" class="active">双栏</button>
+                  <button type="button" data-view="reader">阅读</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-subbar">
+              <div class="skin-dots" aria-label="主题色系体验">
+                <span style="opacity:0.75;font-weight:600;">外框与纸张预设：</span>
+                <button type="button" class="skin-chip active" data-skin-target="celadon">墨绿青瓷</button>
+                <button type="button" class="skin-chip" data-skin-target="morandi">雨露莫兰迪</button>
+                <button type="button" class="skin-chip" data-skin-target="xuan">宣纸古籍</button>
+                <button type="button" class="skin-chip" data-skin-target="night">深邃暗夜</button>
+              </div>
+              <span style="font-size:11px;opacity:0.72;">三段胶囊切换 · 目录筛选 · 悬浮查找</span>
+            </div>
+
+            <div class="studio-body" id="studio-body" data-mode="dual">
+              <aside class="studio-toc">
+                <div class="studio-toc-filter">🔍 筛选章节标题...</div>
+                <ul class="studio-toc-list" id="studio-toc-list">
+                  <li class="active" data-doc="table">1. 宽表智能列宽分配</li>
+                  <li data-doc="diagram">2. Mermaid 与数学公式</li>
+                  <li data-doc="tts">3. 16 款有声书 AI 朗读</li>
+                  <li data-doc="ota">4. 在线一键热更新架构</li>
+                </ul>
+              </aside>
+              <div class="studio-source" id="studio-source"></div>
+              <div class="studio-reader" id="studio-reader"></div>
+            </div>
+
+            <div class="studio-statusbar">
+              <span>📜 历史记录 · 已保存到本地（毫秒级崩溃恢复保护已开启）</span>
+              <span>UTF-8 · 18px · 双栏同步锚定</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六大核心能力矩阵 -->
+    <section class="wrap sec" id="capabilities">
+      <div class="sec-head">
+        <span class="sec-kicker">FRESH TECH CRAFTSMANSHIP</span>
+        <h2 class="sec-title">为深度写作、长文阅读与严谨交付而打磨</h2>
+        <p class="sec-desc">不堆砌云端账号与繁琐弹窗，专注解决 Markdown 日常高频创作中真正影响效率的六个核心细节。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">⇄</div>
+          <h3>双栏实时互编与章节锚定</h3>
+          <p>顶部三段式胶囊一键切换「源码 / 双栏 / 阅读」。源码与可视区双向实时同步并共享撤销栈；拖动目录分隔线或缩放窗口时始终锁定当前阅读章节，正文绝不跑偏。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">⊞</div>
+          <h3>60万字宽表按需挂载与智能列宽</h3>
+          <p>大文档表格按视口距离动态加载与释放，自动根据多行内容分布计算黄金列宽；搜索跳转、手动微调列宽及离屏返回后精准保留原横向滚动位置。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">◇</div>
+          <h3>Mermaid 流程图 · KaTeX · SVG 溯源</h3>
+          <p>流程图与高清图片默认以 80% 舒适画幅展示，单击打开无级缩放平移查看器，双击 Mermaid 直接编辑代码，双击 SVG 可查看源码或内嵌的 draw.io XML 结构。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">字</div>
+          <h3>五类独立字体与 15 款莫兰迪/书卷主题</h3>
+          <p>将正文、标题、表格、引用与备注、代码与公式拆分为五类独立字体栈，内置「经典书刊 / 现代清晰 / 人文古籍 / 温润手稿」四套一键预设及手风琴折叠设置面板。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">♫</div>
+          <h3>16 款有声书音色与防拆词韵律引擎</h3>
+          <p>内置中英混读二代多语种声线与港台/方言讲书人，自动消解括号注音与引号断词；支持划词即读、按章/定时停止，并可直连本地 CosyVoice / Kokoro 开源语音模型。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">⚡</div>
+          <h3>软件说明内置在线更新 · 自动弹窗升级</h3>
+          <p>v0.11.19 在「软件说明」中内置在线更新控制栏，启动软件自动轮询多源 CDN 版本清单，发现新版自动弹出翡翠毛玻璃升级窗，经 RSA-2048 验签后原地原子升级。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 实机界面巡礼 -->
+    <section class="wrap sec" id="gallery">
+      <div class="sec-head">
+        <span class="sec-kicker">AUTHENTIC DESKTOP CAPTURES</span>
+        <h2 class="sec-title">实机界面巡礼 · 所见即所得</h2>
+        <p class="sec-desc">以下均为 Windows 桌面版 1440×960 实机运行截图，涵盖双栏阅读、宽表排版、流程图渲染与 v0.11.19 在线一键更新弹窗。</p>
+      </div>
+
+      <div class="gallery-tabs" role="tablist" aria-label="实机截图切换">
+        <button type="button" class="gallery-tab active" data-img="assets/reader-overview.png" data-cap="双栏同步创作与阅读：左侧目录树与源码、右侧书刊级排版实时同步滚动">双栏同步创作</button>
+        <button type="button" class="gallery-tab" data-img="assets/reader-table.png" data-cap="智能表格与代码公式：按多行文本分布自动分配列宽，支持宽表内横向滚动与语法高亮">宽表智能列宽</button>
+        <button type="button" class="gallery-tab" data-img="assets/reader-diagram.png" data-cap="Mermaid 流程图与本地图片：正文 80% 舒适画幅展示，单击缩放平移、双击直接编辑源码">Mermaid 流程图</button>
+        <button type="button" class="gallery-tab" data-img="assets/about-dialog.png" data-cap="软件说明内置在线更新：提供官方发布页直达入口、启动自动提示开关与即时检查新版按钮">软件说明在线更新</button>
+        <button type="button" class="gallery-tab" data-img="assets/update-modal.png" data-cap="启动自动弹窗一键升级：发现新版本时点亮顶栏胶囊并自动弹出翡翠毛玻璃升级卡，支持 RSA-2048 验签与原地热替换">自动弹窗一键升级</button>
+      </div>
+
+      <div class="gallery-frame">
+        <img id="gallery-img" src="assets/reader-overview.png" width="1440" height="960" alt="Inklet 墨点桌面端实机截图" />
+        <div class="gallery-caption">
+          <span id="gallery-cap-text">双栏同步创作与阅读：左侧目录树与源码、右侧书刊级排版实时同步滚动</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent);">Inklet Desktop v0.11.19 · WebView2 Native</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 在线自动同步更新实时监测台 -->
+    <section class="wrap sec" id="autoupdate">
+      <div class="ota-console">
+        <div>
+          <span class="sec-kicker">RSA-2048 SIGNED OTA ENGINE</span>
+          <h2 style="margin:6px 0 12px;font-size:28px;">一次下载，后续新版本自动弹窗一键升级</h2>
+          <p style="color:var(--ink-sub);margin:0 0 18px;font-size:14.5px;line-height:1.75;">
+            Inklet 墨点 <strong>v0.11.19</strong> 在「软件说明」窗口内集成了多源容灾在线更新引擎（GitHub Pages / GitHub Raw / jsDelivr）。当作者发布新版本时，打开软件即可自动弹出墨点翡翠毛玻璃升级窗口——点击「立即一键升级」，自动保存当前未落盘草稿、校验 <strong>SHA-256</strong> 与 <strong>RSA-2048</strong> 官方数字签名，原地替换 <code>Inklet.exe</code> 与 <code>Inklet.resources</code> 并重启。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" id="probe-btn">📡 实时检测云端版本清单 (version.json)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="probe-modal-btn">🪟 唤起一键更新弹窗演示</button>
+            <span id="probe-status" style="font-family:var(--font-mono);font-size:12.5px;color:var(--accent);font-weight:600;">正在连接官方更新源...</span>
+          </div>
+        </div>
+        <pre class="code-box" id="probe-json">// 正在读取 Inklet 官方实时更新清单 releases/inklet/version.json ...</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页面内交互式「Inklet 自动弹窗一键更新」仿真体验窗 -->
+  <div class="demo-modal-backdrop" id="demo-update-backdrop" hidden>
+    <div class="demo-update-card" role="dialog" aria-modal="true" aria-labelledby="demo-update-title">
+      <div class="demo-update-head">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <img class="modal-brand-logo" src="assets/inklet.png" width="26" height="26" alt="" />
+          <strong id="demo-update-title" style="font-size:15.5px;">发现新版本</strong>
+          <span class="brand-tag" id="demo-update-badge">v0.11.19</span>
+        </div>
+        <button type="button" class="theme-btn" id="close-demo-modal" style="height:28px;padding:0 10px;">✕</button>
+      </div>
+      <div class="demo-update-body">
+        <p style="margin:0;color:var(--ink-sub);" id="demo-update-meta">
+          软件启动自动检测 · 当前版本 v0.11.18 → 最新版本 v0.11.19 · 4.6 MB 便携包
+        </p>
+        <div style="padding:12px 14px;border-radius:10px;border:1px solid var(--border-soft);background:color-mix(in srgb, var(--bg-page) 65%, transparent);">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px;">
+            <span>本次更新亮点</span>
+            <time style="color:var(--ink-muted);font-weight:400;" id="demo-update-date">2026-12-01</time>
+          </div>
+          <ul style="margin:0;padding-left:18px;line-height:1.75;font-size:12.5px;" id="demo-update-notes">
+            <li>「软件说明」新增在线版本检测、自动提示开关与官方独立发布页入口</li>
+            <li>启动软件自动轮询多源 CDN 更新清单，发现新版自动弹出墨点毛玻璃升级窗</li>
+            <li>内置 RSA-2048 官方签名与 SHA-256 哈希核验，原地解锁替换并自动恢复手稿</li>
+          </ul>
+        </div>
+        <div style="padding:10px 12px;border-radius:9px;border:1px solid var(--border-strong);background:color-mix(in srgb, var(--accent) 8%, transparent);">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px;">
+            <span id="demo-progress-text">已通过作者 RSA-2048 数字签名与 SHA-256 完整性预检</span>
+            <span id="demo-progress-pct">就绪</span>
+          </div>
+          <div class="demo-progress-track">
+            <div class="demo-progress-fill" id="demo-progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;">
+          <a href="https://github.com/Qingyumin/inklet-windows/releases" target="_blank" rel="noopener" style="font-size:12px;color:var(--ink-muted);">查看历史版本记录 ↗</a>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-ghost btn-sm" id="demo-later-btn">稍后再说</button>
+            <button type="button" class="btn btn-primary btn-sm" id="demo-run-update-btn">立即一键升级</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer wrap">
+    <p>Inklet 墨点 v0.11.19 · 轻快落笔，顺手成文 · Windows 10/11 本地 Markdown 双栏工作台 · MIT Open Source</p>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. 浅色/深色主题切换
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+      themeBtn.addEventListener('click', function () {
+        var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        themeIcon.textContent = next === 'dark' ? '🌙' : '🌿';
+        themeLabel.textContent = next === 'dark' ? '墨玉深色' : '青瓷浅色';
+      });
+
+      // 2. 清新青瓷微粒与墨韵连线背景画布
+      var canvas = document.getElementById('ink-canvas');
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0;
+      var nodes = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      for (var i = 0; i < 42; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 2 + 1
+        });
+      }
+      function renderCanvas() {
+        ctx.clearRect(0, 0, w, h);
+        var dark = html.getAttribute('data-theme') === 'dark';
+        var dotColor = dark ? 'rgba(45, 212, 168, 0.35)' : 'rgba(27, 127, 100, 0.24)';
+        var lineBase = dark ? '45, 212, 168' : '27, 127, 100';
+        for (var i = 0; i < nodes.length; i++) {
+          var p = nodes[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+          for (var j = i + 1; j < nodes.length; j++) {
+            var q = nodes[j];
+            var dx = p.x - q.x, dy = p.y - q.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < 16000) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = 'rgba(' + lineBase + ', ' + ((1 - d2 / 16000) * 0.11) + ')';
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(renderCanvas);
+      }
+      renderCanvas();
+
+      // 3. 双栏实时创作台交互演示数据
+      var docs = {
+        table: {
+          source: '# 1. 宽表智能列宽分配\n\nInklet 按多行文本分布自动计算每列黄金宽度：\n\n| 模块 | 关键设计 | 实测表现 |\n| --- | --- | --- |\n| 双栏同步 | 块级行号映射锚定 | 拖动目录不跑偏 |\n| 60万字宽表 | 视口按需挂载与释放 | 横向滚动位置持久记忆 |\n| 在线热更新 | RSA-2048 签名核验 | 启动自动弹窗一键升级 |',
+          reader: '<h3>1. 宽表智能列宽分配</h3><p>Inklet 按多行文本分布自动计算每列黄金宽度，60 万字长文档依然顺滑如初：</p><table><thead><tr><th>模块</th><th>关键设计</th><th>实测表现</th></tr></thead><tbody><tr><td>双栏同步</td><td>块级行号映射锚定</td><td>拖动目录不跑偏</td></tr><tr><td>60万字宽表</td><td>视口按需挂载与释放</td><td>横向滚动位置持久记忆</td></tr><tr><td>在线热更新</td><td>RSA-2048 签名核验</td><td>启动自动弹窗一键升级</td></tr></tbody></table>'
+        },
+        diagram: {
+          source: '# 2. Mermaid 与数学公式\n\n支持流程图单击 80% 缩放查看、双击直编代码：\n\n```mermaid\nflowchart LR\n  A[启动 Inklet] --> B{检测 version.json}\n  B -->|发现新版| C[自动弹出毛玻璃升级窗]\n  C --> D[RSA-2048 验签并原地升级]\n```\n\n$$E = mc^2 + \\int_0^\\infty e^{-x^2} dx$$',
+          reader: '<h3>2. Mermaid 与数学公式</h3><p>支持流程图单击 80% 舒适画幅缩放、双击直编代码，以及 KaTeX 行内/块级数学公式：</p><div style="padding:10px;border-radius:8px;background:rgba(27,127,100,0.08);font-family:var(--font-mono);font-size:11.5px;margin-bottom:8px;">[启动 Inklet] → [检测 version.json] → [弹出毛玻璃升级窗] → [RSA-2048 原地热升级]</div><div style="text-align:center;font-style:italic;padding:6px 0;">E = mc² + ∫₀^∞ e^(-x²) dx</div>'
+        },
+        tts: {
+          source: '# 3. 16 款有声书 AI 朗读\n\n- 内置 Ava / Andrew / 晓晓 / 云希 / 粤语 / 台湾国语等 16 款声线\n- 中文书籍防拆词韵律规整：自动消解括号拼音注音与引号断词\n- 支持 OpenAI 兼容 `/v1/audio/speech` 本地开源模型（CosyVoice / Kokoro）',
+          reader: '<h3>3. 16 款有声书 AI 朗读</h3><p>内置 16 款中英混读多语种与方言讲书音色，自动规整括号拼音注音与句内短词引号断词，支持划词即读、按章定时停止及本地 CosyVoice / Kokoro 接口。</p>'
+        },
+        ota: {
+          source: '# 4. 在线一键热更新架构\n\n软件说明（About）内置在线更新控制栏：\n1. 启动后后台轮询 GitHub Pages / Raw / jsDelivr\n2. 发现新版自动点亮顶栏胶囊并弹出升级窗\n3. 校验 SHA-256 与 RSA-2048 签名后原子替换 EXE 与资源包',
+          reader: '<h3>4. 在线一键热更新架构</h3><p>在「软件说明」中内置官方发布主页直达链接与「检查新版」按钮；启动后若检测到新版本，自动弹出墨点翡翠毛玻璃升级卡，一键完成下载、验签与原地热替换。</p>'
+        }
+      };
+
+      var sourceEl = document.getElementById('studio-source');
+      var readerEl = document.getElementById('studio-reader');
+      var bodyEl = document.getElementById('studio-body');
+      var podEl = document.getElementById('hero-pod');
+
+      function loadDoc(key) {
+        var d = docs[key] || docs.table;
+        sourceEl.textContent = d.source;
+        readerEl.innerHTML = d.reader;
+      }
+      loadDoc('table');
+
+      document.querySelectorAll('#studio-toc-list li').forEach(function (li) {
+        li.addEventListener('click', function () {
+          document.querySelectorAll('#studio-toc-list li').forEach(function (n) { n.classList.remove('active'); });
+          li.classList.add('active');
+          loadDoc(li.getAttribute('data-doc'));
+        });
+      });
+
+      document.querySelectorAll('.studio-seg button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.studio-seg button').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          bodyEl.setAttribute('data-mode', btn.getAttribute('data-view'));
+        });
+      });
+
+      document.querySelectorAll('.skin-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.skin-chip').forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          podEl.setAttribute('data-skin', chip.getAttribute('data-skin-target'));
+        });
+      });
+
+      // 4. 实机截图巡礼切换
+      var galleryImg = document.getElementById('gallery-img');
+      var galleryCap = document.getElementById('gallery-cap-text');
+      document.querySelectorAll('.gallery-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.gallery-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          galleryImg.src = tab.getAttribute('data-img');
+          galleryCap.textContent = tab.getAttribute('data-cap');
+        });
+      });
+
+      // 5. 页面内嵌的一键更新弹窗交互演示
+      var backdrop = document.getElementById('demo-update-backdrop');
+      var progText = document.getElementById('demo-progress-text');
+      var progPct = document.getElementById('demo-progress-pct');
+      var progBar = document.getElementById('demo-progress-bar');
+      var runBtn = document.getElementById('demo-run-update-btn');
+
+      function openDemoModal() {
+        progText.textContent = '已通过作者 RSA-2048 数字签名与 SHA-256 完整性预检';
+        progPct.textContent = '就绪';
+        progBar.style.width = '0%';
+        runBtn.disabled = false;
+        runBtn.textContent = '立即一键升级';
+        backdrop.hidden = false;
+      }
+      function closeDemoModal() {
+        backdrop.hidden = true;
+      }
+      document.getElementById('open-demo-update-btn').addEventListener('click', openDemoModal);
+      document.getElementById('studio-pill-btn').addEventListener('click', openDemoModal);
+      document.getElementById('probe-modal-btn').addEventListener('click', openDemoModal);
+      document.getElementById('close-demo-modal').addEventListener('click', closeDemoModal);
+      document.getElementById('demo-later-btn').addEventListener('click', closeDemoModal);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeDemoModal();
+      });
+
+      runBtn.addEventListener('click', function () {
+        runBtn.disabled = true;
+        runBtn.textContent = '正在升级...';
+        progText.textContent = '正在保存工作空间草稿并下载新版便携包...';
+        progPct.textContent = '35%';
+        progBar.style.width = '35%';
+        setTimeout(function () {
+          progText.textContent = '正在核验 SHA-256 哈希与作者 RSA-2048 数字签名...';
+          progPct.textContent = '78%';
+          progBar.style.width = '78%';
+        }, 420);
+        setTimeout(function () {
+          progText.textContent = '✓ 新版 v0.11.19 签名核验并原地替换完成，正在重启 Inklet...';
+          progPct.textContent = '100%';
+          progBar.style.width = '100%';
+          runBtn.textContent = '升级已完成';
+        }, 900);
+      });
+
+      // 6. 实时拉取 ../releases/inklet/version.json 并动态同步下载链接与校验信息
+      var fallbackManifest = {
+        productId: "inklet",
+        name: "Inklet 墨点",
+        latestVersion: "0.11.19",
+        publishedAt: "2026-12-01",
+        sizeBytes: 4871778,
+        sha256: "8FF412C0C60A4D754AB7638EFE9DA3A94B7F486D54C0AF438A718D768837F7C1",
+        downloadUrl: "https://github.com/Qingyumin/inklet-windows/releases/download/v0.11.19/Inklet-0.11.19-Windows-x64.zip",
+        webUrl: "https://qingyumin.github.io/inklet/",
+        summary: "软件说明新增在线更新，支持启动自动弹窗一键升级",
+        notes: [
+          "在「软件说明」中新增官方发布页入口、自动提示开关与检查新版按钮",
+          "软件启动后静默检测多源更新清单，发现新版自动点亮顶栏胶囊并弹出毛玻璃升级窗",
+          "支持 RSA-2048 官方签名与 SHA-256 完整性核验，便携包原地原子升级"
+        ]
+      };
+
+      function applyManifest(m, sourceLabel) {
+        var ver = m.latestVersion || '0.11.19';
+        document.getElementById('nav-version-tag').textContent = 'v' + ver + ' Official';
+        document.getElementById('nav-download-btn').textContent = '立即下载 v' + ver;
+        document.getElementById('hero-download-ver').textContent = '(v' + ver + ')';
+        if (m.downloadUrl) {
+          document.getElementById('nav-download-btn').href = m.downloadUrl;
+          document.getElementById('hero-download-btn').href = m.downloadUrl;
+        }
+        if (m.sizeBytes) {
+          document.getElementById('metric-size').textContent = (m.sizeBytes / 1048576).toFixed(1) + ' MB';
+        }
+        if (m.sha256) {
+          document.getElementById('sha256-box').textContent =
+            '文件: Inklet-' + ver + '-Windows-x64.zip (' + (m.sizeBytes || 4871778).toLocaleString() + ' 字节)\n' +
+            'SHA-256: ' + m.sha256 + '\n' +
+            '核验命令: Get-FileHash .\\Inklet-' + ver + '-Windows-x64.zip -Algorithm SHA256';
+        }
+        document.getElementById('probe-status').textContent = '✓ 已同步 (' + sourceLabel + ' · v' + ver + ')';
+        document.getElementById('probe-json').textContent = JSON.stringify(m, null, 2);
+      }
+
+      function probeVersion() {
+        var status = document.getElementById('probe-status');
+        status.textContent = '正在探测 ../releases/inklet/version.json ...';
+        fetch('../releases/inklet/version.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            applyManifest(data, 'GitHub Pages 实时节点');
+          })
+          .catch(function () {
+            applyManifest(fallbackManifest, '内置官方签名快照');
+          });
+      }
+
+      document.getElementById('probe-btn').addEventListener('click', probeVersion);
+      probeVersion();
+    })();
+  </script>
+</body>
+</html>

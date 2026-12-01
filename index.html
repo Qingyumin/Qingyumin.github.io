@@ -1,953 +1,758 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Qingyumin Labs · 达芬奇Vincent 原生桌面软件矩阵官方门户</title>
-  <meta name="description" content="达芬奇Vincent (GitHub @Qingyumin) 原生桌面软件官方发布站与全球免代理热更新中心：敏清 SwiftClean、Inkloom 墨图、Inklet 墨点、字里 InText、妙排 Formagic 与 FigFig。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>私人发布与热更新管理后台 · Access Restricted</title>
+  <style>
+    :root {
+      --bg-main: #0b1116;
+      --bg-panel: #121b22;
+      --bg-card: #16222b;
+      --bg-input: #0e161c;
+      --text-main: #e6f1f5;
+      --text-sub: #8fa6b2;
+      --text-muted: #5d7480;
+      --accent: #10b981;
+      --accent-cyan: #0ea5e9;
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(16, 185, 129, 0.36);
+      --font-sans: "Inter", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.10), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.10), transparent 38%),
+        var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    .wrap {
+      width: min(1280px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    [hidden] { display: none !important; }
+
+    /* 私人后台门禁锁屏 */
+    .gate-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .gate-card {
+      width: min(460px, 100%);
+      padding: 34px 30px;
+      border-radius: 20px;
+      background: rgba(18, 27, 34, 0.92);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+    }
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-bottom: 14px;
+    }
+    .gate-card h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .gate-card p {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 13.5px;
+    }
+    .input:focus, textarea.input:focus, select.input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+    textarea.input {
+      height: auto;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      resize: vertical;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-sm {
+      height: 32px;
+      padding: 0 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #04130e;
+      font-weight: 700;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .gate-err {
+      color: #f87171;
+      font-size: 12.5px;
+      min-height: 18px;
+    }
+
+    /* 解锁后的私人发布管理总控台 */
+    .admin-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 22, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .admin-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .pill-private {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .kpi-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .sec-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 14px;
+    }
+    .sec-title-row h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .prod-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .prod-card.is-editing {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .prod-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prod-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .prod-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .status-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: rgba(14, 165, 233, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(14, 165, 233, 0.28);
+    }
+    .route-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .route-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .route-url {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #a7f3d0;
+      word-break: break-all;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .publisher-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 48px;
+    }
+    .publisher-layout > div {
+      min-width: 0;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .code-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #a7f3d0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-y: auto;
+      max-height: 290px;
+    }
+    @media (max-width: 960px) {
+      .kpi-grid, .product-grid, .publisher-layout { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <div class="ambient-backdrop" aria-hidden="true"></div>
-  <div class="ambient-grid" aria-hidden="true"></div>
-  <canvas class="cyber-canvas" id="cyber-canvas" aria-hidden="true"></canvas>
-
-  <!-- Floating Frosted Glass Capsule Navigation -->
-  <header class="nav-shell">
-    <div class="nav-capsule">
-      <a class="brand-cluster" href="#top">
-        <div class="brand-prism" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
-            <line x1="12" y1="22" x2="12" y2="15.5"></line>
-            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
-          </svg>
-        </div>
-        <div class="brand-title">
-          <span>QINGYUMIN LABS</span>
-          <span class="brand-tag">OFFICIAL</span>
-        </div>
-      </a>
-
-      <nav aria-label="主导航">
-        <ul class="nav-links">
-          <li><a href="#top">全景展台</a></li>
-          <li><a href="#matrix">软件矩阵 (6)</a></li>
-          <li><a href="#autoupdate">自动更新网络</a></li>
-          <li><a href="#maker">关于工作室</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <div class="status-pill" title="jsDelivr + GitHub Pages 静态签名分发网络在线">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>全球热更新源在线</span>
-        </div>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深色或浅色外观" title="切换深色 / 浅色科技主题">
-          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-          </svg>
-        </button>
-        <span class="ver-pill">OFFICIAL R&amp;D SHOWCASE</span>
-      </div>
+  <!-- 1. 默认锁屏门禁：不向公众展示任何软件列表与下载链接 -->
+  <section class="gate-screen" id="gate-screen">
+    <div class="gate-card">
+      <div class="gate-badge">🔒 PRIVATE RELEASE CONSOLE · 非公开后台</div>
+      <h1>私人软件发布与热更新管理台</h1>
+      <p>
+        本页面为作者私人发布管理后台，已关闭前台汇总展示。各软件均通过各自的独立发布页单独分发，互不串联。请输入管理口令解锁后台：
+      </p>
+      <form class="gate-form" id="gate-form">
+        <input
+          type="password"
+          class="input"
+          id="admin-key-input"
+          placeholder="请输入作者管理口令..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary" id="admin-unlock-btn">解锁进入私人发布后台</button>
+        <div class="gate-err" id="gate-err" role="alert"></div>
+      </form>
     </div>
-  </header>
+  </section>
 
-  <main id="top">
-    <!-- Hero Showcase Stage -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <div class="hero-eyebrow">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            <span>达芬奇Vincent 原生桌面软件陈列馆 · 本地优先 · 专属通道独立分发</span>
-          </div>
-          <h1 class="hero-title">把极致速度交给原生代码<br>把数据主权完整留给本地</h1>
-          <p class="hero-subtitle">
-            从 770 KB 零依赖系统盘与数据盘治理引擎 <strong>敏清 SwiftClean</strong>，到全维双链知识工作台 <strong>Inkloom 墨图</strong> 与书刊级编辑器 <strong>Inklet 墨点</strong>——六款纯粹、无广告、零遥测的桌面工具官方技术展厅（各单品均通过官方独立专享页定向交付，已获取用户享客户端终身自动同步更新）。
-          </p>
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#matrix">
-              <span>浏览全部 6 款桌面软件展厅</span>
-            </a>
-            <a class="btn btn-glass" href="#autoupdate">
-              <span>查看在线自动同步更新中枢</span>
-            </a>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric-chip">
-              <div class="metric-val" id="stat-app-count">6 款</div>
-              <div class="metric-lbl">已发布原生桌面端</div>
-            </div>
-            <div class="metric-chip">
-              <div class="metric-val">770 KB</div>
-              <div class="metric-lbl">敏清零依赖单文件体积</div>
-            </div>
-            <div class="metric-chip">
-              <div class="metric-val">&lt; 0.6 ms</div>
-              <div class="metric-lbl">字里 InText 40万文件速搜</div>
-            </div>
-            <div class="metric-chip">
-              <div class="metric-val">RSA-2048</div>
-              <div class="metric-lbl">全量自动更新防篡改验签</div>
-            </div>
-          </div>
+  <!-- 2. 解锁后渲染的私人发布后台（锁屏状态下 DOM 为空） -->
+  <div id="admin-console" hidden>
+    <header class="admin-topbar">
+      <div class="wrap admin-topbar-inner">
+        <div class="admin-brand">
+          <span>🛡 达芬奇Vincent · 私人软件发布与在线热更新后台</span>
+          <span class="pill-private">前台已封闭 · 单品独立发布页隔离模式</span>
         </div>
-
-        <!-- Interactive 6-App Dock & 3D Desktop Window Stage -->
-        <div class="stage-wrapper">
-          <div class="stage-dock" role="tablist" aria-label="切换旗舰软件实机演示">
-            <button type="button" class="dock-pill is-active" data-stage="swiftclean" role="tab" aria-selected="true">
-              <img src="./assets/products/swiftclean-icon.png" alt="">
-              <span>敏清 SwiftClean</span>
-            </button>
-            <button type="button" class="dock-pill" data-stage="inkloom" role="tab" aria-selected="false">
-              <img src="./assets/products/inkloom-icon.png" alt="">
-              <span>Inkloom 墨图</span>
-            </button>
-            <button type="button" class="dock-pill" data-stage="inklet" role="tab" aria-selected="false">
-              <img src="./assets/products/inklet-icon.png" alt="">
-              <span>Inklet 墨点</span>
-            </button>
-            <button type="button" class="dock-pill" data-stage="intext" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>字里 InText</span>
-            </button>
-            <button type="button" class="dock-pill" data-stage="formagic" role="tab" aria-selected="false">
-              <img src="./assets/products/formagic-icon.png" alt="">
-              <span>妙排 Formagic</span>
-            </button>
-            <button type="button" class="dock-pill" data-stage="figfig" role="tab" aria-selected="false">
-              <img src="./assets/products/figfig-icon.png" alt="">
-              <span>FigFig</span>
-            </button>
-          </div>
-
-          <div class="stage-window" id="stage-window">
-            <div class="window-chrome">
-              <div class="traffic-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="window-address" id="stage-address">qingyumin.github.io/releases/swiftclean/version.json · RSA Verified</div>
-              <div class="ver-pill" id="stage-ver-top">v8.7.1 LATEST</div>
-            </div>
-
-            <div class="stage-body">
-              <div class="stage-media" id="stage-media-box">
-                <img id="stage-img" src="./assets/products/swiftclean-screen.png" alt="敏清 SwiftClean v8.7.1 桌面端实机预览">
-              </div>
-
-              <div class="stage-inspector">
-                <div>
-                  <div class="inspector-badge-row">
-                    <span class="ver-pill" id="stage-ver">v8.7.1</span>
-                    <span class="series-pill" id="stage-series">系统与检索旗舰</span>
-                  </div>
-                  <h2 class="inspector-title" id="stage-title">敏清 SwiftClean</h2>
-                  <p class="inspector-tagline" id="stage-tagline">覆盖 C: 系统盘白名单秒清与 D:/E: 数据盘只读空间分析，内置 9 重反向防误删门禁、后悔隔离仓原路归位与 1 秒免装热升级。</p>
-                  <ul class="inspector-highlights" id="stage-bullets">
-                    <li>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换与免扰白名单</span>
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>重塑无边界四叶风车龙卷风粒子动效球（即点即停）与统一纸感模态对话框</span>
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>65/65 隔离靶场全通过 + RSA-2048 验签 1 秒运行态无黑框自替换升级</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <div class="inspector-meta-box" style="margin-bottom: 14px;">
-                    <div class="meta-line"><span>运行环境</span><span id="stage-platform">Windows 10 / 11 x64</span></div>
-                    <div class="meta-line"><span>交付体积</span><span id="stage-footprint">770.0 KB 单文件免安装</span></div>
-                    <div class="meta-line"><span>热更新策略</span><span id="stage-upmode">RSA-2048 1秒自替换</span></div>
-                  </div>
-                  <div class="inspector-actions">
-                    <button type="button" class="btn btn-primary" id="stage-dl">查看实机演示与版本规格</button>
-                    <span class="ver-pill" style="padding:7px 12px;">🔒 专属取件页独立分发</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="probe-all-btn">📡 全量探测在线更新源</button>
+          <a href="#ota-publisher-sec" class="btn btn-primary btn-sm">🚀 在线更新发布工作台</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="lock-console-btn">🔒 锁定退出后台</button>
         </div>
       </div>
-    </section>
+    </header>
 
-    <div class="laser-divider" aria-hidden="true"></div>
+    <main class="wrap">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">纳管独立软件总数</div>
+          <div class="kpi-val" id="kpi-total">6 款</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">防顺藤摸瓜隔离状态</div>
+          <div class="kpi-val">100% 独立页隔离</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">在线热更新源 (version.json)</div>
+          <div class="kpi-val" id="kpi-online">实时探测中...</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">数字签名防篡改体系</div>
+          <div class="kpi-val">RSA-2048 + SHA-256</div>
+        </div>
+      </div>
 
-    <!-- Bento Product Matrix -->
-    <section class="section" id="matrix">
-      <div class="container">
-        <div class="section-header">
+      <div class="sec-title-row">
+        <div>
+          <h2>一、各软件独立发布地址页与在线更新汇总管理</h2>
+          <span style="font-size:13px;color:var(--text-sub);">每款软件均拥有独立发布页地址（外部访客仅能访问单品页，无法跨软件浏览或批量下载其他软件）</span>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+
+      <div class="sec-title-row" id="ota-publisher-sec">
+        <div>
+          <h2>二、软件在线更新发布与 version.json 签名配置台</h2>
+          <span style="font-size:13px;color:var(--text-sub);">选择任一软件，配置新版本号、下载直链、SHA-256 与更新说明，一键生成或下载对应的 <code>releases/&lt;id&gt;/version.json</code> 并推送全网热更新</span>
+        </div>
+      </div>
+
+      <section class="publisher-layout">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-grid">
+            <div>
+              <label class="field-label" for="pub-select">目标发布软件</label>
+              <select class="input" id="pub-select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="pub-version">最新版本号 (latestVersion)</label>
+              <input type="text" class="input" id="pub-version" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div>
+              <label class="field-label" for="pub-date">发布日期 (publishedAt)</label>
+              <input type="text" class="input" id="pub-date" />
+            </div>
+            <div>
+              <label class="field-label" for="pub-page-url">对应独立发布页地址 (webUrl)</label>
+              <input type="text" class="input" id="pub-page-url" />
+            </div>
+          </div>
+
           <div>
-            <div class="section-kicker">PRODUCT ECOSYSTEM</div>
-            <h2 class="section-title">全矩阵原生桌面产品库</h2>
-            <p class="section-desc">每一款工具均配有独立版本源、实机画面与开源仓库，点击任意卡片可展开完整技术架构与版本更新日志。</p>
-          </div>
-        </div>
-
-        <div class="toolbar-row">
-          <div class="filter-tabs" role="group" aria-label="按软件系列过滤">
-            <button type="button" class="filter-tab is-active" data-cat="all">全部作品 (6)</button>
-            <button type="button" class="filter-tab" data-cat="ink">Ink 知识与写作 (2)</button>
-            <button type="button" class="filter-tab" data-cat="system">系统与极速检索 (2)</button>
-            <button type="button" class="filter-tab" data-cat="studio">创意排版与设计 (2)</button>
+            <label class="field-label" for="pub-dl-url">在线更新安装包 / 便携包直链 (downloadUrl / exeUrl)</label>
+            <input type="text" class="input" id="pub-dl-url" />
           </div>
 
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="product-search" placeholder="搜索软件名称、Markdown、C盘清理、OCR..." aria-label="搜索软件矩阵">
+          <div class="field-grid">
+            <div>
+              <label class="field-label" for="pub-size">文件大小字节数 (sizeBytes)</label>
+              <input type="number" class="input" id="pub-size" />
+            </div>
+            <div>
+              <label class="field-label" for="pub-sha256">SHA-256 哈希校验值</label>
+              <input type="text" class="input" id="pub-sha256" />
+            </div>
           </div>
-        </div>
 
-        <div class="bento-grid" id="bento-grid">
-          <!-- 1. SwiftClean (Featured 2-col span) -->
-          <article class="bento-card bento-card--featured" data-cat="system" data-id="swiftclean" data-keywords="敏清 swiftclean c盘清理 瘦身 跨盘搬迁 热更新 系统清理">
-            <div class="card-preview" data-open-modal="swiftclean" title="点击查看敏清 SwiftClean 完整产品详情与校验指纹">
-              <img src="./assets/products/swiftclean-screen.png" loading="lazy" alt="敏清 SwiftClean 实机界面">
-            </div>
-            <div>
-              <div class="card-head">
-                <div class="card-app-id">
-                  <img class="card-icon" src="./assets/products/swiftclean-icon.png" alt="">
-                  <div>
-                    <h3 class="card-title">敏清 SwiftClean</h3>
-                    <div class="card-sub">Windows 10/11 原生单文件 · 770.0 KB</div>
-                  </div>
-                </div>
-                <span class="ver-pill" data-ver-badge="swiftclean">v8.7.1</span>
-              </div>
-              <p class="card-desc">严格遵循开源社区验证白名单的系统盘深度瘦身与 D:/E: 数据盘只读空间分析工具。内置 9 重反向防误删铁锁、跨盘后悔隔离仓、无边界风车龙卷风动效粒子球与联网 RSA-2048 验签 1 秒自替换热升级。</p>
-              <div class="card-tags">
-                <span class="tech-tag">零依赖 770 KB</span>
-                <span class="tech-tag">C:/D: 双盘空间治理</span>
-                <span class="tech-tag">9 重防误删铁锁</span>
-                <span class="tech-tag">1 秒免装热升级</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <span style="font-size:12.5px;color:var(--text-muted);">🔒 官方专属通道定向分发</span>
-              <button type="button" class="btn btn-primary btn-sm" data-open-modal="swiftclean">实机动画与详情</button>
-            </div>
-          </article>
-
-          <!-- 2. Inkloom -->
-          <article class="bento-card" data-cat="ink" data-id="inkloom" data-keywords="inkloom 墨图 markdown 知识库 双链 图谱 白板 pdf epub 笔记">
-            <div class="card-preview" data-open-modal="inkloom">
-              <img src="./assets/products/inkloom-screen.png" loading="lazy" alt="Inkloom 墨图实机界面">
-            </div>
-            <div>
-              <div class="card-head">
-                <div class="card-app-id">
-                  <img class="card-icon" src="./assets/products/inkloom-icon.png" alt="">
-                  <div>
-                    <h3 class="card-title">Inkloom 墨图</h3>
-                    <div class="card-sub">Ink 系列旗舰知识工作台 · 本地优先</div>
-                  </div>
-                </div>
-                <span class="ver-pill" data-ver-badge="inkloom">v4.2.0</span>
-              </div>
-              <p class="card-desc">以本地纯文本 Markdown 文件夹为唯一数据真源，集成清透双栏写作、全维双链星图寻路、Excalidraw 空间白板、PDF/EPUB 框选研读与 Karpathy 知识编译。</p>
-              <div class="card-tags">
-                <span class="tech-tag">双链知识星图</span>
-                <span class="tech-tag">PDF/EPUB 精读</span>
-                <span class="tech-tag">LLM 知识编译</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <span style="font-size:12.5px;color:var(--text-muted);">🔒 官方专属通道定向分发</span>
-              <button type="button" class="btn btn-glass btn-sm" data-open-modal="inkloom">查看产品详情</button>
-            </div>
-          </article>
-
-          <!-- 3. Inklet -->
-          <article class="bento-card" data-cat="ink" data-id="inklet" data-keywords="inklet 墨点 markdown 编辑器 阅读 排版 有声朗读 macos windows">
-            <div class="card-preview" data-open-modal="inklet">
-              <img src="./assets/products/inklet-screen.png" loading="lazy" alt="Inklet 墨点实机界面">
-            </div>
-            <div>
-              <div class="card-head">
-                <div class="card-app-id">
-                  <img class="card-icon" src="./assets/products/inklet-icon.png" alt="">
-                  <div>
-                    <h3 class="card-title">Inklet 墨点</h3>
-                    <div class="card-sub">Windows &amp; macOS 双端书刊编辑器</div>
-                  </div>
-                </div>
-                <span class="ver-pill" data-ver-badge="inklet">v0.11.18</span>
-              </div>
-              <p class="card-desc">安静纯粹的离线 Markdown 阅读与书刊级排版桌面编辑器，支持五类内容独立字体预设、1920px 宽屏大表自适应与 16 款有声书朗读音色。</p>
-              <div class="card-tags">
-                <span class="tech-tag">书刊五类字体</span>
-                <span class="tech-tag">有声书 TTS</span>
-                <span class="tech-tag">Win / Mac 双端</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <span style="font-size:12.5px;color:var(--text-muted);">🔒 官方专属通道定向分发</span>
-              <button type="button" class="btn btn-glass btn-sm" data-open-modal="inklet">查看产品详情</button>
-            </div>
-          </article>
-
-          <!-- 4. InText -->
-          <article class="bento-card" data-cat="system" data-id="intext" data-keywords="intext 字里 文件搜索 全文检索 everything ocr 压缩包 极速搜索 rust">
-            <div class="card-preview" data-open-modal="intext">
-              <img src="./assets/products/intext-screen.png" loading="lazy" alt="字里 InText 实机界面">
-            </div>
-            <div>
-              <div class="card-head">
-                <div class="card-app-id">
-                  <div class="card-icon-glyph">字</div>
-                  <div>
-                    <h3 class="card-title">字里 InText</h3>
-                    <div class="card-sub">Rust 原生双胶囊检索引擎 · 6.7 MB</div>
-                  </div>
-                </div>
-                <span class="ver-pill" data-ver-badge="intext">v1.2.0</span>
-              </div>
-              <p class="card-desc">左侧毫秒级 NTFS 文件名拼音速搜（&lt; 0.6ms），右侧 HoloSig 字级全文、离线图片 OCR 与免解压 .zip/.7z/.rar 穿透深搜，Alt+Space 秒开悬浮窗。</p>
-              <div class="card-tags">
-                <span class="tech-tag">&lt; 0.6ms 简拼速搜</span>
-                <span class="tech-tag">离线图片 OCR</span>
-                <span class="tech-tag">免解压搜压缩包</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <span style="font-size:12.5px;color:var(--text-muted);">🔒 官方专属通道定向分发</span>
-              <button type="button" class="btn btn-glass btn-sm" data-open-modal="intext">查看产品详情</button>
-            </div>
-          </article>
-
-          <!-- 5. Formagic -->
-          <article class="bento-card" data-cat="studio" data-id="formagic" data-keywords="formagic 妙排 微信公众号 排版 小红书 ppt 杂志排版">
-            <div class="card-preview" data-open-modal="formagic">
-              <img src="./assets/products/formagic-screen.png" loading="lazy" alt="妙排 Formagic 实机界面">
-            </div>
-            <div>
-              <div class="card-head">
-                <div class="card-app-id">
-                  <img class="card-icon" src="./assets/products/formagic-icon.png" alt="">
-                  <div>
-                    <h3 class="card-title">妙排 Formagic</h3>
-                    <div class="card-sub">公众号与小红书一稿双排工作台</div>
-                  </div>
-                </div>
-                <span class="ver-pill" data-ver-badge="formagic">v1.1.0</span>
-              </div>
-              <p class="card-desc">免配置 Node/Python 环境，内置杂志级五角色色彩主题引擎、PPT 方案原页提炼、公众号全内联 HTML 渲染与小红书竖版多图卡片导出。</p>
-              <div class="card-tags">
-                <span class="tech-tag">杂志内联 HTML</span>
-                <span class="tech-tag">小红书自动分卡</span>
-                <span class="tech-tag">草稿箱直推</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <span style="font-size:12.5px;color:var(--text-muted);">🔒 官方专属通道定向分发</span>
-              <button type="button" class="btn btn-glass btn-sm" data-open-modal="formagic">查看产品详情</button>
-            </div>
-          </article>
-
-          <!-- 6. FigFig (Span full or 3-col balanced via schematic visual) -->
-          <article class="bento-card" data-cat="studio" data-id="figfig" data-keywords="figfig figma fig deck 查看器 mcp 设计稿 svg">
-            <div class="card-preview" data-open-modal="figfig">
-              <div class="figfig-schematic">
-                <img src="./assets/products/figfig-icon.png" width="58" height="58" alt="" style="width:58px;height:58px;object-fit:contain;border-radius:14px;">
-                <code>.fig / .deck ➔ Kiwi Binary ➔ SVG + MCP 2024-11-05</code>
-                <span style="font-size:12px;color:#94a3b8;">100% 本地物理只读 · 免登录直连 AI 编码工具</span>
-              </div>
-            </div>
-            <div>
-              <div class="card-head">
-                <div class="card-app-id">
-                  <img class="card-icon" src="./assets/products/figfig-icon.png" alt="">
-                  <div>
-                    <h3 class="card-title">FigFig</h3>
-                    <div class="card-sub">本地只读 .fig 解析器与 MCP 服务</div>
-                  </div>
-                </div>
-                <span class="ver-pill" data-ver-badge="figfig">v1.0.0</span>
-              </div>
-              <p class="card-desc">零云端账号登录，采用系统级只读文件流离线毫秒级解码 .fig / .deck 设计原稿，支持图层测量、SVG 提取与标准 MCP 协议供 AI 读取规格。</p>
-              <div class="card-tags">
-                <span class="tech-tag">Kiwi 离线解码</span>
-                <span class="tech-tag">MCP 2024-11-05</span>
-                <span class="tech-tag">SHA-256 防改保护</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <span style="font-size:12.5px;color:var(--text-muted);">🔒 官方专属通道定向分发</span>
-              <button type="button" class="btn btn-glass btn-sm" data-open-modal="figfig">查看产品详情</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="laser-divider" aria-hidden="true"></div>
-
-    <!-- Live Auto-Update Network & Cryptographic Console -->
-    <section class="section" id="autoupdate">
-      <div class="container">
-        <div class="section-header">
           <div>
-            <div class="section-kicker">ZERO-COST GLOBAL AUTO-UPDATE ENGINE</div>
-            <h2 class="section-title">全自动版本同步与客户端更新提示中枢</h2>
-            <p class="section-desc">无需购买任何云服务器或域名备案：每一次发版自动签发静态 JSON 清单，国内客户端经由 jsDelivr CDN 免代理毫秒级感知新版本并提示用户一键升级。</p>
+            <label class="field-label" for="pub-summary">版本更新摘要 (summary)</label>
+            <input type="text" class="input" id="pub-summary" />
           </div>
-          <button type="button" class="btn btn-primary" id="btn-probe-live">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            <span>立即实测更新源响应与签名</span>
-          </button>
+
+          <div>
+            <label class="field-label" for="pub-notes">更新说明条目 (notes / changelog，每行一条)</label>
+            <textarea class="input" id="pub-notes" rows="4"></textarea>
+          </div>
         </div>
 
-        <div class="telemetry-shell">
-          <div class="arch-pipeline">
-            <div class="pipe-step">
-              <div class="pipe-num">STEP 01 · LOCAL SIGNING</div>
-              <div class="pipe-title">一键打包与离线私钥签名</div>
-              <div class="pipe-desc">本地运行 Sync-ProductsAndPublish.ps1，自动计算安装包 SHA-256 并以作者离线私钥生成 RSA-2048 签名。</div>
-            </div>
-            <div class="pipe-step">
-              <div class="pipe-num">STEP 02 · MULTI-CDN SYNC</div>
-              <div class="pipe-title">三通道全球与国内加速</div>
-              <div class="pipe-desc">推送至 Qingyumin.github.io 后，jsDelivr 全球节点与 Cloudflare Pages 自动同步全部产品的 version.json。</div>
-            </div>
-            <div class="pipe-step">
-              <div class="pipe-num">STEP 03 · SILENT PROBE</div>
-              <div class="pipe-title">启动 1.6s 静默版本比对</div>
-              <div class="pipe-desc">客户端异步只读拉取清单（零遥测上传、断网静默跳过），发现高版本即在窗口顶栏亮起新版升级胶囊。</div>
-            </div>
-            <div class="pipe-step">
-              <div class="pipe-num">STEP 04 · ATOMIC SWAP</div>
-              <div class="pipe-title">验签通过后 1 秒原地换新</div>
-              <div class="pipe-desc">敏清客户端自动核验 PE 头、SHA-256 与 RSA-2048 签名，无黑框重命名替换自身并重启至最新版。</div>
-            </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="field-label" style="margin:0;" id="manifest-target-label">生成预览: releases/inklet/version.json</span>
+            <span class="status-chip" id="live-probe-chip">就绪</span>
+          </div>
+          <pre class="code-pre" id="generated-manifest-box"></pre>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="download-manifest-btn">💾 下载 version.json</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="copy-manifest-btn">📋 复制 version.json 内容</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="pull-live-manifest-btn">🔄 读取线上实时 version.json</button>
           </div>
 
-          <div class="console-split">
-            <div class="feed-matrix" id="feed-matrix">
-              <div style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:12px;">点击任一产品更新源查看实时签名载荷：</div>
-              <div class="feed-row is-selected" data-feed-id="swiftclean">
-                <div>
-                  <div class="feed-name">敏清 SwiftClean</div>
-                  <div class="feed-url-short">releases/swiftclean/version.json</div>
-                </div>
-                <span class="ver-pill">v8.7.1</span>
-                <span class="latency-badge" data-lat="swiftclean">RSA SIGNED</span>
-                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/version.json">复制源</button>
-              </div>
-
-              <div class="feed-row" data-feed-id="inkloom">
-                <div>
-                  <div class="feed-name">Inkloom 墨图</div>
-                  <div class="feed-url-short">releases/inkloom/version.json</div>
-                </div>
-                <span class="ver-pill">v4.2.0</span>
-                <span class="latency-badge" data-lat="inkloom">CDN READY</span>
-                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inkloom/version.json">复制源</button>
-              </div>
-
-              <div class="feed-row" data-feed-id="inklet">
-                <div>
-                  <div class="feed-name">Inklet 墨点</div>
-                  <div class="feed-url-short">releases/inklet/version.json</div>
-                </div>
-                <span class="ver-pill">v0.11.18</span>
-                <span class="latency-badge" data-lat="inklet">CDN READY</span>
-                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/version.json">复制源</button>
-              </div>
-
-              <div class="feed-row" data-feed-id="intext">
-                <div>
-                  <div class="feed-name">字里 InText</div>
-                  <div class="feed-url-short">releases/intext/version.json</div>
-                </div>
-                <span class="ver-pill">v1.2.0</span>
-                <span class="latency-badge" data-lat="intext">RSA SIGNED</span>
-                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/intext/version.json">复制源</button>
-              </div>
-
-              <div class="feed-row" data-feed-id="formagic">
-                <div>
-                  <div class="feed-name">妙排 Formagic</div>
-                  <div class="feed-url-short">releases/formagic/version.json</div>
-                </div>
-                <span class="ver-pill">v1.1.0</span>
-                <span class="latency-badge" data-lat="formagic">CDN READY</span>
-                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/formagic/version.json">复制源</button>
-              </div>
-
-              <div class="feed-row" data-feed-id="figfig">
-                <div>
-                  <div class="feed-name">FigFig</div>
-                  <div class="feed-url-short">releases/figfig/version.json</div>
-                </div>
-                <span class="ver-pill">v1.0.0</span>
-                <span class="latency-badge" data-lat="figfig">CDN READY</span>
-                <button type="button" class="btn btn-glass btn-sm js-copy" data-copy="https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/figfig/version.json">复制源</button>
-              </div>
-            </div>
-
-            <div class="live-terminal">
-              <div>
-                <div class="terminal-head">
-                  <span id="terminal-endpoint-label">GET /releases/swiftclean/version.json</span>
-                  <span style="color:#34d399;" id="terminal-status-code">200 OK · RSA-2048</span>
-                </div>
-                <pre class="terminal-pre" id="terminal-json-view">{
-  "productId": "swiftclean",
-  "name": "敏清 SwiftClean",
-  "latestVersion": "8.7.1",
-  "channel": "独立专享通道定向交付",
-  "sizeBytes": 797696,
-  "sha256": "493425789F75CC68175AEE50A7E28A21380B023BA9ACD835B3756F5DC617FDDF",
-  "rsaSignature": "BX6S3hvaU/RAZRsWzUfJT2no06CNalax4P3uQGLC8R1TziZfNIM..."
-}</pre>
-              </div>
-              <div style="padding-top:14px;border-top:1px solid rgba(148,163,184,0.14);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span style="font-size:12px;color:#94a3b8;">日常发新版仅需本地执行 1 条同步脚本</span>
-                <button type="button" class="btn btn-glass btn-sm js-copy" style="color:#f8fafc;border-color:rgba(148,163,184,0.28);" data-copy="powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -PushToGitHub">复制一键发版命令</button>
-              </div>
+          <div style="margin-top:6px;">
+            <span class="field-label">一键 RSA-2048 签名并同步发布至 GitHub Pages 命令</span>
+            <pre class="code-pre" id="publish-cmd-box" style="max-height:92px;color:#7dd3fc;">powershell -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -Push</pre>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-cmd-btn">⚡ 复制一键签名发布命令</button>
+              <a class="btn btn-ghost btn-sm" id="open-target-page-btn" href="./inklet/" target="_blank" rel="noopener">🔗 打开该软件独立发布页 ↗</a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Studio Footer -->
-  <footer class="site-footer" id="maker">
-    <div class="container footer-grid">
-      <div>
-        <div class="brand-title" style="margin-bottom:8px;">
-          <span>QINGYUMIN LABS · 达芬奇Vincent 独立软件工作室</span>
-        </div>
-        <div style="font-size:13.5px;color:var(--text-muted);max-width:560px;">
-          坚持做干净、克制、零残留、把全部数据留在用户本地硬盘的桌面生产力工具。本站托管于 GitHub Pages 与全球 CDN 静态加速网络。
-        </div>
-      </div>
-
-      <div class="footer-contact">
-        <span>作者：<strong>达芬奇Vincent</strong></span>
-        <span>官方展厅：<code>产品独立专享通道定向交付</code></span>
-        <span>反馈邮箱：<a href="mailto:vincent_sap@163.com"><code>vincent_sap@163.com</code></a></span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Interactive Product Detail & Changelog Modal -->
-  <div class="modal-backdrop" id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-top">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <h3 id="modal-title" style="margin:0;font-size:24px;">敏清 SwiftClean</h3>
-          <span class="ver-pill" id="modal-ver">v8.7.1</span>
-        </div>
-        <button type="button" class="btn btn-glass btn-sm" id="modal-close">关闭窗口 (ESC)</button>
-      </div>
-      <img class="modal-screen" id="modal-img" src="./assets/products/swiftclean-screen.png" alt="产品高清界面预览">
-      <div id="modal-gallery" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;"></div>
-      <p id="modal-summary" style="color:var(--text-secondary);font-size:15px;margin:0 0 18px;"></p>
-      <div style="padding:16px;border-radius:14px;background:rgba(148,163,184,0.07);border:1px solid var(--border-subtle);margin-bottom:20px;">
-        <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--brand-cyan);">核心版本更新记录与安全规格</div>
-        <ul id="modal-changelog" style="margin:0;padding-left:18px;color:var(--text-muted);font-size:13.5px;display:grid;gap:6px;"></ul>
-        <div id="modal-sha" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:12px;color:var(--text-dim);word-break:break-all;"></div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-        <span class="ver-pill" style="padding:10px 16px;font-size:13.5px;">🔒 本展厅仅作技术与版本公示 · 请通过各单品独立专享交付页获取程序</span>
-      </div>
-    </div>
+      </section>
+    </main>
   </div>
 
   <script>
     (function () {
-      var PRODUCTS = {
-        swiftclean: {
-          id: 'swiftclean', name: '敏清 SwiftClean', seriesLabel: '系统与检索旗舰', latestVersion: '8.7.1',
-          platform: 'Windows 10 / 11 x64', footprint: '767.5 KB 单文件免安装', autoUpdateMode: '启动主动纸感提示 + RSA 1 秒热升级',
-          screenshot: './assets/products/swiftclean-screen.png',
-          gallery: [
-            { label: '动态实机 · 四大工作区漫游 (GIF)', src: './releases/swiftclean/images/gif_03_workspaces_tour.gif' },
-            { label: '动态实机 · 一键清扫释放 (GIF)', src: './releases/swiftclean/images/gif_01_clean_and_burst.gif' },
-            { label: 'v8.7 主界面与风车星云球', src: './assets/products/swiftclean-screen.png' },
-            { label: 'D: 盘只读空间分析与白名单', src: './releases/swiftclean/images/11_data_drive_space_analysis.png' },
-            { label: '全盘巨兽空间雷达', src: './releases/swiftclean/images/04_radar_giant_dirs.png' },
-            { label: '系统文件夹跨盘搬迁', src: './releases/swiftclean/images/07_storage_lab.png' },
-            { label: '后悔隔离仓一键归位', src: './releases/swiftclean/images/08_vault_timeline.png' }
-          ],
-          sha256: '493425789F75CC68175AEE50A7E28A21380B023BA9ACD835B3756F5DC617FDDF',
-          summary: '严格基于开源社区验证白名单清理 C 盘缓存，新增 D:/E: 非系统盘只读空间分析与免扰白名单，内置 9 重反向防误删铁锁、后悔隔离仓原路归位与系统库软链无损搬迁，客户端仅 768 KB。',
-          changelog: [
-            '上线启动后主动弹出的原生纸感版本升级卡片与顶栏翠绿新版本胶囊，多行完整展示更新亮点，彻底告别传统灰色系统弹窗',
-            '内置行内实时安全下载与 RSA-2048 数字签名核验进度提示，1 秒原地无感热替换并完整保留白名单与隔离仓记录',
-            '新增顶栏 C: 系统盘清理 / D: 盘空间分析双盘同级切换与无边界四叶风车龙卷风动效粒子球，通过 66/66 隔离靶场与真机验证'
-          ]
-        },
-        inkloom: {
-          id: 'inkloom', name: 'Inkloom 墨图', seriesLabel: 'Ink 知识与写作旗舰', latestVersion: '4.2.0',
-          platform: 'Windows 10 / 11 x64', footprint: '便携免安装 · 本地优先', autoUpdateMode: 'CDN 静态签名清单自动同步',
-          screenshot: './assets/products/inkloom-screen.png',
-          sha256: '官方签名构建分发',
-          summary: '一念落笔，万象成图。以本地纯文本 Markdown 文件夹为唯一数据真源，融合清透双栏书卷写作、全维双链星图寻路、Excalidraw 空间白板、PDF/EPUB 框选精读与 Karpathy 知识编译。',
-          changelog: [
-            '清透双栏书卷写作舞台，支持 CM6 源码栏双链预览、SVG 思维导图与四版式离线金句卡',
-            '内置万象知识星图双向 BFS 寻路、多维属性数据库看板与 Obsidian .canvas 互通白板',
-            '支持 OneNote 离线高保真迁入、Windows 原生 OCR 知识编译与 EPUB/DOCX/PDF 出版'
-          ]
-        },
-        inklet: {
-          id: 'inklet', name: 'Inklet 墨点', seriesLabel: 'Ink 知识与写作系列', latestVersion: '0.11.18',
-          platform: 'Windows x64 / macOS', footprint: 'WebView2 轻量便携包', autoUpdateMode: 'Windows & macOS 双端同步更新源',
-          screenshot: './assets/products/inklet-screen.png',
-          sha256: '随发行包附带 SHA256SUMS 校验清单',
-          summary: '安静纯粹的本地离线 Markdown 阅读、书刊级排版与有声朗读桌面编辑器，提供五类内容独立字体预设与 16 款有声书朗读音色。',
-          changelog: [
-            '升级三段式视图切换胶囊、书刊级 H1~H4 排版阶梯与目录章节即时过滤折叠树',
-            '新增五类内容独立字体配置、四套书刊字体预设与右上角非挤压悬浮查找栏',
-            '同步支持 Windows 端与 macOS 端原生运行'
-          ]
-        },
-        intext: {
-          id: 'intext', name: '字里 InText', seriesLabel: '系统与极速检索', latestVersion: '1.2.0',
-          platform: 'Windows 10 / 11 x64', footprint: '6.7 MB 原生 Rust 便携版', autoUpdateMode: 'CDN 静态签名清单订阅',
-          screenshot: './assets/products/intext-screen.png',
-          sha256: 'FDCC404F (Portable 便携发行包指纹核验)',
-          summary: '双胶囊独立直达：左侧基于 NTFS/USN 的毫秒级文件名拼音速搜（< 0.6ms），右侧基于 HoloSig 转置块签名的字级正文、离线图片 OCR 与免解压压缩包深搜。',
-          changelog: [
-            '双引擎物理分舱：NTFS 文件名零膨胀简拼速搜 + HoloSig 字级全文毫秒级精准召回',
-            '支持零依赖原生 Markdown [渲染 | 代码] 双模高亮预览与折叠态双击自动展开详情',
-            '直连 Windows 原生离线 OCR 与免解压压缩包流式全文检索，零第三方模型膨胀'
-          ]
-        },
-        formagic: {
-          id: 'formagic', name: '妙排 Formagic', seriesLabel: '创意排版与设计', latestVersion: '1.1.0',
-          platform: 'Windows 10 / 11 x64', footprint: '单目录便携客户端', autoUpdateMode: 'CDN 静态签名清单自动同步',
-          screenshot: './assets/products/formagic-screen.png',
-          sha256: '官方签名构建分发',
-          summary: '一稿成章，落笔成排。免配置 Node/Python 环境，支持微信公众号杂志级全内联 HTML 渲染、PPT 方案原页提炼、一稿双排小红书卡片与草稿箱直推。',
-          changelog: [
-            '支持 Markdown 一键渲染为微信公众号零外部样式丢失的全内联杂志级 HTML',
-            '内置 PPT/PDF 方案原页提炼与一稿双排小红书竖版多图卡片自动分页导出',
-            '免环境配置桌面便携包，双击 Formagic.exe 即可本地离线排版创作'
-          ]
-        },
-        figfig: {
-          id: 'figfig', name: 'FigFig', seriesLabel: '创意排版与设计', latestVersion: '1.0.0',
-          platform: 'Windows 10 / 11 x64', footprint: '本地只读解析器 + MCP 服务', autoUpdateMode: 'CDN 静态签名清单自动同步',
-          screenshot: './assets/products/figfig-icon.png',
-          sha256: '只读流与原稿 SHA-256 防改核验',
-          summary: '零云端登录的本地 .fig / .deck 极速只读查看器与标准 MCP 2024-11-05 桥接服务，离线解码 Kiwi 二进制画布并供 AI 编码助手读取设计规格。',
-          changelog: [
-            '纯本地 Kiwi 二进制解码与实例作用域 SVG 合成预览，100% 物理只读不改源设计稿',
-            '内置标准 MCP 2024-11-05 Stdio 服务，供 VS Code Copilot / Claude / Cursor 读取图层规格',
-            '支持离线一键导出矢量 SVG、高清倍图 PNG 与原尺寸离线 HTML 标注页'
-          ]
-        }
-      };
+      var ENCRYPTED_CATALOG = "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";
+      var STORAGE_KEY = "qy_private_admin_token_v1";
+      var products = [];
+      var liveManifests = {};
+      var currentProductId = "inklet";
 
-      // Theme Switcher
-      var themeBtn = document.getElementById('theme-toggle');
-      themeBtn.addEventListener('click', function () {
-        var html = document.documentElement;
-        var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        html.setAttribute('data-theme', next);
-      });
-
-      // Mouse-tracking radial spotlight on Bento cards
-      document.querySelectorAll('.bento-card').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          var r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-
-      // Hero Stage Switcher
-      function setStage(id) {
-        var p = PRODUCTS[id];
-        if (!p) return;
-        document.querySelectorAll('.dock-pill').forEach(function (b) {
-          var act = b.getAttribute('data-stage') === id;
-          b.classList.toggle('is-active', act);
-          b.setAttribute('aria-selected', act ? 'true' : 'false');
-        });
-        document.getElementById('stage-address').textContent = 'qingyumin.github.io/releases/' + p.id + '/version.json · RSA & CDN Synced';
-        document.getElementById('stage-ver-top').textContent = 'v' + p.latestVersion + ' LATEST';
-        document.getElementById('stage-ver').textContent = 'v' + p.latestVersion;
-        document.getElementById('stage-series').textContent = p.seriesLabel;
-        document.getElementById('stage-title').textContent = p.name;
-        document.getElementById('stage-tagline').textContent = p.summary;
-        document.getElementById('stage-platform').textContent = p.platform;
-        document.getElementById('stage-footprint').textContent = p.footprint;
-        document.getElementById('stage-upmode').textContent = p.autoUpdateMode;
-
-        var img = document.getElementById('stage-img');
-        img.style.opacity = '0.35';
-        setTimeout(function () {
-          img.src = p.screenshot;
-          img.alt = p.name + ' 实机运行界面';
-          img.style.opacity = '1';
-        }, 90);
-
-        var ul = document.getElementById('stage-bullets');
-        ul.innerHTML = '';
-        (p.changelog || []).forEach(function (item) {
-          var li = document.createElement('li');
-          li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span></span>';
-          li.querySelector('span').textContent = item;
-          ul.appendChild(li);
-        });
-
-        var dl = document.getElementById('stage-dl');
-        if (dl) {
-          dl.onclick = function () { openModal(id); };
-        }
-      }
-
-      document.querySelectorAll('.dock-pill').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setStage(btn.getAttribute('data-stage'));
-        });
-      });
-
-      // Category Filter + Search
-      var currentCat = 'all';
-      var searchInput = document.getElementById('product-search');
-
-      function filterBento() {
-        var q = (searchInput.value || '').trim().toLowerCase();
-        document.querySelectorAll('.bento-card').forEach(function (card) {
-          var catOk = currentCat === 'all' || card.getAttribute('data-cat') === currentCat;
-          var text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
-          var qOk = !q || text.indexOf(q) !== -1;
-          card.hidden = !(catOk && qOk);
-        });
-      }
-
-      document.querySelectorAll('.filter-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          currentCat = tab.getAttribute('data-cat');
-          document.querySelectorAll('.filter-tab').forEach(function (t) {
-            t.classList.toggle('is-active', t === tab);
-          });
-          filterBento();
-        });
-      });
-      searchInput.addEventListener('input', filterBento);
-
-      // Modal Detail Inspector
-      var modal = document.getElementById('product-modal');
-      function openModal(id) {
-        var p = PRODUCTS[id];
-        if (!p) return;
-        document.getElementById('modal-title').textContent = p.name;
-        document.getElementById('modal-ver').textContent = 'v' + p.latestVersion;
-        var modalImg = document.getElementById('modal-img');
-        modalImg.src = p.screenshot;
-        var gal = document.getElementById('modal-gallery');
-        gal.innerHTML = '';
-        if (Array.isArray(p.gallery) && p.gallery.length > 0) {
-          p.gallery.forEach(function (g, idx) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'btn btn-glass btn-sm';
-            b.textContent = g.label;
-            if (idx === 2) b.style.borderColor = 'var(--brand-cyan)';
-            b.addEventListener('click', function () {
-              modalImg.src = g.src;
-            });
-            gal.appendChild(b);
-          });
-        }
-        document.getElementById('modal-summary').textContent = p.summary;
-        document.getElementById('modal-sha').textContent = '校验信息 / SHA-256：' + (p.sha256 || 'GitHub Release 官方构建');
-        var ul = document.getElementById('modal-changelog');
-        ul.innerHTML = '';
-        (p.changelog || []).forEach(function (line) {
-          var li = document.createElement('li');
-          li.textContent = line;
-          ul.appendChild(li);
-        });
-        modal.hidden = false;
-      }
-
-      document.querySelectorAll('[data-open-modal]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          openModal(el.getAttribute('data-open-modal'));
-        });
-      });
-      document.getElementById('modal-close').addEventListener('click', function () { modal.hidden = true; });
-      modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
-
-      // Copy buttons
-      document.querySelectorAll('.js-copy').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var val = btn.getAttribute('data-copy');
-          var old = btn.textContent;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(val).then(function () {
-              btn.textContent = '已复制 ✓';
-              setTimeout(function () { btn.textContent = old; }, 1400);
-            });
+      function decryptCatalog(key) {
+        try {
+          var raw = atob(ENCRYPTED_CATALOG);
+          var k = new TextEncoder().encode(key);
+          if (!k.length) return null;
+          var bytes = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) {
+            bytes[i] = raw.charCodeAt(i) ^ k[i % k.length] ^ ((i * 31) & 0xff);
           }
-        });
-      });
-
-      // Feed Matrix Inspector & Real Latency Probe
-      function inspectFeed(id) {
-        document.querySelectorAll('.feed-row').forEach(function (r) {
-          r.classList.toggle('is-selected', r.getAttribute('data-feed-id') === id);
-        });
-        var t0 = performance.now();
-        document.getElementById('terminal-endpoint-label').textContent = 'GET /releases/' + id + '/version.json';
-        fetch('./releases/' + id + '/version.json?t=' + Date.now())
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (json) {
-            var ms = Math.max(1, Math.round(performance.now() - t0));
-            if (json) {
-              document.getElementById('terminal-status-code').textContent = '200 OK · ' + ms + ' ms';
-              var safeJson = {
-                productId: json.productId,
-                name: json.name,
-                latestVersion: json.latestVersion,
-                publishedAt: json.publishedAt,
-                distribution: '官方独立专享页定向分发',
-                sha256: json.sha256 || 'RSA-2048 Verified',
-                changelog: json.changelog
-              };
-              document.getElementById('terminal-json-view').textContent = JSON.stringify(safeJson, null, 2);
-              var badge = document.querySelector('[data-lat="' + id + '"]');
-              if (badge) badge.textContent = ms + ' ms · OK';
-            }
-          }).catch(function () {
-            var p = PRODUCTS[id];
-            if (p) {
-              document.getElementById('terminal-json-view').textContent = JSON.stringify({
-                productId: p.id, name: p.name, latestVersion: p.latestVersion, sha256: p.sha256, changelog: p.changelog
-              }, null, 2);
-            }
-          });
-      }
-
-      document.querySelectorAll('.feed-row').forEach(function (row) {
-        row.addEventListener('click', function () {
-          inspectFeed(row.getAttribute('data-feed-id'));
-        });
-      });
-
-      document.getElementById('btn-probe-live').addEventListener('click', function () {
-        var ids = ['swiftclean', 'inkloom', 'inklet', 'intext', 'formagic', 'figfig'];
-        ids.forEach(function (id, idx) {
-          setTimeout(function () { inspectFeed(id); }, idx * 110);
-        });
-      });
-
-      // Live catalog auto-sync (automatically updates versions or future added products)
-      fetch('./releases/catalog.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (cat) {
-        if (!cat || !Array.isArray(cat.products)) return;
-        document.getElementById('stat-app-count').textContent = cat.products.length + ' 款';
-        cat.products.forEach(function (item) {
-          if (PRODUCTS[item.id]) {
-            PRODUCTS[item.id].latestVersion = item.latestVersion;
-            PRODUCTS[item.id].changelog = item.changelog || PRODUCTS[item.id].changelog;
+          var text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+          var parsed = JSON.parse(text);
+          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].id === "inklet") {
+            return parsed;
           }
-          var badge = document.querySelector('[data-ver-badge="' + item.id + '"]');
-          if (badge) badge.textContent = 'v' + item.latestVersion;
-        });
-      }).catch(function () {});
+          return null;
+        } catch (e) {
+          return null;
+        }
+      }
 
-      // Interactive 3D perspective subtle tilt on flagship stage window
-      var stageWin = document.getElementById('stage-window');
-      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (stageWin && !reducedMotion) {
-        stageWin.addEventListener('mousemove', function (e) {
-          var r = stageWin.getBoundingClientRect();
-          var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-          var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-          stageWin.style.transform = 'rotateY(' + (nx * 2.2).toFixed(2) + 'deg) rotateX(' + (-ny * 1.8).toFixed(2) + 'deg)';
-        });
-        stageWin.addEventListener('mouseleave', function () {
-          stageWin.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      function copyText(text, btn) {
+        if (!navigator.clipboard) return;
+        var old = btn.textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "✓ 已复制";
+          setTimeout(function () { btn.textContent = old; }, 1300);
         });
       }
 
-      // 60fps Cyber Neural Constellation Canvas
-      var cvs = document.getElementById('cyber-canvas');
-      if (cvs && cvs.getContext && !reducedMotion) {
-        var ctx = cvs.getContext('2d');
-        var nodes = [];
-        var mouse = { x: -9999, y: -9999 };
-        function resizeCanvas() {
-          cvs.width = window.innerWidth;
-          cvs.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-        for (var i = 0; i < 52; i++) {
-          nodes.push({
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
-            vx: (Math.random() - 0.5) * 0.36,
-            vy: (Math.random() - 0.5) * 0.36,
-            r: Math.random() * 1.6 + 0.8
+      function renderCards() {
+        var grid = document.getElementById("product-grid");
+        grid.innerHTML = "";
+        products.forEach(function (p) {
+          var card = document.createElement("article");
+          card.className = "prod-card" + (p.id === currentProductId ? " is-editing" : "");
+          card.id = "admin-card-" + p.id;
+          card.innerHTML =
+            '<div class="prod-head">' +
+              '<div>' +
+                '<h3 class="prod-name">' + p.name + ' <span style="color:var(--accent);font-family:var(--font-mono);font-size:14px;">v' + p.latestVersion + '</span></h3>' +
+                '<div class="prod-meta">' + p.series + ' · ' + p.platform + ' · ' + p.footprint + '</div>' +
+              '</div>' +
+              '<span class="status-chip" id="probe-badge-' + p.id + '">待探测</span>' +
+            '</div>' +
+            '<div class="route-box">' +
+              '<div class="route-line">' +
+                '<span style="color:var(--text-sub);">独立发布页地址:</span>' +
+                '<a class="route-url" href="' + p.pagePath + '" target="_blank" rel="noopener">' + p.pageUrl + ' ↗</a>' +
+              '</div>' +
+              '<div class="route-line">' +
+                '<span style="color:var(--text-sub);">在线更新清单源:</span>' +
+                '<span class="route-url">' + p.feedUrl + '</span>' +
+              '</div>' +
+              '<div class="route-line">' +
+                '<span style="color:var(--text-sub);">热更新策略:</span>' +
+                '<span style="color:var(--text-main);">' + p.autoUpdateMode + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="action-bar">' +
+              '<a class="btn btn-primary btn-sm" href="' + p.pagePath + '" target="_blank" rel="noopener">🔗 打开独立发布页</a>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-copy-page="' + p.pageUrl + '">📋 复制独立页地址</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-edit-ota="' + p.id + '">🚀 在线更新发布</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-copy-feed="' + p.feedUrl + '">📋 复制更新源</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-copy-dl="' + p.downloadUrl + '">📦 复制下载直链</button>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll("[data-copy-page]").forEach(function (b) {
+          b.addEventListener("click", function () { copyText(b.getAttribute("data-copy-page"), b); });
+        });
+        grid.querySelectorAll("[data-copy-feed]").forEach(function (b) {
+          b.addEventListener("click", function () { copyText(b.getAttribute("data-copy-feed"), b); });
+        });
+        grid.querySelectorAll("[data-copy-dl]").forEach(function (b) {
+          b.addEventListener("click", function () { copyText(b.getAttribute("data-copy-dl"), b); });
+        });
+        grid.querySelectorAll("[data-edit-ota]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            selectProductForPublisher(b.getAttribute("data-edit-ota"));
+            document.getElementById("ota-publisher-sec").scrollIntoView({ behavior: "smooth" });
           });
-        }
-        function tick() {
-          if (!document.hidden) {
-            ctx.clearRect(0, 0, cvs.width, cvs.height);
-            for (var i = 0; i < nodes.length; i++) {
-              var a = nodes[i];
-              a.x += a.vx; a.y += a.vy;
-              if (a.x < 0 || a.x > cvs.width) a.vx *= -1;
-              if (a.y < 0 || a.y > cvs.height) a.vy *= -1;
-              ctx.beginPath();
-              ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
-              ctx.fill();
-              for (var j = i + 1; j < nodes.length; j++) {
-                var b = nodes[j];
-                var dx = a.x - b.x, dy = a.y - b.y;
-                var d = Math.sqrt(dx * dx + dy * dy);
-                if (d < 135) {
-                  ctx.beginPath();
-                  ctx.moveTo(a.x, a.y);
-                  ctx.lineTo(b.x, b.y);
-                  ctx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - d / 135) * 0.16).toFixed(3) + ')';
-                  ctx.lineWidth = 1;
-                  ctx.stroke();
-                }
+        });
+      }
+
+      function populateSelect() {
+        var sel = document.getElementById("pub-select");
+        sel.innerHTML = "";
+        products.forEach(function (p) {
+          var opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.name + " (" + p.id + " · v" + p.latestVersion + ")";
+          sel.appendChild(opt);
+        });
+        sel.value = currentProductId;
+      }
+
+      function selectProductForPublisher(id) {
+        currentProductId = id;
+        var p = products.find(function (x) { return x.id === id; }) || products[0];
+        var live = liveManifests[id] || {};
+        document.getElementById("pub-select").value = p.id;
+        document.getElementById("pub-version").value = live.latestVersion || p.latestVersion;
+        document.getElementById("pub-date").value = live.publishedAt || p.publishedAt;
+        document.getElementById("pub-page-url").value = p.pageUrl;
+        document.getElementById("pub-dl-url").value = live.downloadUrl || live.exeUrl || p.downloadUrl;
+        document.getElementById("pub-size").value = live.sizeBytes !== undefined ? live.sizeBytes : p.sizeBytes;
+        document.getElementById("pub-sha256").value = live.sha256 || p.sha256 || "";
+        document.getElementById("pub-summary").value = live.summary || p.summary || "";
+        var notesArr = live.notes || live.changelog || p.notes || [];
+        document.getElementById("pub-notes").value = notesArr.join("\n");
+        document.getElementById("manifest-target-label").textContent = "生成预览: releases/" + p.id + "/version.json";
+        document.getElementById("open-target-page-btn").href = p.pagePath;
+        document.querySelectorAll(".prod-card").forEach(function (c) {
+          c.classList.toggle("is-editing", c.id === "admin-card-" + p.id);
+        });
+        updateGeneratedManifestPreview();
+      }
+
+      function buildManifestObject() {
+        var p = products.find(function (x) { return x.id === currentProductId; }) || products[0];
+        var live = liveManifests[currentProductId] || {};
+        var ver = document.getElementById("pub-version").value.trim();
+        var date = document.getElementById("pub-date").value.trim();
+        var pageUrl = document.getElementById("pub-page-url").value.trim();
+        var dlUrl = document.getElementById("pub-dl-url").value.trim();
+        var size = Number(document.getElementById("pub-size").value) || 0;
+        var sha = document.getElementById("pub-sha256").value.trim().toUpperCase();
+        var summary = document.getElementById("pub-summary").value.trim();
+        var notes = document.getElementById("pub-notes").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+
+        return {
+          productId: p.id,
+          name: p.name,
+          latestVersion: ver,
+          minVersion: live.minVersion || "0.11.0",
+          publishedAt: date,
+          summary: summary,
+          downloadUrl: dlUrl,
+          exeUrl: dlUrl,
+          fallbackUrl: p.cdnFeedUrl.replace("/version.json", "/" + dlUrl.split("/").pop()),
+          webUrl: pageUrl,
+          repoUrl: p.repoUrl,
+          sizeBytes: size,
+          sha256: sha,
+          rsaSignature: live.rsaSignature || "由 Sync-ProductsAndPublish.ps1 使用作者 RSA-2048 私钥自动签名注入",
+          notes: notes,
+          changelog: notes
+        };
+      }
+
+      function updateGeneratedManifestPreview() {
+        var obj = buildManifestObject();
+        document.getElementById("generated-manifest-box").textContent = JSON.stringify(obj, null, 2);
+      }
+
+      ["pub-version", "pub-date", "pub-page-url", "pub-dl-url", "pub-size", "pub-sha256", "pub-summary", "pub-notes"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", updateGeneratedManifestPreview);
+      });
+
+      document.getElementById("pub-select").addEventListener("change", function (e) {
+        selectProductForPublisher(e.target.value);
+      });
+
+      document.getElementById("copy-manifest-btn").addEventListener("click", function () {
+        copyText(document.getElementById("generated-manifest-box").textContent, this);
+      });
+
+      document.getElementById("copy-cmd-btn").addEventListener("click", function () {
+        copyText(document.getElementById("publish-cmd-box").textContent, this);
+      });
+
+      document.getElementById("download-manifest-btn").addEventListener("click", function () {
+        var blob = new Blob([document.getElementById("generated-manifest-box").textContent + "\n"], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "version.json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+      });
+
+      function probeAllFeeds() {
+        var onlineCount = 0;
+        var doneCount = 0;
+        products.forEach(function (p) {
+          var badge = document.getElementById("probe-badge-" + p.id);
+          if (badge) badge.textContent = "探测中...";
+          var t0 = performance.now();
+          fetch(p.feedPath + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+            .then(function (data) {
+              var ms = Math.max(1, Math.round(performance.now() - t0));
+              onlineCount++;
+              liveManifests[p.id] = data;
+              if (data.latestVersion) p.latestVersion = data.latestVersion;
+              if (badge) {
+                badge.textContent = "✓ v" + (data.latestVersion || p.latestVersion) + " · " + ms + "ms";
               }
-              var mdx = a.x - mouse.x, mdy = a.y - mouse.y;
-              var md = Math.sqrt(mdx * mdx + mdy * mdy);
-              if (md < 180) {
-                ctx.beginPath();
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(mouse.x, mouse.y);
-                ctx.strokeStyle = 'rgba(34, 211, 238, ' + ((1 - md / 180) * 0.32).toFixed(3) + ')';
-                ctx.stroke();
+              if (p.id === currentProductId) {
+                selectProductForPublisher(currentProductId);
+                document.getElementById("live-probe-chip").textContent = "线上同步 v" + (data.latestVersion || p.latestVersion);
               }
-            }
-          }
-          requestAnimationFrame(tick);
+            })
+            .catch(function () {
+              if (badge) badge.textContent = "离线快照 v" + p.latestVersion;
+            })
+            .finally(function () {
+              doneCount++;
+              if (doneCount === products.length) {
+                document.getElementById("kpi-online").textContent = onlineCount + " / " + products.length + " 在线";
+              }
+            });
+        });
+      }
+
+      document.getElementById("probe-all-btn").addEventListener("click", probeAllFeeds);
+      document.getElementById("pull-live-manifest-btn").addEventListener("click", probeAllFeeds);
+
+      function unlockWithKey(key) {
+        var decoded = decryptCatalog(key);
+        if (!decoded) return false;
+        products = decoded;
+        sessionStorage.setItem(STORAGE_KEY, key);
+        document.getElementById("gate-screen").hidden = true;
+        document.getElementById("admin-console").hidden = false;
+        document.getElementById("kpi-total").textContent = products.length + " 款";
+        populateSelect();
+        renderCards();
+        selectProductForPublisher("inklet");
+        probeAllFeeds();
+        return true;
+      }
+
+      document.getElementById("gate-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var key = document.getElementById("admin-key-input").value.trim();
+        if (!unlockWithKey(key)) {
+          document.getElementById("gate-err").textContent = "管理口令不正确，无法解密私人发布台数据。";
+        } else {
+          document.getElementById("gate-err").textContent = "";
         }
-        requestAnimationFrame(tick);
+      });
+
+      document.getElementById("lock-console-btn").addEventListener("click", function () {
+        sessionStorage.removeItem(STORAGE_KEY);
+        products = [];
+        document.getElementById("product-grid").innerHTML = "";
+        document.getElementById("admin-console").hidden = true;
+        document.getElementById("gate-screen").hidden = false;
+        document.getElementById("admin-key-input").value = "";
+      });
+
+      // 支持已登录会话恢复
+      var saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        unlockWithKey(saved);
       }
     })();
   </script>

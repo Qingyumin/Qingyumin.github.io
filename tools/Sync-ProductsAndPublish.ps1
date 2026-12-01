@@ -81,13 +81,44 @@ $scScreen = Copy-SafeAsset (Join-Path $dshOutput "swiftclean\docs\images\01_main
 $ilIcon   = Copy-SafeAsset (Join-Path $supplyOut "inkloom\assets\inkloom-transparent.png") "inkloom-icon.png"
 $ilScreen = Copy-SafeAsset (Join-Path $supplyOut "inkloom\docs\images\inkloom-3.1-hero.png") "inkloom-screen.png"
 
-$ikIcon   = Copy-SafeAsset (Join-Path $supplyOut "inklet\app\dist\inklet.png") "inklet-icon.png"
-$ikScreen = Copy-SafeAsset (Join-Path $supplyOut "inklet\promo\wechat\images\guide-overview.png") "inklet-screen.png"
+$ikDir    = Join-Path $releasesRoot "inklet"
+New-Item -ItemType Directory -Path $ikDir -Force | Out-Null
+$ikZipSrc = Join-Path $dshOutput "inklet\release\Inklet-0.11.19-Windows-x64.zip"
+$ikZipDst = Join-Path $ikDir "Inklet-0.11.19-Windows-x64.zip"
+if (Test-Path -LiteralPath $ikZipSrc) {
+    Get-ChildItem -Path $ikDir -Filter "Inklet-*-Windows-x64.zip" -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne "Inklet-0.11.19-Windows-x64.zip" } |
+        Remove-Item -Force -ErrorAction SilentlyContinue
+    Copy-Item -LiteralPath $ikZipSrc -Destination $ikZipDst -Force
+}
+$ikIcon   = Copy-SafeAsset (Join-Path $dshOutput "inklet\assets\inklet.png") "inklet-icon.png"
+$ikScreen = Copy-SafeAsset (Join-Path $dshOutput "inklet\open-source\docs\images\reader-overview.png") "inklet-screen.png"
+$ikSha256 = Get-FileSha256Upper $ikZipDst
+$ikSize   = if (Test-Path -LiteralPath $ikZipDst) { (Get-Item -LiteralPath $ikZipDst).Length } else { 0 }
 
-$itScreen = Copy-SafeAsset (Join-Path $dshOutput "intext\screenshots\ui_v3_everything_mode.png") "intext-screen.png"
-$itExe    = Join-Path $dshOutput "intext\release\InText-v1.2.0-Portable.zip"
-$itSha256 = Get-FileSha256Upper $itExe
-if ([string]::IsNullOrWhiteSpace($itSha256)) { $itSha256 = "5BB2937C6F1953A70D31AB7E0F9E3A9349D91321119B48263D715175DB7253D5" }
+$itDir = Join-Path $releasesRoot "intext"
+New-Item -ItemType Directory -Path $itDir -Force | Out-Null
+$itExeSrc = Join-Path $dshOutput "intext\intext.exe"
+$itExeDst = Join-Path $itDir "intext.exe"
+if (Test-Path -LiteralPath $itExeSrc) {
+    Copy-Item -LiteralPath $itExeSrc -Destination $itExeDst -Force
+    Copy-Item -LiteralPath $itExeSrc -Destination (Join-Path $itDir "intext-v2.2.0.exe") -Force
+}
+$itSetupSrc = Join-Path $dshOutput "intext\release\InText-v2.2.0-Setup.exe"
+if (Test-Path -LiteralPath $itSetupSrc) {
+    Copy-Item -LiteralPath $itSetupSrc -Destination (Join-Path $itDir "InText-v2.2.0-Setup.exe") -Force
+}
+$itPortSrc = Join-Path $dshOutput "intext\release\InText-v2.2.0-Portable.zip"
+if (Test-Path -LiteralPath $itPortSrc) {
+    Get-ChildItem -Path $itDir -Filter "InText-v*-Portable.zip" -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne "InText-v2.2.0-Portable.zip" } |
+        Remove-Item -Force -ErrorAction SilentlyContinue
+    Copy-Item -LiteralPath $itPortSrc -Destination (Join-Path $itDir "InText-v2.2.0-Portable.zip") -Force
+}
+$itIcon   = Copy-SafeAsset (Join-Path $dshOutput "intext\src-tauri\icons\128x128.png") "intext-icon.png"
+$itScreen = Copy-SafeAsset (Join-Path $dshOutput "intext\screenshots\m19_01_ebook_epub_toc_live.png") "intext-screen.png"
+$itSha256 = Get-FileSha256Upper $itExeDst
+$itSize   = if (Test-Path -LiteralPath $itExeDst) { (Get-Item -LiteralPath $itExeDst).Length } else { 0 }
 
 $fmIcon   = Copy-SafeAsset (Join-Path $supplyOut "formagic\assets\logo.png") "formagic-icon.png"
 $fmScreen = Copy-SafeAsset (Join-Path $supplyOut "formagic\docs\images\workbench-overview.png") "formagic-screen.png"
@@ -160,27 +191,28 @@ $products = @(
         name           = "Inklet 墨点"
         series         = "ink"
         seriesLabel    = "Ink 知识与写作"
-        latestVersion  = "0.11.18"
-        publishedAt    = "2026-11-29"
-        platform       = "Windows x64 / macOS"
-        footprint      = "WebView2 轻量便携包 · MIT 开源"
+        latestVersion  = "0.11.19"
+        publishedAt    = $today
+        platform       = "Windows 10 / 11 x64"
+        footprint      = ("{0:N2} MB 轻量便携包 · MIT 开源" -f ($ikSize / 1048576.0))
         license        = "MIT / Apache-2.0"
-        tagline        = "安静纯粹的本地离线 Markdown 阅读、书刊级排版与有声朗读桌面编辑器"
-        summary        = "提供源码 / 双栏 / 阅读三段式胶囊切换、正文与标题等五类独立字体预设（经典书刊 / 现代清晰 / 人文古籍 / 温润手稿）、最高 1920px 自适应宽屏大表渲染与 16 款离线有声书朗读音色。"
+        tagline        = "软件说明新增在线更新，支持启动自动弹窗一键升级"
+        summary        = "轻快落笔，顺手成文。提供源码 / 双栏 / 阅读三段式胶囊切换、五类独立字体预设、60万字宽表智能列宽、Mermaid 流程图与 16 款有声书朗读音色，内置 RSA-2048 签名验证在线一键热更新。"
         icon           = $ikIcon
         screenshot     = $ikScreen
-        downloadUrl    = "https://github.com/$GitHubOwner/inklet-windows/releases/latest"
-        directFallback = "https://github.com/$GitHubOwner/inklet-macos"
+        downloadUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.19-Windows-x64.zip"
+        directFallback = "https://github.com/$GitHubOwner/inklet-windows/releases/download/v0.11.19/Inklet-0.11.19-Windows-x64.zip"
+        portableUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.19-Windows-x64.zip"
         repoUrl        = "https://github.com/$GitHubOwner/inklet-windows"
-        manualUrl      = "https://github.com/$GitHubOwner/inklet-windows/blob/main/QUICKSTART.md"
+        manualUrl      = "$PortalDomain/inklet/#capabilities"
         feedUrl        = "$cdnBase/releases/inklet/version.json"
-        sha256         = ""
-        sizeBytes      = 0
-        autoUpdateMode = "统一静态 version.json 清单订阅（Windows & macOS 双端仓库）"
+        sha256         = $ikSha256
+        sizeBytes      = $ikSize
+        autoUpdateMode = "启动自动弹窗 + 软件说明内置检测 + RSA-2048 验签原地热替换"
         changelog      = @(
-            "升级三段式视图切换胶囊、书刊级 H1~H4 排版阶梯与目录章节即时过滤折叠树",
-            "新增五类内容独立字体配置、四套书刊字体预设与右上角非挤压悬浮查找栏",
-            "同步维护 Windows 端 (inklet-windows) 与 macOS 端 (inklet-macos) 离线仓库"
+            "在「软件说明」中新增官方独立发布页入口、启动自动提示开关与即时检查新版按钮",
+            "软件启动后静默检测多源更新清单，发现新版自动点亮顶栏胶囊并弹出墨点翡翠毛玻璃升级窗",
+            "支持 RSA-2048 官方签名与 SHA-256 完整性核验，便携包自动解锁资源并原地热替换重启"
         )
     },
     [ordered]@{
@@ -188,27 +220,29 @@ $products = @(
         name           = "字里 InText"
         series         = "system"
         seriesLabel    = "系统与检索"
-        latestVersion  = "1.2.0"
-        publishedAt    = "2026-11-29"
+        latestVersion  = "2.2.0"
+        publishedAt    = $today
         platform       = "Windows 10 / 11 x64"
-        footprint      = "6.7 MB 原生 Rust 便携版"
-        license        = "免费桌面工具"
-        tagline        = "双胶囊独立直达：左侧毫秒级文件名拼音速搜，右侧字级正文 / OCR / 压缩包极速深搜"
-        summary        = "基于 GramBit 位片矩阵与 HoloSig 转置块签名引擎，40 万+ 文件名拼音检索 < 0.6ms，缓存体积仅为源文档 3%~6%；支持系统内置离线图片 OCR、免解压穿透 .zip/.7z/.rar 与全局 Alt+Space 秒开悬浮窗。"
-        icon           = ""
+        footprint      = ("{0:N1} MB 原生 Rust 便携版" -f ($itSize / 1048576.0))
+        license        = "永久免费 · 纯本地离线零上传"
+        tagline        = "双胶囊独立直达：左侧毫秒级文件名简拼速搜，右侧字级全文 / OCR / 电子书 / 邮件归档极速深搜"
+        summary        = "基于 GramBit 位片矩阵与 HoloSig 转置块签名双引擎，40 万+ 文件名拼音检索 < 0.2ms，64B 紧凑内存池省 69.5% RAM，缓存体积仅为源文档 3%~6%；纯 Rust 原生支持新旧版 Office (.doc/.xls/.ppt)、PDF/扫描件离线 OCR、电子书 (.epub/.mobi/.azw3)、网页归档 (.mhtml)、邮件 (.eml/.msg) 与加密压缩包免解压穿透，内置 RSA-2048 验签在线热更新。"
+        icon           = $itIcon
         screenshot     = $itScreen
-        downloadUrl    = "https://github.com/$GitHubOwner/intext/releases/latest"
-        directFallback = "https://github.com/$GitHubOwner"
+        downloadUrl    = "$PortalDomain/releases/intext/intext.exe"
+        directFallback = "./releases/intext/intext.exe"
+        setupUrl       = "$PortalDomain/releases/intext/InText-v2.2.0-Setup.exe"
+        portableUrl    = "$PortalDomain/releases/intext/InText-v2.2.0-Portable.zip"
         repoUrl        = "https://github.com/$GitHubOwner/intext"
-        manualUrl      = "https://github.com/$GitHubOwner"
+        manualUrl      = "./intext/#features"
         feedUrl        = "$cdnBase/releases/intext/version.json"
         sha256         = $itSha256
-        sizeBytes      = 0
-        autoUpdateMode = "统一静态 version.json 清单订阅"
+        sizeBytes      = $itSize
+        autoUpdateMode = "内置多源免代理探针 + RSA-2048 & SHA-256 验签热更新"
         changelog      = @(
-            "双引擎物理分舱：NTFS 文件名零膨胀简拼速搜 + HoloSig 字级全文毫秒级精准召回",
-            "支持零依赖原生 Markdown [渲染 | 代码] 双模高亮预览与折叠态双击自动展开详情",
-            "直连 Windows 原生离线 OCR 与免解压压缩包流式全文检索，零第三方模型膨胀"
+            "M20 在线热更新与独立发布页版：内置多源免代理 OTA 探针（GitHub Pages + jsDelivr + Fastly 自动故障转移）与纯 Rust 原生 RSA-2048 + SHA-256 双重防篡改校验",
+            "同步上线「字里 InText」黑金粒子动态感独立官方发布页 (/intext/)，涵盖双舱交互检索演示、全格式能力矩阵与三形态直连下载",
+            "全格式零依赖流式直读：覆盖 EPUB/MOBI/AZW3 电子书章节树、MHTML 离线网页、Word/Excel/PPT 97-2003、EML/MSG 邮件内嵌附件及 AES-256 加密归档穿透"
         )
     },
     [ordered]@{
@@ -282,15 +316,21 @@ foreach ($p in $products) {
         productId      = $p.id
         name           = $p.name
         latestVersion  = $p.latestVersion
+        minVersion     = "0.11.0"
         publishedAt    = $p.publishedAt
         summary        = $p.tagline
+        downloadUrl    = $p.downloadUrl
         exeUrl         = $p.downloadUrl
-        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://raw.githubusercontent.com/$GitHubOwner/$GitHubOwner.github.io/main/releases/swiftclean/SwiftClean.exe" } else { $p.directFallback }
-        webUrl         = if ($p.id -eq "swiftclean") { "$PortalDomain/swiftclean/" } else { "$PortalDomain/#$($p.id)" }
+        fallbackUrl    = if ($p.id -eq "swiftclean") { "https://raw.githubusercontent.com/$GitHubOwner/$GitHubOwner.github.io/main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.19-Windows-x64.zip" } else { $p.directFallback }
+        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://raw.githubusercontent.com/$GitHubOwner/$GitHubOwner.github.io/main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://github.com/$GitHubOwner/inklet-windows/releases/download/v0.11.19/Inklet-0.11.19-Windows-x64.zip" } else { $p.directFallback }
+        setupUrl       = if ($p.Contains("setupUrl")) { $p.setupUrl } else { "" }
+        portableUrl    = if ($p.Contains("portableUrl")) { $p.portableUrl } else { "" }
+        webUrl         = "$PortalDomain/$($p.id)/"
         repoUrl        = $p.repoUrl
         sizeBytes      = $p.sizeBytes
         sha256         = $p.sha256
         rsaSignature   = $sig
+        notes          = $p.changelog
         changelog      = $p.changelog
     }
 
@@ -300,25 +340,15 @@ foreach ($p in $products) {
     Write-Host ("  -> Feed ready: releases/{0}/version.json (v{1})" -f $p.id, $p.latestVersion) -ForegroundColor Green
 }
 
-Write-Host "[3/4] Writing master catalog.json for website & multi-app sync..." -ForegroundColor Cyan
-
-$catalog = [ordered]@{
-    studio        = "达芬奇Vincent · 本地优先原生软件发布中心"
-    githubOwner   = $GitHubOwner
-    authorEmail   = "vincent_sap@163.com"
-    authorWeChat  = "seveniear_7"
-    portalUrl     = $PortalDomain
-    cdnMirrorBase = $cdnBase
-    updatedAt     = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
-    productCount  = $products.Count
-    products      = $products
-}
+Write-Host "[3/4] Enforcing private release isolation (removing public catalog.json)..." -ForegroundColor Cyan
 
 $catalogPath = Join-Path $releasesRoot "catalog.json"
-[System.IO.File]::WriteAllText($catalogPath, ($catalog | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
+if (Test-Path -LiteralPath $catalogPath) {
+    Remove-Item -LiteralPath $catalogPath -Force
+}
 [System.IO.File]::WriteAllText((Join-Path $hubRoot ".nojekyll"), "", (New-Object System.Text.UTF8Encoding($false)))
 
-Write-Host "  -> Master catalog written: $catalogPath ($($products.Count) products)" -ForegroundColor Green
+Write-Host "  -> Isolated per-product feeds ready ($($products.Count) products, public catalog.json removed)" -ForegroundColor Green
 
 if ($PushToGitHub) {
     Write-Host "[4/4] Committing and pushing to GitHub Pages ($GitHubOwner/$GitHubOwner.github.io)..." -ForegroundColor Cyan

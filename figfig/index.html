@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FigFig v1.0.0 · 本地设计，轻快查看 | 零云端登录的 .fig / .deck 只读查看器与 MCP 服务</title>
+  <link rel="icon" type="image/png" href="../assets/products/figfig-icon.png" />
+  <link rel="stylesheet" href="../inklet/inklet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="../assets/products/figfig-icon.png" width="32" height="32" alt="FigFig" />
+        <span>FigFig</span>
+        <span class="brand-tag">v1.0.0 Official</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心能力</a>
+        <a href="#ota">在线更新</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/Qingyumin/figfig/releases/latest" target="_blank" rel="noopener">立即下载 v1.0.0</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <div class="kicker-pill"><span class="kicker-dot"></span><span>FigFig v1.0.0 · 100% 物理只读 · MCP 2024-11-05</span></div>
+        <h1 class="hero-title">本地设计，轻快查看。<br /><span class="grad">零云端登录的 .fig / .deck 极速查看器</span></h1>
+        <p class="hero-lead">采用操作系统级只读文件流与 SHA-256 原稿防改核验，离线毫秒级解码 .fig / .deck 设计归档，支持图层尺寸测量、矢量 SVG / 高清 PNG 提取，并通过标准 MCP 协议供 AI 编程工具直接读取规格。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Qingyumin/figfig/releases/latest" target="_blank" rel="noopener">⬇ 下载 Windows 便携版 (v1.0.0)</a>
+          <a class="btn btn-ghost" href="https://github.com/Qingyumin/figfig" target="_blank" rel="noopener">GitHub 开源仓库 ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="features">
+      <div class="bento-grid">
+        <article class="bento-card"><div class="bento-icon">只读</div><h3>Kiwi 二进制毫秒级解码</h3><p>100% 物理只读文件流与 SHA-256 原稿防篡改核验。</p></article>
+        <article class="bento-card"><div class="bento-icon">MCP</div><h3>内置标准 MCP Stdio 服务</h3><p>供 VS Code Copilot / Claude / Cursor 直接读取设计图层规格。</p></article>
+        <article class="bento-card"><div class="bento-icon">导出</div><h3>矢量 SVG 与标注页导出</h3><p>支持离线一键导出矢量 SVG、高清倍图 PNG 与原尺寸 HTML 标注页。</p></article>
+      </div>
+    </section>
+    <section class="sec" id="ota">
+      <div class="ota-console">
+        <div>
+          <span class="sec-kicker">OTA MANIFEST</span>
+          <h2 style="margin:6px 0 12px;font-size:26px;">在线版本同步清单</h2>
+          <p style="color:var(--ink-sub);margin:0;">客户端内置静态签名清单订阅，实时同步最新版本。</p>
+        </div>
+        <pre class="code-box" id="ota-box">// 正在读取 ../releases/figfig/version.json ...</pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap"><p>FigFig v1.0.0 · 本地 .fig / .deck 极速只读查看器 · MIT License</p></footer>
+  <script>
+    fetch('../releases/figfig/version.json?t=' + Date.now()).then(function(r){return r.json();}).then(function(d){
+      document.getElementById('ota-box').textContent = JSON.stringify(d, null, 2);
+    }).catch(function(){});
+  </script>
+</body>
+</html>
