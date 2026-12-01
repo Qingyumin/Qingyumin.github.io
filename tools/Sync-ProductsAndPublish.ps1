@@ -83,11 +83,11 @@ $ilScreen = Copy-SafeAsset (Join-Path $supplyOut "inkloom\docs\images\inkloom-3.
 
 $ikDir    = Join-Path $releasesRoot "inklet"
 New-Item -ItemType Directory -Path $ikDir -Force | Out-Null
-$ikZipSrc = Join-Path $dshOutput "inklet\release\Inklet-0.11.20-Windows-x64.zip"
-$ikZipDst = Join-Path $ikDir "Inklet-0.11.20-Windows-x64.zip"
+$ikZipSrc = Join-Path $dshOutput "inklet\release\Inklet-0.11.22-Windows-x64.zip"
+$ikZipDst = Join-Path $ikDir "Inklet-0.11.22-Windows-x64.zip"
 if (Test-Path -LiteralPath $ikZipSrc) {
     Get-ChildItem -Path $ikDir -Filter "Inklet-*-Windows-x64.zip" -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notin @("Inklet-0.11.20-Windows-x64.zip", "Inklet-0.11.19-Windows-x64.zip") } |
+        Where-Object { $_.Name -notin @("Inklet-0.11.22-Windows-x64.zip", "Inklet-0.11.20-Windows-x64.zip") } |
         Remove-Item -Force -ErrorAction SilentlyContinue
     Copy-Item -LiteralPath $ikZipSrc -Destination $ikZipDst -Force
 }
@@ -191,18 +191,18 @@ $products = @(
         name           = "Inklet 墨点"
         series         = "ink"
         seriesLabel    = "Ink 知识与写作"
-        latestVersion  = "0.11.20"
+        latestVersion  = "0.11.22"
         publishedAt    = $today
         platform       = "Windows 10 / 11 x64"
         footprint      = ("{0:N2} MB 轻量便携包 · MIT 开源" -f ($ikSize / 1048576.0))
         license        = "MIT / Apache-2.0"
-        tagline        = "优化软件说明双行更新布局，支持启动自动弹窗升级"
-        summary        = "轻快落笔，顺手成文。提供源码 / 双栏 / 阅读三段式胶囊切换、五类独立字体预设、60万字宽表智能列宽、Mermaid 流程图与 16 款有声书朗读音色，内置 RSA-2048 签名验证在线一键热更新。"
+        tagline        = "升级滑块式三段视图切换、设置默认全部折叠，大幅提速冷热启动"
+        summary        = "轻快落笔，顺手成文。提供源码 / 双栏 / 阅读玉露滑块式三段切换、设置手风琴默认全部折叠、五类独立字体预设、60万字宽表智能列宽、Mermaid 流程图与 16 款有声书朗读音色，全链路优化冷启动与热打开速度，内置 RSA-2048 签名验证在线一键热更新。"
         icon           = $ikIcon
         screenshot     = $ikScreen
-        downloadUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.20-Windows-x64.zip"
-        directFallback = "https://github.com/$GitHubOwner/inklet-windows/releases/download/v0.11.20/Inklet-0.11.20-Windows-x64.zip"
-        portableUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.20-Windows-x64.zip"
+        downloadUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.22-Windows-x64.zip"
+        directFallback = "https://github.com/$GitHubOwner/inklet-windows/releases/download/v0.11.22/Inklet-0.11.22-Windows-x64.zip"
+        portableUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.22-Windows-x64.zip"
         repoUrl        = "https://github.com/$GitHubOwner/inklet-windows"
         manualUrl      = "$PortalDomain/inklet/#capabilities"
         feedUrl        = "$cdnBase/releases/inklet/version.json"
@@ -210,9 +210,9 @@ $products = @(
         sizeBytes      = $ikSize
         autoUpdateMode = "启动自动弹窗 + 软件说明双行更新控件 + RSA-2048 验签原地热替换"
         changelog      = @(
-            "重构文档目录树层级引导线，同级与子级竖线连续贯通",
-            "优化软件说明双行更新布局，对齐桌面原生阅读动线",
-            "支持启动自动检测新版弹窗与 RSA-2048 验签原地热更新"
+            "将右上角「源码 / 双栏 / 阅读」升级为玉露滑块式三段选择器，点击哪项滑标即滑向哪项，彻底修复点击「阅读」反跳「源码」问题",
+            "优化「阅读设置」弹窗默认状态：打开时五大分组默认全部折叠，配合右侧实时配置摘要更清爽直观",
+            "全链路提速冷启动与热打开（首屏加载立降 54%）：并行预热 WebView2 与资源包、自动回收孤立空草稿目录、首屏体积精简"
         )
     },
     [ordered]@{
@@ -321,8 +321,8 @@ foreach ($p in $products) {
         summary        = $p.tagline
         downloadUrl    = $p.downloadUrl
         exeUrl         = $p.downloadUrl
-        fallbackUrl    = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.20-Windows-x64.zip" } else { $p.directFallback }
-        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.20-Windows-x64.zip" } else { $p.directFallback }
+        fallbackUrl    = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.22-Windows-x64.zip" } else { $p.directFallback }
+        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.22-Windows-x64.zip" } else { $p.directFallback }
         setupUrl       = if ($p.Contains("setupUrl")) { $p.setupUrl } else { "" }
         portableUrl    = if ($p.Contains("portableUrl")) { $p.portableUrl } else { "" }
         webUrl         = "$PortalDomain/$($p.id)/"

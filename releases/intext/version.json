@@ -12,9 +12,9 @@
     "setupUrl":  "https://qingyumin.github.io/releases/intext/InText-v2.2.0-Setup.exe",
     "portableUrl":  "https://qingyumin.github.io/releases/intext/InText-v2.2.0-Portable.zip",
     "webUrl":  "https://qingyumin.github.io/intext/",
-    "sizeBytes":  10622464,
-    "sha256":  "8160ED79977AFFD3EDF1904CA2488E8647E5FB6AF165F64E0D1A0F5FB54BA2F9",
-    "rsaSignature":  "PGgKapKi+Qq3k1vl01MShLoUIVFfekjEEmt+VtsP7HKdW39jRigTa5Z6Smn20ba4s8aE8jnRGtpgyJsFLDqerq5ZN+pIRqGgOQgI9P0WmEr2lz3hh99Q9botjf7rQiDy61b3QjsDMwxcm6OsPV0VKncKXb7XPpAmGAJeZSAJeE1IP8pOFZgL+xK1B7ml/ZuqTb5LfGtmM6WF+MZkdPPIxz7bp1TWMrDnw9OCPtTPBxXDCV/s7HYTRVkJToMeNAmCZ1UvBLOoV3bmrbNNcTLWZQeixgxRBgbtgVdw3j2RGy08fHuPc/SiZNsO6QDR2alaSQ1vj8hOauPDoIsve90c9g==",
+    "sizeBytes":  10661888,
+    "sha256":  "9B482F0BECDFD0642EAA6B10AF9062B12DD36FBC001A164E90355C0A793C860A",
+    "rsaSignature":  "uIgpmdzkrMKK7TMSIJR+oYUWlleitrFbw2gwoM3ccO2GDtXuO2h9VlwHeT6ThteVos9CR95yowhPa7YoI8Pcwf/oo8GGmeh1geWcZ1LrB2RgKlOqNME5EqH4cw3z6d1Mh5ambpQhJn0dX5xZY9QvSKadLtFVlWjxF0a2ys8z+CWV6xgy1Zgzl7hVUOD+aID3bw61Ga0xKCEmFYX4rciq1PHw+gfUIliWUxev37x5W5O7A/QXnPpvz+Pgb2NKDNg5GeOqPJLLIz9LjrjiUec+FQZkiZsBixB1hw2hVUDagydUduhYFuOvwcNpWBNaepocnNp5NLB6xZuGdWGPhLJzaw==",
     "notes":  [
                   "M20 在线热更新与独立发布页版：内置多源免代理 OTA 探针（GitHub Pages + jsDelivr + Fastly 自动故障转移）与纯 Rust 原生 RSA-2048 + SHA-256 双重防篡改校验",
                   "同步上线「字里 InText」黑金粒子动态感独立官方发布页 (/intext/)，涵盖双舱交互检索演示、全格式能力矩阵与三形态直连下载",

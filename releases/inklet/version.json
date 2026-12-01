@@ -1,28 +1,28 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.20",
+    "latestVersion":  "0.11.22",
     "minVersion":  "0.11.0",
     "publishedAt":  "2026-12-01",
-    "summary":  "优化软件说明双行更新布局，支持启动自动弹窗升级",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.20-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.20-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.20-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.20-Windows-x64.zip",
+    "summary":  "升级滑块式三段视图切换、设置默认全部折叠，大幅提速冷热启动",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.22-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.22-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.22-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.22-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.20-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.22-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4835612,
-    "sha256":  "0F7DFFC21B2FC522B472D4CF6137480F803E098074909522B31D7B46940607A0",
-    "rsaSignature":  "g2/QaJAKD9l4s5yXgl/3tYQL8/4QfwqBWc2PWajIymqZQfmz84t73I3Xz4AwL/3VcvJCOH0c3QpQIc+qBYapa7Au+KVQbmCf8aR79Se6wbcHy7Sm1X6CSL60nmLSgdIaOa6b060TC6EUICAtqveOI6X9vo+ligWhb0VS2HK3wBmZNX5u4HYSVangvepWQY0ZEMDF8Tcj2I2ak13N0hwXDLF72tWh8szhm0w9ZOE1A1gkbmouYm4xPM47aUAZBocs/X+SiLySo/qgnUuAm3L4bXnHXI4iMAjj28GHQkaQnmiVgz7rjbBrjxCMFB4+Dsia6mczlxEQZ9zOxOl3Px4KHA==",
+    "sizeBytes":  4369307,
+    "sha256":  "589D48D4B145DE4161FE381C20D846AB3E028AFD4D59BA3B561974EB2F2249B4",
+    "rsaSignature":  "FTr7zdv9knrka9hiWeqDV3dftLGr4Jo4LHiOAoBQL/PgUpFBrxQAEDHcbpO9o2emhx+gjAG65zcrJM6L1jkXbEjQkj4OGh8hER5n2Se0hZKjnWMS+9Jv6mF9yCG0JA6jBSGGv/py6sVF1/ShxGp1u4gCamxF70onRFA0H2x2TPKVLemSSaHdIuOftoJ/pCX1g49b4rKB+BfdeYl02w4Hk4kn/+Yfcr8XGIrbeJmgOhUe+S3WYM1xy6ZpfnPcRrgKpqmfiKVh8AnQD+3Q0K0Po7KNyBO+o7PQwFsvtRBidjlXkckKy0tD4L/ilceYn5la6ONvCjNkOnCSSHskrLrKug==",
     "notes":  [
-                  "重构文档目录树层级引导线，同级与子级竖线连续贯通",
-                  "优化软件说明双行更新布局，对齐桌面原生阅读动线",
-                  "支持启动自动检测新版弹窗与 RSA-2048 验签原地热更新"
+                  "将右上角「源码 / 双栏 / 阅读」升级为玉露滑块式三段选择器，点击哪项滑标即滑向哪项，彻底修复点击「阅读」反跳「源码」问题",
+                  "优化「阅读设置」弹窗默认状态：打开时五大分组默认全部折叠，配合右侧实时配置摘要更清爽直观",
+                  "全链路提速冷启动与热打开（首屏加载立降 54%）：并行预热 WebView2 与资源包、自动回收孤立空草稿目录、首屏体积精简"
               ],
     "changelog":  [
-                      "重构文档目录树层级引导线，同级与子级竖线连续贯通",
-                      "优化软件说明双行更新布局，对齐桌面原生阅读动线",
-                      "支持启动自动检测新版弹窗与 RSA-2048 验签原地热更新"
+                      "将右上角「源码 / 双栏 / 阅读」升级为玉露滑块式三段选择器，点击哪项滑标即滑向哪项，彻底修复点击「阅读」反跳「源码」问题",
+                      "优化「阅读设置」弹窗默认状态：打开时五大分组默认全部折叠，配合右侧实时配置摘要更清爽直观",
+                      "全链路提速冷启动与热打开（首屏加载立降 54%）：并行预热 WebView2 与资源包、自动回收孤立空草稿目录、首屏体积精简"
                   ]
 }
