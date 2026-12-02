@@ -1,28 +1,28 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.23",
+    "latestVersion":  "0.11.24",
     "minVersion":  "0.11.0",
     "publishedAt":  "2026-12-02",
-    "summary":  "默认进入阅读视图，预注入配置彻底消除启动双栏闪现",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.23-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.23-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.23-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.23-Windows-x64.zip",
+    "summary":  "沉浸式快插与斜杠菜单、5色Callout与任务列表、图片工具栏与资产归档、脚注与上下标高亮、多文档标签栏与思维导图、富文本与长图卡片导出",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.23-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4370493,
-    "sha256":  "A26DC847FFA371432F1F96EB83EC494474A9D7EFEB6F4176C1F92A94B74503D5",
-    "rsaSignature":  "hFqKnJRbeVsBmFEXnxiqi0r/gS1tQcv3Os82hE/IirqvKNWd11exuEXwz5H5tpztmXQZt0YU3MaL6LhIe7Ccfm3mKWMm8rV45SkiG+KvWBrz1ak3X3pO2fd0tPPsu+DRV3eFCrDm6hy+p5Ih7KIDtA4ASQvbvkMmQniJqs7dnlJleSZZvxtD4c70aSuHk+MtbTeJZsmFkzzSzIbXnC8Iplxhq51bFLc01OD1TizurqQ6OD9DVObyfjqE2vrvrcSvDRYQ1cVTIWGUeZn/AL5eaIcDTsAnurTRUMCEqbnOp15xiOzZm/N+uVutwvnkfjDgwHOSqqQjsxAAfBnMySV/Sg==",
+    "sizeBytes":  4395677,
+    "sha256":  "67374E51BAF076666B5A7DDA43AE6472B685B1F618DF9295828999CF09334DE5",
+    "rsaSignature":  "iCoyTd7j6wqZBnxd/7kBDTETQcvkGIK2G5vfyYNM4GfUa8K9hlF717PELNpWcdfZOX6teCge+r+rFlhfzGn5ROte85N28RzA2K3KbMvH/En5XeOkne1oz899o8aaYwVSPmwtrQC/8nWRPvhCUfSPKIpM7RpbeFFfljv+DFrG4L26tSZB6OwUt9Ije4ZBPuWYufW33sGsey2TXxG/BlljOUBCbmDfpwl9yzJaoxRoVdv3hX6eGkK+v6FMHwlfrllBg1rOsW8663hKOL1uI74/hFDIoQgCyS5ex3d0knUM+11ra3jiTpmsvX6WCW8rN9uKAd7ksU3Oy20coGxYFeUNlQ==",
     "notes":  [
-                  "默认进入「阅读」模式：启动即直达阅读与编辑视图，无需再从双栏手动切回",
-                  "零双栏闪现：在 WebView2 创建文档阶段预注入配置并并行预加载首页文档，彻底消除等待期短暂出现「双栏」再切换至「阅读」的跳变感",
-                  "保留 0.11.22 玉露滑块式三段选择器（「源码 / 双栏 / 阅读」）、阅读设置默认全部折叠与全链路极速冷热启动"
+                  "新增选中悬浮快插工具栏与 / 斜杠块级菜单，支持 5 色 Callout 高亮块、可交互任务列表、脚注悬停预览与双向跳转、行内高亮与上下标语法",
+                  "新增图片悬浮胶囊工具栏（50%/80%/100% 宽度缩放、对齐、灯箱与复制）及本地图片资产目录归档策略（.inklet-assets / assets / 文档同名.assets）",
+                  "新增顶部多文档标签页栏 Tab Bar、侧边栏文件夹目录树分组、目录一键转章节思维导图、代码块语言角标/自动折行/一键复制，以及复制为内联富文本与导出高清 PNG 分享长图卡片，统一全弹窗视觉并修复原地热更新重启互斥锁"
               ],
     "changelog":  [
-                      "默认进入「阅读」模式：启动即直达阅读与编辑视图，无需再从双栏手动切回",
-                      "零双栏闪现：在 WebView2 创建文档阶段预注入配置并并行预加载首页文档，彻底消除等待期短暂出现「双栏」再切换至「阅读」的跳变感",
-                      "保留 0.11.22 玉露滑块式三段选择器（「源码 / 双栏 / 阅读」）、阅读设置默认全部折叠与全链路极速冷热启动"
+                      "新增选中悬浮快插工具栏与 / 斜杠块级菜单，支持 5 色 Callout 高亮块、可交互任务列表、脚注悬停预览与双向跳转、行内高亮与上下标语法",
+                      "新增图片悬浮胶囊工具栏（50%/80%/100% 宽度缩放、对齐、灯箱与复制）及本地图片资产目录归档策略（.inklet-assets / assets / 文档同名.assets）",
+                      "新增顶部多文档标签页栏 Tab Bar、侧边栏文件夹目录树分组、目录一键转章节思维导图、代码块语言角标/自动折行/一键复制，以及复制为内联富文本与导出高清 PNG 分享长图卡片，统一全弹窗视觉并修复原地热更新重启互斥锁"
                   ]
 }
