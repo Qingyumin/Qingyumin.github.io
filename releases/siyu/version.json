@@ -1,0 +1,30 @@
+{
+    "productId":  "siyu",
+    "name":  "私语 Siyu",
+    "latestVersion":  "2.0.0",
+    "minVersion":  "2.0.0",
+    "publishedAt":  "2026-12-02",
+    "summary":  "在喧嚣世界里，留一张只属于你们的私密长椅 · 端到端 AES-GCM-256 加密阅后即焚私聊",
+    "downloadUrl":  "https://qingyumin.github.io/siyu/app/",
+    "exeUrl":  "https://qingyumin.github.io/siyu/app/",
+    "fallbackUrl":  "https://siyu-whisper.github.io/siyu-2.0/",
+    "fallbackExeUrl":  "https://siyu-whisper.github.io/siyu-2.0/",
+    "setupUrl":  "",
+    "portableUrl":  "https://qingyumin.github.io/siyu/app/",
+    "webUrl":  "https://qingyumin.github.io/siyu/",
+    "sizeBytes":  0,
+    "sha256":  "",
+    "rsaSignature":  "",
+    "notes":  [
+                  "阅后即焚改为默认不焚（无定时），点击左侧火焰图标弹出小列表一次性选择（无定时 / 5s / 15s / 30s / 1m / 5m）",
+                  "彻底移除前台审计感知，点击顶栏「📋」仅提供纯粹的聊天记录全选/反选勾选与 Markdown (.md) 导出",
+                  "防窥屏保解锁强化：开启防窥后必须输入入房间密令或防窥密码方可重新打开，严防旁人点开或按 Esc 绕过",
+                  "升级 WebAudio 四境东方白噪音（夜雨、竹风、围炉、颂钵）真实环境声合成，首页说明收纳进「?」悬浮微标"
+              ],
+    "changelog":  [
+                      "阅后即焚改为默认不焚（无定时），点击左侧火焰图标弹出小列表一次性选择（无定时 / 5s / 15s / 30s / 1m / 5m）",
+                      "彻底移除前台审计感知，点击顶栏「📋」仅提供纯粹的聊天记录全选/反选勾选与 Markdown (.md) 导出",
+                      "防窥屏保解锁强化：开启防窥后必须输入入房间密令或防窥密码方可重新打开，严防旁人点开或按 Esc 绕过",
+                      "升级 WebAudio 四境东方白噪音（夜雨、竹风、围炉、颂钵）真实环境声合成，首页说明收纳进「?」悬浮微标"
+                  ]
+}

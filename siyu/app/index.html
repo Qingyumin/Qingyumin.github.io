@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="mist-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#DCE3E1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="referrer" content="no-referrer" />
+  <title>私语 · 有些话不必惊动世界，读完便融进风里</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "trystero/nostr": "./vendor/trystero-nostr.js",
+        "trystero/mqtt": "./vendor/trystero-nostr.js",
+        "trystero": "./vendor/trystero-nostr.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 莫兰迪冰晶雾境背景层（透明玻璃与毛玻璃的多重光影底幕，支持晨雾浅昼 / 夜阑玄雾切换） -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-sage"></div>
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-rose"></div>
+    <div class="ambient-mist"></div>
+    <svg class="ambient-bamboo" viewBox="0 0 420 360" fill="none">
+      <g opacity="0.10" fill="currentColor">
+        <path d="M420 0C360 42 308 98 258 168C295 122 352 72 420 26Z"/>
+        <path d="M348 52C312 62 262 78 214 96C258 92 306 82 348 64Z"/>
+        <path d="M332 82C302 112 272 152 246 196C280 162 310 124 338 92Z"/>
+        <path d="M286 126C244 134 198 148 158 166C202 162 246 150 288 136Z"/>
+        <path d="M386 96C358 134 334 178 316 226C344 188 368 144 392 106Z"/>
+        <path d="M268 158C248 192 232 230 222 268C242 234 258 198 274 164Z"/>
+        <path d="M362 32C330 28 286 30 242 38C284 42 326 42 362 40Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 全局 SVG 硬件卷积锐化滤镜 -->
+  <svg width="0" height="0" class="svg-defs-hidden" aria-hidden="true">
+    <defs>
+      <filter id="siyu-hd-sharpen" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -0.35 0 -0.35 2.4 -0.35 0 -0.35 0" />
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="1.04" intercept="-0.015"/>
+          <feFuncG type="linear" slope="1.04" intercept="-0.015"/>
+          <feFuncB type="linear" slope="1.04" intercept="-0.015"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="app-shell">
+    <!-- ==================== 1. 网站首页（透明冰晶外框 + 毛玻璃画廊装裱 + 保留原版两大核心入口与插画） ==================== -->
+    <section id="landing-view" class="view-panel landing-panel" aria-label="私语首页">
+      <div class="landing-card glass-crystal-shell">
+        <div class="landing-top-row">
+          <span class="alcove-script-tag">Siyu · Ephemeral Sanctuary</span>
+          <button id="landing-theme-btn" type="button" class="glass-mini-pill" title="切换晨雾浅昼 / 夜阑玄雾毛玻璃外观">
+            <span class="theme-dot-indicator"></span>
+            <span id="landing-theme-text">晨雾浅昼</span>
+          </button>
+        </div>
+
+        <header class="brand-header">
+          <div class="logo-halo">
+            <img src="./logo.svg" alt="私语 Logo" class="brand-logo-lg" width="46" height="46" />
+          </div>
+          <h1 class="brand-title">私语</h1>
+          <p class="brand-subtitle">有些话不必惊动世界，读完便融进风里。</p>
+        </header>
+
+        <!-- 中央：透明玻璃+毛玻璃双层装裱画框 + 原版长椅插画 -->
+        <div class="gallery-frame">
+          <div class="gallery-mat-border">
+            <div class="gallery-artwork-wrap">
+              <img src="./hero-couple.jpg" alt="长椅旧报私语" class="gallery-artwork-img" />
+            </div>
+          </div>
+          <div class="gallery-caption">
+            <span>SIYU · WHISPER</span>
+            <span class="caption-with-tip">
+              端到端加密 · 阅后即焚
+              <span class="help-tip-badge" tabindex="0" data-tip="零注册、零服务器落盘，所有私语仅驻留此刻内存，散席即彻底归零。">?</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 底部：保留原版两大核心功能按钮 -->
+        <div class="landing-actions">
+          <button id="start-whisper-btn" type="button" class="primary-whisper-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 3c4.97 0 9 3.58 9 8 0 2.38-1.17 4.52-3.03 5.98L19 21l-4.32-1.44C13.82 19.84 12.92 20 12 20c-4.97 0-9-3.58-9-8s4.03-8 9-8z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span>点击我，开始私语吧</span>
+          </button>
+
+          <div class="bench-entry-row">
+            <button id="open-bench-modal-btn" type="button" class="bench-entry-btn">
+              <svg class="bench-entry-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 15h16M6 15v4M18 15v4M5 11h14a1 1 0 0 1 1 1v3H4v-3a1 1 0 0 1 1-1z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>凭专属密令 · 去我们的长椅</span>
+              <span id="landing-bench-waiting-dot" class="bench-waiting-dot hidden" title="微风已至 · TA 正候你"></span>
+            </button>
+            <span class="help-tip-badge" tabindex="0" data-tip="约定同一个专属密令，无需每次发送链接，随时输入密令即可进入同一个私密房间。">?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 内部私密对话视图（图2+图3融合：左侧极简毛玻璃图标栏 + 右侧通透对话空间 + 一人一色莫兰迪毛玻璃气泡） ==================== -->
+    <section id="chat-view" class="view-panel chat-panel hidden" aria-label="私语对话空间">
+      <div class="chat-glass-frame">
+        <!-- 左侧垂直极简图标导航栏（图2风格：将原先顶栏杂乱功能全部收纳为左侧精致毛玻璃图标） -->
+        <aside class="chat-left-rail" aria-label="私语功能导航栏">
+          <div class="rail-brand" title="私语 · 端到端零知识加密空间">
+            <img src="./logo.svg" alt="私语" class="rail-logo-img" width="28" height="28" />
+          </div>
+
+          <nav class="rail-nav-group" aria-label="核心控制">
+            <!-- 1. 对话主视图（当前激活） -->
+            <button id="rail-chat-btn" type="button" class="rail-icon-btn is-active" data-tooltip="对话空间" aria-label="对话空间">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <!-- 2. 密函 / 专属密令 / 房间设置抽屉 -->
+            <button id="toggle-invite-btn" type="button" class="rail-icon-btn is-highlighted" data-tooltip="密函与房间密令" aria-label="展开或收起密函与密令面板">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <!-- 3. 挂起风铃（对方上线即响） -->
+            <button id="rail-chime-btn" type="button" class="rail-icon-btn" data-tooltip="挂起风铃（上线即响）" aria-label="挂起风铃">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="rail-chime-dot" class="rail-status-dot hidden"></span>
+            </button>
+
+            <!-- 4. 阅后即焚定时菜单（默认不焚，点击展开小列表一次性选择） -->
+            <div class="rail-pop-wrap" id="rail-burn-wrap">
+              <button id="rail-burn-btn" type="button" class="rail-icon-btn" data-tooltip="阅后即焚（点击选择定时）" aria-label="阅后即焚定时选择" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <circle cx="12" cy="13" r="8"/>
+                  <path d="M12 9v4l2.5 2.5M9 2h6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="rail-burn-badge" class="rail-micro-badge hidden"></span>
+              </button>
+              <div id="rail-burn-popover" class="rail-burn-popover hidden" role="menu" aria-label="选择阅后即焚定时">
+                <div class="rail-popover-head">阅后即焚定时</div>
+                <button type="button" class="burn-option-item is-selected" data-burn-sec="0">
+                  <span>无定时（默认不焚）</span>
+                  <i class="burn-check">✓</i>
+                </button>
+                <button type="button" class="burn-option-item" data-burn-sec="5">
+                  <span>阅后 5 秒即焚</span>
+                  <i class="burn-check">✓</i>
+                </button>
+                <button type="button" class="burn-option-item" data-burn-sec="15">
+                  <span>阅后 15 秒即焚</span>
+                  <i class="burn-check">✓</i>
+                </button>
+                <button type="button" class="burn-option-item" data-burn-sec="30">
+                  <span>阅后 30 秒即焚</span>
+                  <i class="burn-check">✓</i>
+                </button>
+                <button type="button" class="burn-option-item" data-burn-sec="60">
+                  <span>阅后 1 分钟即焚</span>
+                  <i class="burn-check">✓</i>
+                </button>
+                <button type="button" class="burn-option-item" data-burn-sec="300">
+                  <span>阅后 5 分钟即焚</span>
+                  <i class="burn-check">✓</i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5. 聊天记录选择与导出 (.md) -->
+            <button id="open-audit-md-btn" type="button" class="rail-icon-btn" data-tooltip="聊天记录选择与导出 (.md)" aria-label="聊天记录选择与导出">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="14 2 14 8 20 8" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="16" y1="13" x2="8" y2="13" stroke-linecap="round"/>
+                <line x1="16" y1="17" x2="8" y2="17" stroke-linecap="round"/>
+                <line x1="10" y1="9" x2="8" y2="9" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <!-- 6. 双盲零知识加密检验 -->
+            <button id="zk-proof-btn" type="button" class="rail-icon-btn" data-tooltip="双盲零知识加密验证" aria-label="查看双盲加密证明">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <!-- 7. 防窥毛玻璃遮罩（快捷键 Alt+P / 双击 Esc） -->
+            <button id="privacy-shield-btn" type="button" class="rail-icon-btn" data-tooltip="防窥护盾 (Alt+P)" aria-label="开启防窥毛玻璃遮罩">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </nav>
+
+          <div class="rail-bottom-group">
+            <!-- 8. 晨雾浅昼 / 夜阑玄雾 主题切换（对应图3左/右双境） -->
+            <button id="chat-theme-btn" type="button" class="rail-icon-btn" data-tooltip="切换昼/夜毛玻璃主题" aria-label="切换主题">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <!-- 9. 随风散去（清空聊天记录，保留密令约定） -->
+            <button id="scatter-keep-btn" type="button" class="rail-icon-btn rail-gentle-exit" data-tooltip="随风散去（清屏保留密令）" aria-label="随风散去">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <!-- 10. 话已燃尽（彻底销毁房间） -->
+            <button id="end-and-clear-btn" type="button" class="rail-icon-btn rail-danger-burn" data-tooltip="话已燃尽（彻底销毁）" aria-label="话已燃尽彻底销毁">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- 右侧主对话画布（图2风格：纯净通透 Header + 莫兰迪毛玻璃气泡流 + 悬浮胶囊输入栏） -->
+        <div class="chat-main-stage">
+          <!-- 极简纯粹顶栏（左：头像印章 + 房间名/在线状态 + 莫兰迪代号与气泡色切换；右：搜索 / 语音通话 / 视频连麦 3枚轻量图标） -->
+          <header class="chat-topbar">
+            <div class="topbar-identity">
+              <div id="room-avatar-orb" class="room-avatar-orb">语</div>
+              <div class="room-title-stack">
+                <div class="room-title-line">
+                  <span id="room-display-title" class="room-display-title">私语长椅</span>
+                  <div class="alias-pill-wrap">
+                    <button id="self-alias-btn" type="button" class="self-alias-btn" title="点击修改代号，右侧色点可切换你的专属莫兰迪气泡颜色">
+                      <span class="alias-dot" id="self-alias-dot"></span>
+                      <span id="self-alias-text">我的代号：听风</span>
+                    </button>
+                    <button id="cycle-bubble-color-btn" type="button" class="bubble-palette-btn" title="切换我的专属莫兰迪毛玻璃气泡色调">
+                      🎨 换色
+                    </button>
+                    <div id="alias-edit-box" class="alias-edit-box hidden">
+                      <input id="alias-edit-input" type="text" class="alias-edit-input" maxlength="8" placeholder="输入代号" aria-label="输入临时代号" />
+                      <button id="alias-save-btn" type="button" class="alias-save-btn">保存</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="connection-badge" class="connection-badge waiting" role="status" aria-live="polite">
+                  <span class="status-dot"></span>
+                  <span id="connection-status-text">等待加入 (1/2)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右上角轻量级图标组（仿图2右上角纤细图标） -->
+            <div class="topbar-quick-icons">
+              <!-- 隐藏但保持绑定的阅后即焚选择器（可由左侧图标或顶栏胶囊触发） -->
+              <label class="burn-timer-capsule" for="burn-timer-select" title="设置消息阅读后自动销毁倒计时">
+                <span class="burn-timer-dot"></span>
+                <select id="burn-timer-select" class="burn-timer-select" aria-label="阅后即焚倒计时">
+                  <option value="0" selected>即焚: 关</option>
+                  <option value="5">即焚: 5秒</option>
+                  <option value="15">即焚: 15秒</option>
+                  <option value="30">即焚: 30秒</option>
+                  <option value="60">即焚: 1分</option>
+                  <option value="300">即焚: 5分</option>
+                </select>
+              </label>
+
+              <button id="voice-call-btn" type="button" class="header-feather-btn" title="发起实时加密语音通话" aria-label="实时语音通话">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <button id="video-call-btn" type="button" class="header-feather-btn" title="发起 HD 1080P 高清视频连麦" aria-label="实时视频连麦">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <rect x="2" y="5" width="14" height="14" rx="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <polygon points="22 7 16 12 22 17 22 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <button id="toggle-search-btn" type="button" class="header-feather-btn" title="搜索当前内存中的对话" aria-label="搜索消息">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-4.2-4.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- 3秒防误触退出确认横幅 -->
+          <div id="farewell-confirm-bar" class="farewell-confirm-bar hidden" role="alert">
+            <span id="farewell-confirm-text" class="farewell-confirm-text">即将清空当前私语记录（3 秒后生效）...</span>
+            <div class="farewell-confirm-actions">
+              <button id="farewell-cancel-btn" type="button" class="farewell-cancel-btn">↩ 取消并继续私语</button>
+            </div>
+          </div>
+
+          <!-- 页内搜索栏（默认折叠） -->
+          <div id="chat-search-bar" class="chat-search-bar hidden">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-4.2-4.2" stroke-linecap="round"/>
+              </svg>
+              <input id="chat-search-input" type="text" class="chat-search-input" placeholder="检索当前内存中的私语字句..." autocomplete="off" />
+              <span id="chat-search-count" class="chat-search-count">全部</span>
+              <button id="close-search-btn" type="button" class="search-close-btn" aria-label="关闭搜索">✕</button>
+            </div>
+          </div>
+
+          <!-- 毛玻璃密函与房间设置抽屉（对方入席后自动收起，可通过左侧钥匙图标随时开关） -->
+          <div id="invite-bar" class="invite-bar">
+            <div class="invite-info">
+              <div class="invite-url-row">
+                <div class="invite-input-capsule">
+                  <span id="invite-tag-badge" class="invite-tag-badge">密函</span>
+                  <input id="invite-link-input" type="text" class="invite-url-input" readonly aria-label="房间邀请链接或专属密令" />
+                </div>
+                <button id="copy-link-btn" type="button" class="copy-link-btn">复制密函链接</button>
+                <button id="open-card-studio-btn" type="button" class="glass-secondary-btn" title="生成东方画廊密函信笺海报与诗意口令">
+                  <span>📜 密函信笺</span>
+                </button>
+                <label class="max-peers-control" for="max-peers-select" title="设置房间最大允许进入人数（2~5人）">
+                  <span class="max-peers-label">人数</span>
+                  <select id="max-peers-select" class="max-peers-select" aria-label="房间最大人数上限">
+                    <option value="2" selected>2人</option>
+                    <option value="3">3人</option>
+                    <option value="4">4人</option>
+                    <option value="5">5人</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- 风铃守候 + 东方共听声景栏 -->
+              <div class="bench-chime-row">
+                <button id="wind-chime-btn" type="button" class="wind-chime-btn" title="挂起风铃后，对方一旦进入长椅，将立即响起风铃清音">
+                  <span class="chime-icon" aria-hidden="true">🎐</span>
+                  <span id="wind-chime-btn-text">挂起风铃</span>
+                </button>
+
+                <div id="soundscape-bar" class="soundscape-bar" role="group" aria-label="双人同步东方环境声景">
+                  <span class="soundscape-label">共听声景：</span>
+                  <button type="button" class="soundscape-chip is-active" data-sound="off">静音</button>
+                  <button type="button" class="soundscape-chip" data-sound="rain">🌧️ 夜雨</button>
+                  <button type="button" class="soundscape-chip" data-sound="bamboo">🍃 竹风</button>
+                  <button type="button" class="soundscape-chip" data-sound="hearth">🔥 围炉</button>
+                  <button type="button" class="soundscape-chip" data-sound="bowl">🔔 颂钵</button>
+                </div>
+
+                <div id="breeze-arrival-pill" class="breeze-arrival-pill hidden" role="status" aria-live="polite">
+                  <span class="breeze-dot"></span>
+                  <span id="breeze-arrival-text">微风已至 · TA 正候你</span>
+                </div>
+
+                <span id="invite-format-tip" class="help-tip-badge" tabindex="0" data-tip="发给密友即可加入，对方入席后此栏将自动收起，留出纯净对话空间。">?</span>
+                <span id="invite-format-hint" class="invite-format-hint hidden"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 实时语音/视频通话来电横幅 -->
+          <div id="call-invite-banner" class="call-invite-banner hidden" role="alert">
+            <div class="call-invite-info">
+              <span class="call-ring-dot"></span>
+              <span id="call-invite-text" class="call-invite-text">对方邀请你进行实时语音通话...</span>
+            </div>
+            <div class="call-invite-actions">
+              <button id="accept-call-btn" type="button" class="call-accept-btn">接听</button>
+              <button id="decline-call-btn" type="button" class="call-decline-btn">婉拒</button>
+            </div>
+          </div>
+
+          <!-- 实时语音与高清视频对话舞台 -->
+          <div id="live-call-stage" class="live-call-stage hidden">
+            <div class="live-call-header">
+              <div class="live-call-title-group">
+                <span class="live-call-dot"></span>
+                <span id="live-call-status-text" class="live-call-title">实时语音通话中</span>
+                <span id="live-call-timer" class="live-call-timer">00:00</span>
+                <span id="live-call-hd-badge" class="live-call-hd-badge hidden">HD 1080P</span>
+              </div>
+              <div class="live-call-controls">
+                <button id="call-toggle-mic-btn" type="button" class="cinema-ctrl-btn">🎙️ 麦克风: 开</button>
+                <button id="call-toggle-cam-btn" type="button" class="cinema-ctrl-btn">📷 摄像头: 关</button>
+                <button id="call-toggle-hd-btn" type="button" class="cinema-ctrl-btn is-active hidden">✨ 超清增强: 开</button>
+                <button id="call-fullscreen-btn" type="button" class="cinema-ctrl-btn">⛶ 全屏</button>
+                <button id="hangup-call-btn" type="button" class="cinema-stop-btn">📴 挂断</button>
+              </div>
+            </div>
+
+            <div id="live-call-body" class="live-call-body">
+              <div id="call-audio-avatar-view" class="call-audio-avatar-view">
+                <div class="call-participant-card">
+                  <span id="call-self-seal" class="call-avatar-circle">听</span>
+                  <span id="call-self-name" class="call-avatar-name">听风 · 我</span>
+                </div>
+                <div class="call-soundwave-bridge" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="call-participant-card">
+                  <span id="call-peer-seal" class="call-avatar-circle is-peer">枕</span>
+                  <span id="call-peer-name" class="call-avatar-name">对方</span>
+                </div>
+              </div>
+
+              <div id="call-video-grid-view" class="call-video-grid-view hidden">
+                <video id="call-remote-video" class="call-remote-video hd-video-enhanced" autoplay playsinline></video>
+                <img id="call-remote-fallback-img" class="call-remote-video hd-video-enhanced hidden" alt="对方高清视频画面" />
+                <div class="call-local-pip-wrap">
+                  <video id="call-local-video" class="call-local-video hd-video-enhanced" autoplay playsinline muted></video>
+                  <span class="call-pip-tag">我 · HD</span>
+                </div>
+              </div>
+
+              <audio id="call-remote-audio" autoplay class="hidden"></audio>
+            </div>
+          </div>
+
+          <!-- 对话消息流主区域（一人一色莫兰迪毛玻璃气泡，细腻隽永字体，小巧玲珑微图标） -->
+          <div id="message-list" class="message-list" role="log" aria-live="polite">
+            <div id="empty-chat-hint" class="empty-chat-hint">
+              <div class="empty-glass-card">
+                <span class="empty-alcove-ornament" aria-hidden="true">❖</span>
+                <p class="empty-main-text">
+                  方寸私语，仅驻此刻内存
+                  <span class="help-tip-badge" tabindex="0" data-tip="一人一色莫兰迪毛玻璃气泡 · 端到端零知识加密 · 散席前可点击左侧图标自由勾选并导出 .md 聊天记录。">?</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 未读消息回到底部悬浮胶囊 -->
+          <button id="scroll-bottom-btn" type="button" class="scroll-bottom-btn hidden" aria-label="回到底部最新私语">
+            <span>↓ 新私语</span>
+            <span id="unread-float-count" class="unread-float-count">1</span>
+          </button>
+
+          <!-- 对方正在输入 / 正在录音 丝滑微光提示 -->
+          <div id="poetic-presence-bar" class="poetic-presence-bar hidden" aria-live="polite">
+            <span class="presence-wave-dots"><i></i><i></i><i></i></span>
+            <span id="poetic-presence-text">TA 正在轻敲字句...</span>
+          </div>
+
+          <!-- 底部悬浮毛玻璃输入坞（图2风格：纤巧圆润一体式毛玻璃胶囊） -->
+          <footer class="chat-composer">
+            <!-- 引用回复预览条 -->
+            <div id="reply-preview-bar" class="composer-addon-bar reply-preview-bar hidden">
+              <div class="addon-bar-left">
+                <span class="reply-accent-line"></span>
+                <div class="reply-preview-content">
+                  <span id="reply-preview-author" class="reply-preview-author">回应 听风</span>
+                  <span id="reply-preview-text" class="reply-preview-text">...</span>
+                </div>
+              </div>
+              <button id="cancel-reply-btn" type="button" class="addon-close-btn" aria-label="取消引用">✕</button>
+            </div>
+
+            <!-- 附件待发预览条 -->
+            <div id="attachment-staging-bar" class="composer-addon-bar attachment-staging-bar hidden">
+              <div class="addon-bar-left">
+                <img id="staging-thumb-img" class="staging-thumb-img hidden" alt="待发图片预览" />
+                <span id="staging-file-icon" class="staging-file-icon">📎</span>
+                <div class="staging-meta">
+                  <span id="staging-file-name" class="staging-file-name">image.png</span>
+                  <span id="staging-file-size" class="staging-file-size">120 KB · 可在下方补充说明文字后一并发送</span>
+                </div>
+              </div>
+              <button id="cancel-staging-btn" type="button" class="addon-close-btn" aria-label="移除待发附件">✕</button>
+            </div>
+
+            <!-- 大文件加密分片传输进度条 -->
+            <div id="media-transfer-bar" class="composer-addon-bar media-transfer-bar hidden" role="status">
+              <div class="transfer-info-row">
+                <span id="media-transfer-text" class="transfer-text">正在端到端加密传输...</span>
+              </div>
+              <div class="transfer-progress-track">
+                <div id="media-transfer-fill" class="transfer-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 常规输入栏（图2极简一体式毛玻璃设计） -->
+            <div id="composer-normal-row" class="composer-row">
+              <div class="composer-tools-dock">
+                <!-- 朱砂火漆单条即焚模式开关 -->
+                <button id="wax-seal-toggle-btn" type="button" class="tool-btn wax-toggle-btn" title="点亮后发送「朱砂火漆密信」：对方长按显影，松手 5 秒即焚" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                    <circle cx="12" cy="12" r="8.5"/>
+                    <path d="M12 8v4l2.5 1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+
+                <!-- 语音短讯录制 -->
+                <button id="voice-record-btn" type="button" class="tool-btn" title="录制语音短讯" aria-label="录制语音">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                    <rect x="9" y="2" width="6" height="12" rx="3"/>
+                    <path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <!-- 发送图片 -->
+                <button id="image-pick-btn" type="button" class="tool-btn" title="发送图片（支持粘贴或拖拽）" aria-label="发送图片">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <input id="image-file-input" type="file" accept="image/*" class="hidden" />
+
+                <!-- 发送高清视频短片 -->
+                <button id="video-pick-btn" type="button" class="tool-btn" title="发送高清视频短片" aria-label="发送视频">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                    <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/>
+                  </svg>
+                </button>
+                <input id="video-file-input" type="file" accept="video/*" class="hidden" />
+
+                <!-- 发送加密文件 -->
+                <button id="file-pick-btn" type="button" class="tool-btn" title="发送端到端加密文件（PDF/Word/ZIP 等）" aria-label="发送加密文件">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <input id="generic-file-input" type="file" accept="*/*" class="hidden" />
+              </div>
+
+              <!-- 纤巧透明毛玻璃输入胶囊 -->
+              <div id="message-input-wrap" class="message-input-wrap">
+                <textarea
+                  id="message-input"
+                  rows="1"
+                  class="message-input"
+                  placeholder="写下一句私语...（Enter 发送，Shift+Enter 换行，支持粘贴图片）"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="4000"
+                ></textarea>
+
+                <button id="emoji-toggle-btn" type="button" class="emoji-toggle-btn" title="选择表情" aria-label="选择表情" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                    <circle cx="12" cy="12" r="9.5"/>
+                    <path d="M8.2 14.2c.9 1.6 2.2 2.4 3.8 2.4s2.9-.8 3.8-2.4" stroke-linecap="round"/>
+                    <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>
+                  </svg>
+                </button>
+
+                <!-- Emoji 表情包浮层面板 -->
+                <div id="emoji-picker-popover" class="emoji-picker-popover hidden" role="dialog" aria-label="Emoji 表情包">
+                  <div id="emoji-tabs-bar" class="emoji-tabs-bar" role="tablist"></div>
+                  <div id="emoji-grid" class="emoji-grid"></div>
+                </div>
+              </div>
+
+              <!-- 图2风格精致圆形发送按钮 -->
+              <button id="send-msg-btn" type="button" class="send-msg-btn" title="发送私语" aria-label="发送私语">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- 语音录制进行中状态栏 -->
+            <div id="composer-recording-row" class="composer-recording-row hidden">
+              <div class="recording-indicator">
+                <span class="recording-red-dot"></span>
+                <span id="recording-timer" class="recording-timer">00:00</span>
+                <div class="recording-wave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="recording-mode-label" class="recording-mode-label">正在拾音...</span>
+              </div>
+              <div class="recording-actions">
+                <button id="cancel-voice-btn" type="button" class="record-cancel-btn">取消</button>
+                <button id="finish-voice-btn" type="button" class="record-send-btn">发送语音</button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 结束并清除后的终态视图（保留原版插画与重回/返首页双功能，升级透明+毛玻璃画框） ==================== -->
+    <section id="terminated-view" class="view-panel landing-panel terminated-panel hidden" aria-label="对话已结束终态">
+      <div class="landing-card glass-crystal-shell">
+        <div class="landing-top-row">
+          <span class="alcove-script-tag">Siyu · Ephemeral Farewell</span>
+          <span id="session-summary-pill" class="glass-mini-pill">本次共叙 0 句私语</span>
+        </div>
+
+        <header class="brand-header">
+          <div class="logo-halo">
+            <img src="./logo.svg" alt="私语 Logo" class="brand-logo-lg" width="46" height="46" />
+          </div>
+          <h2 id="terminated-title" class="brand-title">私语</h2>
+          <p id="terminated-desc" class="brand-subtitle">话已燃尽，一切随风去吧。</p>
+        </header>
+
+        <div class="gallery-frame">
+          <div class="gallery-mat-border">
+            <div class="gallery-artwork-wrap">
+              <img src="./end-burn.jpg" alt="燃信随风散去" class="gallery-artwork-img" />
+            </div>
+          </div>
+          <div class="gallery-caption">
+            <span>ALL WHISPERS VANISHED INTO THE WIND</span>
+            <span id="terminated-caption-right">记录已彻底清空</span>
+          </div>
+        </div>
+
+        <div class="landing-actions">
+          <button id="rejoin-bench-btn" type="button" class="bench-entry-btn hidden">
+            <span>🪑 重新回到这张长椅</span>
+          </button>
+
+          <button id="download-souvenir-btn" type="button" class="bench-entry-btn">
+            <span>🎫 保存「无痕散场纪念票根」（不含聊天内容）</span>
+          </button>
+
+          <button id="back-home-btn" type="button" class="primary-whisper-btn">
+            <span>返回私语首页</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 弹窗 1：专属长椅密令弹窗（精简界面文字，备注说明收纳至 ? 提示框） ==================== -->
+  <div id="bench-modal" class="bench-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bench-modal-title">
+    <div class="bench-modal-sheet glass-modal-card">
+      <div class="bench-modal-header">
+        <div class="bench-modal-title-wrap">
+          <span class="bench-modal-icon" aria-hidden="true">🪑</span>
+          <h3 id="bench-modal-title" class="bench-modal-title">我们的专属长椅</h3>
+          <span
+            id="bench-modal-tip"
+            class="help-tip-badge"
+            tabindex="0"
+            data-tip="只要你们约定同一个专属密令，无需每次发送链接，随时输入该密令即可永久进入同一个加密房间。"
+          >?</span>
+        </div>
+        <button id="close-bench-modal-btn" type="button" class="bench-modal-close" aria-label="关闭弹窗">✕</button>
+      </div>
+
+      <!-- 模式切换：凭密令进入 vs 创建新密令 -->
+      <div class="bench-mode-tabs" role="tablist" aria-label="专属密令模式">
+        <button id="bench-tab-join" type="button" role="tab" aria-selected="true" class="bench-mode-tab is-active" data-mode="join">
+          🔑 凭密令进入
+        </button>
+        <button id="bench-tab-create" type="button" role="tab" aria-selected="false" class="bench-mode-tab" data-mode="create">
+          ✨ 首次设置新密令
+        </button>
+      </div>
+
+      <p id="bench-modal-desc" class="bench-modal-desc hidden"></p>
+
+      <div class="bench-form-grid">
+        <div class="bench-input-group">
+          <div class="bench-label-row">
+            <div class="bench-label-with-tip">
+              <label id="bench-input-label" for="bench-phrase-input" class="bench-input-label">专属密令</label>
+              <span
+                id="bench-input-tip"
+                class="help-tip-badge"
+                tabindex="0"
+                data-tip="输入至少 4 位独特字符（如：梧桐巷口-0824）。输入后会自动检测长椅上是否有密友正在等候；创建模式下会自动执行全网防重检测。"
+              >?</span>
+            </div>
+            <span id="passcode-check-badge" class="passcode-check-badge hidden"></span>
+          </div>
+          <div class="bench-phrase-input-row">
+            <input
+              id="bench-phrase-input"
+              type="text"
+              class="bench-phrase-input"
+              maxlength="48"
+              placeholder="输入至少 4 位专属密令..."
+              autocomplete="off"
+            />
+            <button id="random-pin-btn" type="button" class="pin-random-btn" title="追加防重专属尾缀，确保口令全网唯一不撞车">
+              🎲 防重后缀
+            </button>
+          </div>
+          <input id="bench-pin-input" type="hidden" value="" />
+        </div>
+      </div>
+
+      <!-- 密令重复报错横幅（当检测到该密令已被他人设置占用或过于简单重复时立即报错） -->
+      <div id="passcode-error-box" class="passcode-error-box hidden" role="alert">
+        <span class="passcode-error-icon">⚠️</span>
+        <span id="passcode-error-text">该密令已被他人设置占用，请重新设置一个独特的密令！</span>
+      </div>
+
+      <!-- 实时候人风铃感知状态栏（仅在用户输入密令后浮现，避免初始界面文字繁琐） -->
+      <div id="bench-probe-box" class="bench-probe-box hidden">
+        <span id="bench-probe-dot" class="bench-probe-dot"></span>
+        <span id="bench-probe-text" class="bench-probe-text">正在检测长椅状态...</span>
+      </div>
+
+      <div class="bench-modal-actions">
+        <button id="cancel-bench-modal-btn" type="button" class="bench-btn-ghost">返回</button>
+        <button id="confirm-bench-enter-btn" type="button" class="bench-btn-primary">
+          <span id="confirm-bench-btn-text">🪑 进入长椅</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 2：📝 聊天记录选择与导出 (.md)（纯粹面向用户的记录筛选与导出，无任何监控/审计字样） ==================== -->
+  <div id="audit-md-modal" class="bench-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="audit-md-title">
+    <div class="bench-modal-sheet glass-modal-card audit-modal-card">
+      <div class="bench-modal-header">
+        <div class="bench-modal-title-wrap">
+          <span class="bench-modal-icon" aria-hidden="true">📝</span>
+          <h3 id="audit-md-title" class="bench-modal-title">聊天记录选择与导出 (.md)</h3>
+          <span
+            class="help-tip-badge"
+            tabindex="0"
+            data-tip="勾选需要留存的私语条目，下方将实时生成排版优雅的 Markdown (.md) 文本，可在散席归零前一键复制或下载保存。"
+          >?</span>
+        </div>
+        <button id="close-audit-md-btn" type="button" class="bench-modal-close" aria-label="关闭弹窗">✕</button>
+      </div>
+
+      <div id="panel-md-record" class="audit-tab-panel">
+        <!-- 消息勾选操作工具栏 -->
+        <div class="export-select-toolbar">
+          <div class="export-select-left">
+            <button id="select-all-msgs-btn" type="button" class="export-mini-btn">全选</button>
+            <button id="invert-select-msgs-btn" type="button" class="export-mini-btn">反选</button>
+            <span id="selected-msgs-count" class="export-selected-count">已选 0 / 0 条</span>
+          </div>
+          <span class="export-format-tag">Markdown (.md)</span>
+        </div>
+
+        <!-- 可勾选消息列表 -->
+        <div id="export-msg-checklist" class="export-msg-checklist" role="group" aria-label="勾选要导出的聊天记录"></div>
+
+        <!-- 实时生成的 Markdown 预览 -->
+        <textarea id="md-transcript-textarea" class="audit-code-viewer" readonly spellcheck="false" aria-label="Markdown格式聊天记录预览"></textarea>
+
+        <div class="bench-modal-actions">
+          <button id="copy-md-transcript-btn" type="button" class="bench-btn-ghost">📋 复制所选记录 (.md)</button>
+          <button id="download-md-transcript-btn" type="button" class="bench-btn-primary">📥 导出保存聊天记录 (.md)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 3：📜 东方画廊密函信笺工坊 ==================== -->
+  <div id="card-studio-modal" class="bench-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="card-studio-title">
+    <div class="bench-modal-sheet glass-modal-card studio-modal-card">
+      <div class="bench-modal-header">
+        <div class="bench-modal-title-wrap">
+          <span class="bench-modal-icon" aria-hidden="true">📜</span>
+          <h3 id="card-studio-title" class="bench-modal-title">东方画廊密函信笺 · 邀约工坊</h3>
+        </div>
+        <button id="close-card-studio-btn" type="button" class="bench-modal-close" aria-label="关闭">✕</button>
+      </div>
+      <p class="bench-modal-desc">保存下方东方画廊密函海报，或复制诗意赴约口令发给密友。</p>
+      <div class="studio-preview-wrap">
+        <canvas id="invitation-poster-canvas" width="720" height="960" class="invitation-poster-canvas"></canvas>
+      </div>
+      <div class="studio-token-box">
+        <div class="studio-token-label">诗意赴约口令：</div>
+        <div id="poetic-invite-token-text" class="studio-token-content"></div>
+      </div>
+      <div class="bench-modal-actions">
+        <button id="copy-poetic-token-btn" type="button" class="bench-btn-ghost">📋 复制赴约口令</button>
+        <button id="download-poster-btn" type="button" class="bench-btn-primary">📥 保存高清密函信笺 (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 4：🛡️ 双盲零知识端到端加密证明 (ZK-E2EE Inspector) ==================== -->
+  <div id="zk-inspector-modal" class="bench-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="zk-modal-title">
+    <div class="bench-modal-sheet glass-modal-card zk-modal-card">
+      <div class="bench-modal-header">
+        <div class="bench-modal-title-wrap">
+          <span class="bench-modal-icon" aria-hidden="true">🛡️</span>
+          <h3 id="zk-modal-title" class="bench-modal-title">双盲零知识端到端加密证明 (ZK-E2EE)</h3>
+        </div>
+        <button id="close-zk-modal-btn" type="button" class="bench-modal-close" aria-label="关闭">✕</button>
+      </div>
+      <p class="bench-modal-desc">
+        <strong>网络路由通道 ID 与 AES-256 解密密钥完全正交隔离</strong>。任何公共中继节点仅能看到单向 SHA-256 盲化后的公开路由号，无法逆推会话密钥。
+      </p>
+      <div class="zk-proof-list">
+        <div class="zk-proof-item">
+          <span class="zk-item-label">1. 公共中继可见路由主题 (Public Route Topic)</span>
+          <code id="zk-public-topic-val" class="zk-code-box">siyu-v3/qichi/...</code>
+        </div>
+        <div class="zk-proof-item">
+          <span class="zk-item-label">2. 本地独享 AES-256-GCM 密钥指纹 (Private Key Fingerprint)</span>
+          <code id="zk-key-fp-val" class="zk-code-box">SHA256:...</code>
+        </div>
+        <div class="zk-proof-item">
+          <span class="zk-item-label">3. 当前传输层与防窥状态 (Transport & Privacy Shield)</span>
+          <code id="zk-transport-status-val" class="zk-code-box">WebRTC P2P + 3x WSS E2EE</code>
+        </div>
+      </div>
+      <div class="bench-modal-actions">
+        <button id="ok-zk-modal-btn" type="button" class="bench-btn-primary">知悉 · 安心私语</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 防窥毛玻璃遮罩层（需验证入房间密码/密令方可解锁） ==================== -->
+  <div id="privacy-shield-overlay" class="privacy-shield-overlay hidden" role="dialog" aria-modal="true" aria-label="防窥毛玻璃遮罩已落锁">
+    <div id="privacy-shield-card" class="privacy-shield-card glass-crystal-shell">
+      <div class="shield-seal">密</div>
+      <h3 class="shield-title">私语 · 雾隐防窥已落锁</h3>
+      <p id="shield-desc" class="shield-desc">当前对话已被多层毛玻璃锁闭。请输入进入本房间的专属密令（或房间密码）后解锁：</p>
+      <div class="shield-pwd-box">
+        <input
+          id="shield-password-input"
+          type="password"
+          class="shield-password-input"
+          placeholder="请输入入房间的密令 / 密码..."
+          autocomplete="off"
+        />
+        <button id="toggle-shield-pwd-vis" type="button" class="shield-pwd-eye" title="显示或隐藏密码" aria-label="显示或隐藏密码">👁</button>
+      </div>
+      <p id="shield-error-text" class="shield-error-text hidden" role="alert">⚠️ 密令或密码不正确，请核对后重试</p>
+      <button id="unlock-shield-btn" type="button" class="primary-whisper-btn shield-unlock-btn">
+        <span id="unlock-shield-btn-text">验证密码并回到私语</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 图片灯箱预览 -->
+  <div id="image-lightbox" class="image-lightbox hidden" role="dialog" aria-label="图片预览">
+    <img id="lightbox-img" src="" alt="私语图片预览" />
+  </div>
+
+  <!-- 轻提示容器 -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

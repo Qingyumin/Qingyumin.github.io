@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="mist-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>私语 Siyu v2.0 · 在喧嚣世界里，留一张只属于你们的私密长椅</title>
+  <meta name="description" content="私语 Siyu v2.0 温馨私聊官方发布页。零注册、端到端 AES-GCM-256 加密、永久专属密令长椅、莫兰迪一人一色毛玻璃气泡、弹出式阅后即焚与四境东方同频白噪音。" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="siyu.css" />
+</head>
+<body>
+  <canvas id="breeze-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo.svg" alt="私语 Siyu" />
+        <span class="brand-title">私语 · Siyu</span>
+        <span class="brand-tag">v2.0 温馨私聊版</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#sanctuary">长椅预览</a>
+        <a href="#features">六重温柔守护</a>
+        <a href="./app/">进入私语网页端</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="theme-toggle-btn">
+          <span id="theme-icon">🌤️</span>
+          <span id="theme-label">晨雾浅昼</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="./app/">
+          ✨ 立即开启私语
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏温馨展台 -->
+    <section class="hero wrap" id="sanctuary">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker-pill">
+            <span class="kicker-dot"></span>
+            <span>零注册 · 端到端加密 · 阅后即焚私密长椅</span>
+            <span class="help-tip" tabindex="0" data-tip="无需手机号与账号注册，所有消息在浏览器内完成 AES-GCM-256 端到端加密，散席即归零。">?</span>
+          </div>
+
+          <h1 class="hero-title">
+            在喧嚣世界里，<br />
+            留一张只属于你们的私密长椅。
+            <span class="poetic-sub">「有些话不必惊动世界，读完便融进风里」</span>
+          </h1>
+
+          <p class="hero-lead">
+            免去繁琐社交关系链与永久留痕压力。约定一句只有你们懂的专属密令，随时推门落座；听着夜雨与竹风，在温润的莫兰迪毛玻璃气泡里安心倾诉。
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./app/">
+              <span>✨ 立即进入私语网页版</span>
+            </a>
+            <a class="btn btn-ghost" href="https://siyu-whisper.github.io/siyu-2.0/" target="_blank" rel="noopener">
+              <span>🌐 独立镜像站直达</span>
+            </a>
+          </div>
+
+          <div class="pill-strip">
+            <span class="mini-feature-pill">
+              🪑 永久专属密令长椅
+              <span class="help-tip" tabindex="0" data-tip="告别每次重发链接，输入你们约定的暗语即可随时回到同一间加密木屋，内置创建时防撞房检测。">?</span>
+            </span>
+            <span class="mini-feature-pill">
+              🔥 弹出列表式阅后即焚
+              <span class="help-tip" tabindex="0" data-tip="默认无定时安心畅聊；点击左侧火焰图标即弹出小列表，一键选择无定时 / 5s / 15s / 30s / 1m / 5m。">?</span>
+            </span>
+            <span class="mini-feature-pill">
+              🛡️ 凭入房密码防窥解锁
+              <span class="help-tip" tabindex="0" data-tip="开启毛玻璃防窥后，再次打开必须输入入房间密令或防窥密码，严防旁人随手点开或按 Esc 绕过。">?</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 右侧双层装裱互动预览台 -->
+        <div class="sanctuary-showcase">
+          <div class="sanctuary-inner">
+            <div class="showcase-header">
+              <div class="showcase-room-title">
+                <span class="online-dot"></span>
+                <span>梧桐深院 · 专属私语长椅</span>
+              </div>
+              <span style="font-size:11.5px;color:var(--text-muted);">AES-GCM-256 零知识护航</span>
+            </div>
+
+            <div class="showcase-artwork-frame">
+              <img src="assets/hero-couple.jpg" alt="私语长椅意境插画" />
+              <div class="artwork-caption-overlay">
+                <span>🎐 风铃已挂起 · 密友同席守候中</span>
+                <span>默认不焚 · 可选定时</span>
+              </div>
+            </div>
+
+            <!-- 可直接点击试听的东方白噪音条 -->
+            <div class="demo-sound-bar">
+              <span class="demo-sound-label">🎵 点击试听同频声景：</span>
+              <div class="demo-sound-chips" id="demo-sound-chips">
+                <button type="button" class="demo-sound-btn is-active" data-sound="off">静音</button>
+                <button type="button" class="demo-sound-btn" data-sound="rain">🌧️ 夜雨</button>
+                <button type="button" class="demo-sound-btn" data-sound="bamboo">🍃 竹风</button>
+                <button type="button" class="demo-sound-btn" data-sound="hearth">🔥 围炉</button>
+                <button type="button" class="demo-sound-btn" data-sound="bowl">🔔 颂钵</button>
+              </div>
+            </div>
+
+            <!-- 莫兰迪一人一色气泡对话示意 -->
+            <div class="demo-chat-stream">
+              <div class="demo-msg peer">
+                <div>今晚窗外下起小雨了，点了上方的「🌧️ 夜雨」，你那边也能听见吗？</div>
+                <div class="demo-msg-meta">
+                  <span>晚风 · 21:18</span>
+                  <span class="micro-tag-reply">↩</span>
+                </div>
+              </div>
+              <div class="demo-msg self">
+                <div>听见啦，雨声很温柔。需要存下来的话点左上角「📋」勾选导出 <code>.md</code> 就好，剩下的随风散席。</div>
+                <div class="demo-msg-meta">
+                  <span>青瓷 · 21:19</span>
+                  <span class="micro-tag-read">✓✓ 已阅</span>
+                  <span class="micro-tag-edit">✎</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六重温柔守护 -->
+    <section class="section wrap" id="features">
+      <div class="section-head">
+        <h2 class="section-title">六重温柔守护 · 让私密倾诉纯粹而安心</h2>
+        <p class="section-sub">把复杂的技术藏进「?」微标背后，留给你们一片干净、温润的对话空间</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🪑</div>
+          <h3 class="feature-title">
+            永久专属长椅密令
+            <span class="help-tip" tabindex="0" data-tip="PBKDF2 100,000 次哈希派生专属房间号；新建时实时探测是否撞名，赴约时自动显示在座人数与挂风铃提示。">?</span>
+          </h3>
+          <p class="feature-desc">
+            无需每次复制发链接。约定一句只有你们知晓的暗语，任何时候输入暗语，即可回到同一张长椅重逢。
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3 class="feature-title">
+            弹出式阅后即焚列表
+            <span class="help-tip" tabindex="0" data-tip="进入房间默认「无定时（默认不焚）」；点击左侧火焰按钮弹出悬浮菜单，一键选择无定时 / 5s / 15s / 30s / 1m / 5m。">?</span>
+          </h3>
+          <p class="feature-desc">
+            默认不焚，告别误触焦虑。想开启限时销毁时，轻点左侧图标在小列表中一次性选定倒计时档位。
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3 class="feature-title">
+            凭入房密码解锁防窥
+            <span class="help-tip" tabindex="0" data-tip="落锁后画面化作多层毛玻璃遮罩，且禁用 Esc 直接撤锁；必须输入入房间密令或本场防窥密码方可重新打开。">?</span>
+          </h3>
+          <p class="feature-desc">
+            临时离开或旁人经过时一键落锁，再次打开必须验证进入房间的密令或密码，让防窥真正可靠。
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🌧️</div>
+          <h3 class="feature-title">
+            四境东方白噪音共听
+            <span class="help-tip" tabindex="0" data-tip="基于 WebAudio 粉红/棕噪滤波与泛音实时合成「夜雨、竹风、围炉、颂钵」，无需加载外部音频即可双人同频共听。">?</span>
+          </h3>
+          <p class="feature-desc">
+            内置夜雨、竹风、围炉、颂钵四款真实合成声景，一人轻点开启，对端密友即时同频共听。
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3 class="feature-title">
+            一人一色莫兰迪气泡
+            <span class="help-tip" tabindex="0" data-tip="提供青瓷、烟粉、晴岚、暮紫、琥珀等 8 款莫兰迪色板，搭配温润宋楷字体与 11px 彩色微图标。">?</span>
+          </h3>
+          <p class="feature-desc">
+            透明冰晶外框搭配柔和莫兰迪磨砂内胆，每个人拥有专属温润配色，长夜对谈亦不伤眼。
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3 class="feature-title">
+            纯粹聊天记录勾选导出
+            <span class="help-tip" tabindex="0" data-tip="零监控感、零冗余打扰；点击顶栏「📋」即可全选、反选或单条勾选想珍藏的对话，一键导出 .md 文件。">?</span>
+          </h3>
+          <p class="feature-desc">
+            纯粹服务于你们的回忆留存。散席前可自由勾选想保留的字句，一键复制或导出为干净的 <code>.md</code> 纪事。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 底部暖心入口 -->
+    <section class="wrap">
+      <div class="bottom-banner">
+        <div>
+          <h3>准备好赴那场只有你们知道的约了吗？</h3>
+          <p>无需下载安装，打开浏览器即可落座长椅，或生成一次性加密信箱邀请密友。</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./app/">✨ 进入私语 (qingyumin.github.io/siyu/app)</a>
+          <a class="btn btn-ghost" href="https://siyu-whisper.github.io/siyu-2.0/" target="_blank" rel="noopener">🌐 访问备用节点</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div>私语 Siyu v2.0 · 端到端加密无痕私密长椅 · Published on <a href="https://qingyumin.github.io/siyu/" style="color:inherit;">qingyumin.github.io/siyu</a></div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. 昼夜主题切换
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = htmlEl.getAttribute('data-theme') === 'noir-dark';
+        const next = isDark ? 'mist-light' : 'noir-dark';
+        htmlEl.setAttribute('data-theme', next);
+        themeIcon.textContent = next === 'noir-dark' ? '🌙' : '🌤️';
+        themeLabel.textContent = next === 'noir-dark' ? '夜阑微光' : '晨雾浅昼';
+      });
+
+      // 2. 发布页内置 WebAudio 四境白噪音实时试听
+      let audioCtx = null;
+      let activeNodes = [];
+      let activeTimers = [];
+      let currentSound = 'off';
+
+      function stopDemoSound() {
+        activeTimers.forEach((t) => clearInterval(t));
+        activeTimers = [];
+        activeNodes.forEach((n) => {
+          try {
+            if (typeof n.stop === 'function') n.stop();
+            if (typeof n.disconnect === 'function') n.disconnect();
+          } catch (_) {}
+        });
+        activeNodes = [];
+      }
+
+      function createNoiseBuffer(ctx, type = 'pink', sec = 4) {
+        const sr = ctx.sampleRate;
+        const len = Math.floor(sr * sec);
+        const buf = ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const out = buf.getChannelData(ch);
+          if (type === 'brown') {
+            let last = 0;
+            for (let i = 0; i < len; i++) {
+              const w = Math.random() * 2 - 1;
+              out[i] = (last + 0.02 * w) / 1.02;
+              last = out[i];
+              out[i] *= 3.2;
+            }
+          } else {
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < len; i++) {
+              const w = Math.random() * 2 - 1;
+              b0 = 0.99886 * b0 + w * 0.0555179;
+              b1 = 0.99332 * b1 + w * 0.0750759;
+              b2 = 0.96900 * b2 + w * 0.1538520;
+              b3 = 0.86650 * b3 + w * 0.3104856;
+              b4 = 0.55000 * b4 + w * 0.5329522;
+              b5 = -0.7616 * b5 - w * 0.0168980;
+              out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
+              b6 = w * 0.115926;
+            }
+          }
+        }
+        return buf;
+      }
+
+      function playDemoSound(soundId) {
+        stopDemoSound();
+        currentSound = soundId;
+        document.querySelectorAll('#demo-sound-chips .demo-sound-btn').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.sound === currentSound);
+        });
+        if (currentSound === 'off') return;
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        master.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.4);
+        master.connect(audioCtx.destination);
+        activeNodes.push(master);
+
+        if (currentSound === 'rain') {
+          const src = audioCtx.createBufferSource();
+          src.buffer = createNoiseBuffer(audioCtx, 'pink', 4);
+          src.loop = true;
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1100;
+          bp.Q.value = 0.8;
+          src.connect(bp);
+          bp.connect(master);
+          src.start();
+          activeNodes.push(src, bp);
+        } else if (currentSound === 'bamboo') {
+          const src = audioCtx.createBufferSource();
+          src.buffer = createNoiseBuffer(audioCtx, 'pink', 5);
+          src.loop = true;
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 460;
+          bp.Q.value = 2.4;
+          const lfo = audioCtx.createOscillator();
+          lfo.frequency.value = 0.15;
+          const lfoG = audioCtx.createGain();
+          lfoG.gain.value = 240;
+          lfo.connect(lfoG);
+          lfoG.connect(bp.frequency);
+          src.connect(bp);
+          bp.connect(master);
+          src.start();
+          lfo.start();
+          activeNodes.push(src, bp, lfo, lfoG);
+        } else if (currentSound === 'hearth') {
+          const src = audioCtx.createBufferSource();
+          src.buffer = createNoiseBuffer(audioCtx, 'brown', 4);
+          src.loop = true;
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 260;
+          src.connect(lp);
+          lp.connect(master);
+          src.start();
+          activeNodes.push(src, lp);
+        } else if (currentSound === 'bowl') {
+          [216, 432, 648].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            g.gain.value = 0.18 / (idx + 1);
+            osc.connect(g);
+            g.connect(master);
+            osc.start();
+            activeNodes.push(osc, g);
+          });
+        }
+      }
+
+      document.querySelectorAll('#demo-sound-chips .demo-sound-btn').forEach((btn) => {
+        btn.addEventListener('click', () => playDemoSound(btn.dataset.sound || 'off'));
+      });
+
+      // 3. 轻柔流萤微粒背景
+      const canvas = document.getElementById('breeze-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const dots = Array.from({ length: 24 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.5 + Math.random() * 2.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.12 - Math.random() * 0.22,
+        a: 0.15 + Math.random() * 0.35
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.y < -10) d.y = h + 10;
+          if (d.x < -10) d.x = w + 10;
+          if (d.x > w + 10) d.x = -10;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(148, 134, 122, ${d.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>
