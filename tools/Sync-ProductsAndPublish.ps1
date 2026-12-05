@@ -83,11 +83,11 @@ $ilScreen = Copy-SafeAsset (Join-Path $supplyOut "inkloom\docs\images\inkloom-3.
 
 $ikDir    = Join-Path $releasesRoot "inklet"
 New-Item -ItemType Directory -Path $ikDir -Force | Out-Null
-$ikZipSrc = Join-Path $dshOutput "inklet\release\Inklet-0.11.24-Windows-x64.zip"
-$ikZipDst = Join-Path $ikDir "Inklet-0.11.24-Windows-x64.zip"
+$ikZipSrc = Join-Path $dshOutput "inklet\release\Inklet-0.11.25-Windows-x64.zip"
+$ikZipDst = Join-Path $ikDir "Inklet-0.11.25-Windows-x64.zip"
 if (Test-Path -LiteralPath $ikZipSrc) {
     Get-ChildItem -Path $ikDir -Filter "Inklet-*-Windows-x64.zip" -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notin @("Inklet-0.11.24-Windows-x64.zip", "Inklet-0.11.23-Windows-x64.zip") } |
+        Where-Object { $_.Name -notin @("Inklet-0.11.25-Windows-x64.zip", "Inklet-0.11.24-Windows-x64.zip") } |
         Remove-Item -Force -ErrorAction SilentlyContinue
     Copy-Item -LiteralPath $ikZipSrc -Destination $ikZipDst -Force
 }
@@ -191,18 +191,18 @@ $products = @(
         name           = "Inklet 墨点"
         series         = "ink"
         seriesLabel    = "Ink 知识与写作"
-        latestVersion  = "0.11.24"
+        latestVersion  = "0.11.25"
         publishedAt    = $today
         platform       = "Windows 10 / 11 x64"
         footprint      = ("{0:N2} MB 轻量便携包 · MIT 开源" -f ($ikSize / 1048576.0))
         license        = "MIT / Apache-2.0"
-        tagline        = "沉浸式快插与斜杠菜单、5色Callout与任务列表、图片工具栏与资产归档、脚注与上下标高亮、多文档标签栏与思维导图、富文本与长图卡片导出"
-        summary        = "轻快落笔，顺手成文。0.11.24 全面升级选中悬浮快插工具栏与 / 斜杠菜单、GitHub 风格 5 色 Callout 高亮块与可交互任务列表、图片悬浮胶囊工具栏（50%/80%/100% 宽度与对齐）及本地资产目录归档、脚注悬停预览与双向跳转及行内高亮/上下标、顶部多文档标签栏 Tab Bar 与文件夹树及目录一键转章节思维导图、代码块语言角标/自动折行/一键复制与复制富文本及生成高清长图分享卡片。"
+        tagline        = "智能粘贴转Markdown、挂载文件夹目录树、GFM表格胶囊、全局命令面板与字数浮窗、PDF纸张页码与自动目录、内嵌图提取与孤立资产清理"
+        summary        = "轻快落笔，顺手成文。0.11.25 升级 HTML/Excel 智能富文本粘贴转 GFM Markdown、全词与正则捕获组替换及跨文档全文检索、原生挂载本地文件夹懒加载目录树、GFM 表格悬浮列对齐胶囊、Ctrl+Shift+P 全局命令面板与详细字数统计浮窗、PDF/Word 纸张方向页边距与自动目录、一键提取内嵌 Base64 图片与孤立图片清理，并修复状态栏长字数显示间距。"
         icon           = $ikIcon
         screenshot     = $ikScreen
-        downloadUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.24-Windows-x64.zip"
-        directFallback = "$cdnBase/releases/inklet/Inklet-0.11.24-Windows-x64.zip"
-        portableUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.24-Windows-x64.zip"
+        downloadUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.25-Windows-x64.zip"
+        directFallback = "$cdnBase/releases/inklet/Inklet-0.11.25-Windows-x64.zip"
+        portableUrl    = "$PortalDomain/releases/inklet/Inklet-0.11.25-Windows-x64.zip"
         repoUrl        = "https://github.com/$GitHubOwner/inklet-windows"
         manualUrl      = "$PortalDomain/inklet/#capabilities"
         feedUrl        = "$cdnBase/releases/inklet/version.json"
@@ -210,9 +210,9 @@ $products = @(
         sizeBytes      = $ikSize
         autoUpdateMode = "启动自动弹窗 + 软件说明双行更新控件 + RSA-2048 验签原地热替换"
         changelog      = @(
-            "新增选中悬浮快插工具栏与 / 斜杠块级菜单，支持 5 色 Callout 高亮块、可交互任务列表、脚注悬停预览与双向跳转、行内高亮与上下标语法",
-            "新增图片悬浮胶囊工具栏（50%/80%/100% 宽度缩放、对齐、灯箱与复制）及本地图片资产目录归档策略（.inklet-assets / assets / 文档同名.assets）",
-            "新增顶部多文档标签页栏 Tab Bar、侧边栏文件夹目录树分组、目录一键转章节思维导图、代码块语言角标/自动折行/一键复制，以及复制为内联富文本与导出高清 PNG 分享长图卡片，统一全弹窗视觉并修复原地热更新重启互斥锁"
+            '新增网页/飞书/Word/Excel 智能富文本粘贴转 GFM Markdown（Ctrl+Shift+V 纯文本粘贴）、全词与正则 $1..$9 捕获组替换及跨文档全文检索',
+            '新增原生「挂载文件夹」懒加载目录树（支持右键新建/重命名/删除）、GFM 表格悬浮列对齐胶囊、Ctrl+Shift+P 全局命令面板与 # 章节直达、底部字数统计浮窗（修复大字数与 UTF-8 间距重叠）',
+            '新增 PDF/Word 纸张幅面/横纵方向/三档页边距/页眉页脚页码与首部自动生成目录，支持一键提取内嵌 Base64 图片与扫描清理孤立未引用图片，以及源码行号/拼写开关、Alt+↑/↓ 行移动与成对符号包裹选区'
         )
     },
     [ordered]@{
@@ -321,8 +321,8 @@ foreach ($p in $products) {
         summary        = $p.tagline
         downloadUrl    = $p.downloadUrl
         exeUrl         = $p.downloadUrl
-        fallbackUrl    = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.24-Windows-x64.zip" } else { $p.directFallback }
-        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-0.11.24-Windows-x64.zip" } else { $p.directFallback }
+        fallbackUrl    = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-$($p.latestVersion)-Windows-x64.zip" } else { $p.directFallback }
+        fallbackExeUrl = if ($p.id -eq "swiftclean") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/swiftclean/SwiftClean.exe" } elseif ($p.id -eq "intext") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/intext/intext.exe" } elseif ($p.id -eq "inklet") { "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main/releases/inklet/Inklet-$($p.latestVersion)-Windows-x64.zip" } else { $p.directFallback }
         setupUrl       = if ($p.Contains("setupUrl")) { $p.setupUrl } else { "" }
         portableUrl    = if ($p.Contains("portableUrl")) { $p.portableUrl } else { "" }
         webUrl         = "$PortalDomain/$($p.id)/"

@@ -1,28 +1,28 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.24",
+    "latestVersion":  "0.11.25",
     "minVersion":  "0.11.0",
-    "publishedAt":  "2026-12-02",
-    "summary":  "沉浸式快插与斜杠菜单、5色Callout与任务列表、图片工具栏与资产归档、脚注与上下标高亮、多文档标签栏与思维导图、富文本与长图卡片导出",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
+    "publishedAt":  "2026-12-05",
+    "summary":  "智能粘贴转Markdown、挂载文件夹目录树、GFM表格胶囊、全局命令面板与字数浮窗、PDF纸张页码与自动目录、内嵌图提取与孤立资产清理",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.24-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4395677,
-    "sha256":  "67374E51BAF076666B5A7DDA43AE6472B685B1F618DF9295828999CF09334DE5",
-    "rsaSignature":  "iCoyTd7j6wqZBnxd/7kBDTETQcvkGIK2G5vfyYNM4GfUa8K9hlF717PELNpWcdfZOX6teCge+r+rFlhfzGn5ROte85N28RzA2K3KbMvH/En5XeOkne1oz899o8aaYwVSPmwtrQC/8nWRPvhCUfSPKIpM7RpbeFFfljv+DFrG4L26tSZB6OwUt9Ije4ZBPuWYufW33sGsey2TXxG/BlljOUBCbmDfpwl9yzJaoxRoVdv3hX6eGkK+v6FMHwlfrllBg1rOsW8663hKOL1uI74/hFDIoQgCyS5ex3d0knUM+11ra3jiTpmsvX6WCW8rN9uKAd7ksU3Oy20coGxYFeUNlQ==",
+    "sizeBytes":  4434483,
+    "sha256":  "F09C3C0F3CCC5A29A33C3B12EFC38BACAA8647918416AA58C22CCECD7E373FF0",
+    "rsaSignature":  "pBlgoRpPFZ4XOB0nZFO6ZaRt5AHFEqazeALci5Xmbyipljme2+uFfhC+PsUkV1uaX2vvZnupB3IyFo7sMIW2o4rVPX83EWXO0zYEzi3mvNEtvyWQIs3Vj2XxrG04s8JBbbUXStuVZMsFD69NEgmI/JBqlGFGdAyfG5mAx0nGkWsKelju2ZKwc/bbf0Ec75By95/fmHl3G1Nda3eC4Zl0qhSFlP19jiy84KmF0LtikYnf9wN5HwGOHp+JiemDJSq2KqI4QVcsLK4wRL54O/Chxr/HHylFghdCVBnLB1aQtiqRnQ2Lx4cLKt7C+BKKV6dUETVGKR9inPSJWFHqBIBXIg==",
     "notes":  [
-                  "新增选中悬浮快插工具栏与 / 斜杠块级菜单，支持 5 色 Callout 高亮块、可交互任务列表、脚注悬停预览与双向跳转、行内高亮与上下标语法",
-                  "新增图片悬浮胶囊工具栏（50%/80%/100% 宽度缩放、对齐、灯箱与复制）及本地图片资产目录归档策略（.inklet-assets / assets / 文档同名.assets）",
-                  "新增顶部多文档标签页栏 Tab Bar、侧边栏文件夹目录树分组、目录一键转章节思维导图、代码块语言角标/自动折行/一键复制，以及复制为内联富文本与导出高清 PNG 分享长图卡片，统一全弹窗视觉并修复原地热更新重启互斥锁"
+                  "新增网页/飞书/Word/Excel 智能富文本粘贴转 GFM Markdown（Ctrl+Shift+V 纯文本粘贴）、全词与正则 $1..$9 捕获组替换及跨文档全文检索",
+                  "新增原生「挂载文件夹」懒加载目录树（支持右键新建/重命名/删除）、GFM 表格悬浮列对齐胶囊、Ctrl+Shift+P 全局命令面板与 # 章节直达、底部字数统计浮窗（修复大字数与 UTF-8 间距重叠）",
+                  "新增 PDF/Word 纸张幅面/横纵方向/三档页边距/页眉页脚页码与首部自动生成目录，支持一键提取内嵌 Base64 图片与扫描清理孤立未引用图片，以及源码行号/拼写开关、Alt+↑/↓ 行移动与成对符号包裹选区"
               ],
     "changelog":  [
-                      "新增选中悬浮快插工具栏与 / 斜杠块级菜单，支持 5 色 Callout 高亮块、可交互任务列表、脚注悬停预览与双向跳转、行内高亮与上下标语法",
-                      "新增图片悬浮胶囊工具栏（50%/80%/100% 宽度缩放、对齐、灯箱与复制）及本地图片资产目录归档策略（.inklet-assets / assets / 文档同名.assets）",
-                      "新增顶部多文档标签页栏 Tab Bar、侧边栏文件夹目录树分组、目录一键转章节思维导图、代码块语言角标/自动折行/一键复制，以及复制为内联富文本与导出高清 PNG 分享长图卡片，统一全弹窗视觉并修复原地热更新重启互斥锁"
+                      "新增网页/飞书/Word/Excel 智能富文本粘贴转 GFM Markdown（Ctrl+Shift+V 纯文本粘贴）、全词与正则 $1..$9 捕获组替换及跨文档全文检索",
+                      "新增原生「挂载文件夹」懒加载目录树（支持右键新建/重命名/删除）、GFM 表格悬浮列对齐胶囊、Ctrl+Shift+P 全局命令面板与 # 章节直达、底部字数统计浮窗（修复大字数与 UTF-8 间距重叠）",
+                      "新增 PDF/Word 纸张幅面/横纵方向/三档页边距/页眉页脚页码与首部自动生成目录，支持一键提取内嵌 Base64 图片与扫描清理孤立未引用图片，以及源码行号/拼写开关、Alt+↑/↓ 行移动与成对符号包裹选区"
                   ]
 }
