@@ -1844,7 +1844,7 @@
           (isBench ? "🪑 专属长椅房：" : "✉️ 随机密函房：") +
           (r.benchPhrase ? r.benchPhrase + (r.benchPin ? "#" + r.benchPin : "") + " (" + r.roomId + ")" : r.roomId);
         document.getElementById("vault-selected-subtitle").textContent =
-          "首次记录：" + formatTs(r.createdAt) + " ｜ 最后更新：" + formatTs(r.updatedAt) +
+          "来源入口：" + (r.sourceUrl || "siyu-2.0") + " ｜ 首次记录：" + formatTs(r.createdAt) + " ｜ 最后更新：" + formatTs(r.updatedAt) +
           " ｜ 参与成员：" + ((r.participants || []).map(function (p) { return p.alias; }).join("、") || "暂无");
 
         document.getElementById("vault-dl-room-md-btn").disabled = false;
