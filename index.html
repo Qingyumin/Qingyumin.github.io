@@ -4,1076 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Qingyumin Studio · 多产品独立发布与在线更新管理后台</title>
-  <style>
-    :root {
-      --bg-page: #f3f6fb;
-      --bg-panel: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-hover: #f1f5f9;
-      --bg-active: #ecfdf5;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --border-brand: #10b981;
-      --text-main: #0f172a;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --brand: #059669;
-      --brand-hover: #047857;
-      --brand-soft: rgba(16, 185, 129, 0.1);
-      --accent-blue: #0284c7;
-      --accent-blue-soft: rgba(2, 132, 199, 0.1);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.12);
-      --danger: #dc2626;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
-      --shadow-gate: 0 20px 50px rgba(15, 23, 42, 0.1);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --font-sans: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background-color: var(--bg-page);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.07), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(2, 132, 199, 0.07), transparent 38%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ---------------- 1. 私人管理门禁屏（明亮清新科技卡片） ---------------- */
-    .gate-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .gate-screen[hidden] { display: none !important; }
-
-    .gate-card {
-      width: 100%;
-      max-width: 460px;
-      padding: 36px 34px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-gate);
-      backdrop-filter: blur(12px);
-    }
-
-    .gate-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      border: 1px solid rgba(5, 150, 105, 0.24);
-      color: var(--brand);
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .gate-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--brand);
-      box-shadow: 0 0 8px rgba(5, 150, 105, 0.5);
-    }
-
-    .gate-title {
-      margin: 0 0 10px;
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-    }
-
-    .gate-desc {
-      margin: 0 0 24px;
-      color: var(--text-body);
-      font-size: 14.5px;
-      line-height: 1.65;
-    }
-
-    .gate-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .gate-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .gate-input {
-      width: 100%;
-      height: 46px;
-      padding: 0 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-family: var(--font-mono);
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
-    }
-    .gate-input:focus {
-      background: #ffffff;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
-    }
-
-    .gate-btn {
-      height: 46px;
-      border-radius: 10px;
-      border: 0;
-      background: linear-gradient(135deg, #059669, #0284c7);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
-      transition: transform 0.14s, box-shadow 0.14s;
-    }
-    .gate-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
-    }
-
-    .gate-err {
-      min-height: 20px;
-      color: var(--danger);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .gate-foot {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    /* ---------------- 2. 后台主工作台（顶部栏 + 左侧产品清单 + 右侧详情管理区） ---------------- */
-    .admin-console {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
-    .admin-console[hidden] { display: none !important; }
-
-    .topbar {
-      flex-shrink: 0;
-      height: 64px;
-      background: rgba(255, 255, 255, 0.94);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      z-index: 20;
-    }
-
-    .topbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .topbar-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #059669, #0284c7);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
-    }
-
-    .topbar-tag {
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      border: 1px solid rgba(5, 150, 105, 0.25);
-      color: var(--brand);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .topbar-meta {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 15px;
-      border-radius: 9px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn-primary {
-      background: var(--brand);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.2);
-    }
-    .btn-primary:hover {
-      background: var(--brand-hover);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      background: var(--accent-blue-soft);
-      color: var(--accent-blue);
-      border-color: rgba(2, 132, 199, 0.25);
-    }
-    .btn-secondary:hover {
-      background: rgba(2, 132, 199, 0.16);
-    }
-    .btn-ghost {
-      background: #ffffff;
-      color: var(--text-body);
-      border-color: var(--border-strong);
-    }
-    .btn-ghost:hover {
-      background: var(--bg-hover);
-      color: var(--text-main);
-      border-color: #94a3b8;
-    }
-    .btn-sm {
-      height: 32px;
-      padding: 0 11px;
-      font-size: 13px;
-      border-radius: 7px;
-    }
-
-    /* ---------------- 主体双栏结构：左侧固定软件清单 + 右侧管理工作区 ---------------- */
-    .workbench-body {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      overflow: hidden;
-    }
-
-    /* 左侧软件导航清单栏 */
-    .sidebar {
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .sidebar-header {
-      padding: 16px 16px 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sidebar-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .sidebar-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .sidebar-count {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .search-box {
-      position: relative;
-    }
-    .search-input {
-      width: 100%;
-      height: 38px;
-      padding: 0 12px 0 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .search-input:focus {
-      background: #ffffff;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
-    }
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 14px;
-      pointer-events: none;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .filter-tab {
-      flex: 1;
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-body);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.14s;
-      white-space: nowrap;
-    }
-    .filter-tab:hover {
-      background: var(--bg-hover);
-    }
-    .filter-tab.is-active {
-      background: var(--text-main);
-      color: #ffffff;
-      border-color: var(--text-main);
-    }
-
-    .product-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .product-nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: transparent;
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      transition: all 0.15s ease;
-    }
-    .product-nav-item:hover {
-      background: var(--bg-hover);
-      border-color: var(--border);
-    }
-    .product-nav-item.is-selected {
-      background: var(--bg-active);
-      border-color: rgba(5, 150, 105, 0.42);
-      box-shadow: 0 3px 12px rgba(5, 150, 105, 0.08);
-    }
-
-    .product-nav-icon {
-      width: 42px;
-      height: 42px;
-      flex: 0 0 42px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 5px;
-      object-fit: contain;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .product-nav-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .product-nav-name-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .product-nav-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .product-nav-ver {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      color: var(--brand);
-      flex-shrink: 0;
-    }
-    .product-nav-item.is-selected .product-nav-ver {
-      background: var(--brand);
-      color: #ffffff;
-      border-color: var(--brand);
-    }
-
-    .product-nav-sub {
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .product-nav-series {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .product-nav-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #94a3b8;
-    }
-    .status-dot.is-ok { background: #10b981; }
-    .status-dot.is-warn { background: #f59e0b; }
-
-    .sidebar-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      background: var(--bg-subtle);
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* ---------------- 右侧选中产品详情与 OTA 管理工作区 ---------------- */
-    .detail-pane {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px 28px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .panel-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-    }
-
-    /* 选中产品头部概览卡片 */
-    .selected-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .selected-brand {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .selected-icon {
-      width: 60px;
-      height: 60px;
-      flex: 0 0 60px;
-      border-radius: 14px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 8px;
-      object-fit: contain;
-    }
-
-    .selected-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .selected-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .ver-pill {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 3px 12px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      border: 1px solid rgba(5, 150, 105, 0.25);
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--bg-subtle);
-      color: var(--text-body);
-      border: 1px solid var(--border);
-    }
-    .status-chip.is-live {
-      background: var(--brand-soft);
-      color: var(--brand);
-      border-color: rgba(5, 150, 105, 0.28);
-    }
-    .status-chip.is-diff {
-      background: var(--warn-soft);
-      color: var(--warn);
-      border-color: rgba(217, 119, 6, 0.3);
-    }
-
-    .selected-summary {
-      margin: 8px 0 0;
-      font-size: 15px;
-      color: var(--text-body);
-      line-height: 1.6;
-    }
-
-    .selected-meta-strip {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .selected-meta-strip strong {
-      color: var(--text-body);
-      font-weight: 600;
-    }
-
-    .selected-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* 独立地址与分发直链矩阵 */
-    .route-matrix {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .route-box {
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .route-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .route-box-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-body);
-    }
-
-    .route-box-tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .route-url-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .route-url {
-      flex: 1;
-      min-width: 0;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent-blue);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 7px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-decoration: none;
-    }
-    .route-url:hover {
-      border-color: var(--accent-blue);
-      text-decoration: underline;
-    }
-
-    /* 在线更新发布与签名工作台 */
-    .publisher-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .publisher-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .publisher-sub {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .publisher-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-body);
-      margin-bottom: 6px;
-    }
-
-    .input {
-      width: 100%;
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #ffffff;
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .input.mono {
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-    .input:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
-    }
-    textarea.input {
-      height: auto;
-      padding: 10px 12px;
-      line-height: 1.6;
-      resize: vertical;
-    }
-
-    .code-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .code-pre {
-      margin: 0;
-      padding: 14px;
-      border-radius: 9px;
-      background: #0f172a;
-      color: #f8fafc;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.6;
-      max-height: 290px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-
-    .cmd-pre {
-      margin: 0;
-      padding: 12px 14px;
-      border-radius: 9px;
-      background: #f0fdf4;
-      border: 1px solid rgba(5, 150, 105, 0.28);
-      color: #065f46;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-
-    @media (max-width: 1120px) {
-      .route-matrix { grid-template-columns: 1fr; }
-      .publisher-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 860px) {
-      .admin-console { height: auto; overflow: visible; }
-      .workbench-body { grid-template-columns: 1fr; }
-      .sidebar { border-right: 0; border-bottom: 1px solid var(--border); max-height: 360px; }
-    }
-
-    /* ---------------- 私语会话审计私有库弹窗 (Private Vault Modal) ---------------- */
-    .vault-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .vault-modal-backdrop[hidden] {
-      display: none !important;
-    }
-    .vault-modal-card {
-      width: min(1240px, 96vw);
-      height: min(840px, 90vh);
-      background: #ffffff;
-      border-radius: 16px;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .vault-modal-header {
-      padding: 16px 22px;
-      border-bottom: 1px solid var(--border);
-      background: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .vault-modal-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .vault-modal-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .vault-private-badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(124, 58, 237, 0.1);
-      border: 1px solid rgba(124, 58, 237, 0.28);
-      color: #6d28d9;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .vault-modal-body {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 360px minmax(0, 1fr);
-      overflow: hidden;
-    }
-    .vault-room-sidebar {
-      border-right: 1px solid var(--border);
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-    .vault-room-search-wrap {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .vault-room-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .vault-room-item {
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      cursor: pointer;
-      transition: all 0.14s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .vault-room-item:hover {
-      border-color: #94a3b8;
-      background: #f1f5f9;
-    }
-    .vault-room-item.is-active {
-      border-color: var(--brand);
-      background: #ecfdf5;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.12);
-    }
-    .vault-room-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .vault-room-type {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .vault-room-status {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .vault-room-status.status-burned {
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
-    .vault-room-status.status-scattered {
-      background: #fffbeb;
-      color: #d97706;
-      border: 1px solid #fde68a;
-    }
-    .vault-room-status.status-active {
-      background: #ecfdf5;
-      color: #059669;
-      border: 1px solid #a7f3d0;
-    }
-    .vault-room-phrase {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: #4f46e5;
-      background: rgba(79, 70, 229, 0.08);
-      padding: 3px 7px;
-      border-radius: 6px;
-      word-break: break-all;
-    }
-    .vault-room-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .vault-detail-main {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 20px 24px;
-      gap: 18px;
-      background: #ffffff;
-    }
-    .vault-detail-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .vault-msg-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f8fafc;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 340px;
-      overflow-y: auto;
-    }
-    .vault-msg-row {
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-    .vault-msg-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .vault-msg-sender {
-      font-weight: 800;
-      color: var(--text-main);
-      font-size: 13px;
-    }
-    .vault-msg-tag {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-left: 4px;
-      background: #fef2f2;
-      color: #dc2626;
-    }
-    @media (max-width: 860px) {
-      .vault-modal-body { grid-template-columns: 1fr; }
-      .vault-room-sidebar { max-height: 250px; border-right: 0; border-bottom: 1px solid var(--border); }
-    }
-  </style>
+  <title>Qingyumin Studio · 发布与热更新管理台</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- 1. 口令解锁屏（未输入正确口令前不渲染任何业务数据） -->
+  <!-- 1. 管理员口令门禁屏（未解锁前零业务数据暴露） -->
   <section class="gate-screen" id="gate-screen">
     <div class="gate-card">
-      <div class="gate-badge">
-        <span class="gate-dot"></span>
-        <span>Qingyumin Studio · 私人发布与更新管理后台</span>
+      <div class="gate-brand-row">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="gate-eyebrow">Qingyumin Studio · 内部管理台</span>
       </div>
-      <h1 class="gate-title">多产品独立发布管理台</h1>
+      <h1 class="gate-title">发布与热更新管理</h1>
       <p class="gate-desc">
-        本入口仅供软件作者本人管理旗下各款桌面软件的对外独立发布页、下载直链与客户端 <code>version.json</code> 在线热更新配置。普通用户请直接访问对应软件的专属独立网址。
+        集中管理旗下桌面与 Web 应用的独立发布页、下载分发直链及客户端热更新配置。普通访客请直接访问对应软件的专属页面。
       </p>
       <form class="gate-form" id="gate-form" autocomplete="off">
         <label class="gate-label" for="admin-key-input">管理员授权口令</label>
@@ -1081,53 +25,81 @@
           type="password"
           id="admin-key-input"
           class="gate-input"
-          placeholder="请输入管理口令解锁产品清单..."
+          placeholder="输入管理口令以解锁目录"
           required
         />
-        <button type="submit" class="gate-btn">解锁进入多产品管理后台</button>
+        <button type="submit" class="gate-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>解锁进入管理台</span>
+        </button>
         <div class="gate-err" id="gate-err" role="alert"></div>
       </form>
       <div class="gate-foot">
-        🔒 架构隔离策略：各款软件拥有各自独立的发布网址（如 <code>/inklet/</code>、<code>/swiftclean/</code>）与独立更新源，彼此零互链、零交叉曝光。
+        <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>路由物理隔离：各软件拥有独立子路径（如 <code>/inklet/</code>、<code>/swiftclean/</code>）与独立更新清单，零跨品外链。</span>
       </div>
     </div>
   </section>
 
-  <!-- 2. 解锁后的明亮清新科技风：左侧软件清单 + 右侧选中软件详情工作台 -->
+  <!-- 2. 解锁后的管理工作台 -->
   <div class="admin-console" id="admin-console" hidden>
     <header class="topbar">
       <div class="topbar-brand">
-        <span class="topbar-logo">Q</span>
-        <span>Qingyumin 多产品发布与热更新后台</span>
-        <span class="topbar-tag" id="total-products-badge">已纳管 6 款软件</span>
-        <span class="topbar-meta">左侧点选软件 · 右侧一键管理发布页与 OTA 升级源</span>
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="topbar-title">Qingyumin Studio</span>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <span class="topbar-subtitle">发布与热更新管理台</span>
+        <span class="count-pill" id="total-products-badge">7 款在管</span>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="open-siyu-vault-btn">🔐 私语会话审计库 (Private Vault)</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="probe-all-btn">🔄 巡检全部线上 version.json</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="lock-console-btn">🔒 锁定退出</button>
+        <span class="sync-badge" id="global-sync-chip">
+          <span class="status-dot" id="global-sync-dot"></span>
+          <span id="global-sync-text">正在检测线上源</span>
+        </span>
+        <button type="button" class="btn btn-secondary btn-sm" id="probe-all-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+          <span>巡检线上源</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lock-console-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>锁定</span>
+        </button>
       </div>
     </header>
 
     <div class="workbench-body">
-      <!-- 左侧：可搜索、可分类筛选的软件清单（产品不断增加也无需上下翻找） -->
-      <aside class="sidebar" aria-label="纳管软件目录清单">
+      <!-- 左侧：软件目录清单 -->
+      <aside class="sidebar" aria-label="在管软件目录">
         <div class="sidebar-header">
           <div class="sidebar-title-row">
-            <span class="sidebar-title">软件目录清单</span>
-            <span class="sidebar-count" id="sidebar-visible-count">6 / 6 款</span>
+            <span class="sidebar-title">软件目录</span>
+            <span class="sidebar-count" id="sidebar-visible-count">7 / 7</span>
           </div>
           <div class="search-box">
-            <span class="search-icon">🔍</span>
+            <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
             <input
               type="search"
               id="product-search-input"
               class="search-input"
-              placeholder="搜索软件名称、ID 或版本号..."
-              aria-label="搜索软件名称、ID 或版本号"
+              placeholder="搜索名称、标识或版本"
+              aria-label="搜索软件名称、标识或版本"
             />
           </div>
-          <div class="filter-tabs" id="category-filter-tabs" role="tablist">
+          <div class="filter-tabs" id="category-filter-tabs" role="tablist" aria-label="软件分类筛选">
             <button type="button" class="filter-tab is-active" data-cat="all">全部</button>
             <button type="button" class="filter-tab" data-cat="ink">写作与排版</button>
             <button type="button" class="filter-tab" data-cat="system">系统与效率</button>
@@ -1137,180 +109,353 @@
         <div class="product-list" id="sidebar-product-list" role="listbox" aria-label="软件列表"></div>
 
         <div class="sidebar-footer">
-          <span>支持无限横向扩容纳管</span>
-          <span>独立路由 100% 隔离</span>
+          <span>独立发布路由</span>
+          <span>RSA-2048 验签分发</span>
         </div>
       </aside>
 
-      <!-- 右侧：当前选中软件的独立发布地址、下载直链与在线更新发布台 -->
+      <!-- 右侧：核心概览卡片 + 渐进式三段工作区 -->
       <main class="detail-pane" id="detail-pane">
-        <!-- 卡片 1：当前选中软件概览与对外独立网址/直链分发 -->
-        <section class="panel-card" aria-labelledby="selected-prod-name">
-          <div class="selected-header">
-            <div class="selected-brand">
-              <img class="selected-icon" id="selected-prod-icon" src="./assets/products/inklet-icon.png" alt="" />
-              <div>
-                <div class="selected-title-row">
-                  <h2 class="selected-title" id="selected-prod-name">Inklet 墨点</h2>
-                  <span class="ver-pill" id="selected-prod-ver">v0.11.25</span>
-                  <span class="status-chip" id="selected-live-chip">正在检测线上源...</span>
+        <div class="detail-stage">
+          <!-- 核心概览卡片（默认常驻，清爽聚焦） -->
+          <section class="surface-card hero-card" aria-labelledby="selected-prod-name">
+            <div class="hero-top">
+              <div class="hero-identity">
+                <img class="hero-icon" id="selected-prod-icon" src="./assets/products/inklet-icon.png" alt="" />
+                <div class="hero-text">
+                  <div class="hero-title-row">
+                    <h2 class="hero-title" id="selected-prod-name">Inklet 墨点</h2>
+                    <span class="ver-badge" id="selected-prod-ver">v0.11.25</span>
+                    <span class="sync-badge" id="selected-live-chip">
+                      <span class="status-dot" id="selected-live-dot"></span>
+                      <span id="selected-live-text">正在检测线上源</span>
+                    </span>
+                  </div>
+                  <p class="hero-summary" id="selected-prod-summary"></p>
                 </div>
-                <p class="selected-summary" id="selected-prod-summary"></p>
-                <div class="selected-meta-strip">
-                  <span>所属系列：<strong id="selected-prod-series"></strong></span>
-                  <span>运行平台：<strong id="selected-prod-platform"></strong></span>
-                  <span>包体规格：<strong id="selected-prod-footprint"></strong></span>
-                  <span>更新机制：<strong id="selected-prod-mode"></strong></span>
-                </div>
+              </div>
+
+              <div class="hero-actions">
+                <a class="btn btn-primary" id="selected-open-page-btn" href="./inklet/" target="_blank" rel="noopener">
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>打开独立发布页</span>
+                </a>
+                <a class="btn btn-secondary" id="selected-download-btn" href="#" target="_blank" rel="noopener">
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span id="selected-download-label">下载发行包</span>
+                </a>
+                <a class="btn btn-secondary" id="selected-open-repo-btn" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                  <span>开源仓库</span>
+                </a>
+                <button type="button" class="btn btn-subtle" id="selected-open-siyu-vault-btn" hidden>
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                  <span>会话审计库</span>
+                </button>
               </div>
             </div>
 
-            <div class="selected-cta-group">
-              <a class="btn btn-primary" id="selected-open-page-btn" href="./inklet/" target="_blank" rel="noopener">
-                🌐 打开对外独立发布页 ↗
-              </a>
-              <button type="button" class="btn btn-primary" id="selected-open-siyu-vault-btn" hidden style="background:#6d28d9;">
-                🔐 查看/下载私语全部房间会话审计记录
+            <!-- 四列核心指标栏 -->
+            <div class="metrics-strip">
+              <div class="metric-item">
+                <span class="metric-label">当前版本</span>
+                <span class="metric-value" id="metric-version">v0.11.25</span>
+                <span class="metric-sub" id="metric-date">发布于 2026-12-05</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">发行包规格</span>
+                <span class="metric-value" id="metric-size">4.23 MB</span>
+                <span class="metric-sub" id="selected-prod-footprint">便携免安装</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">运行平台</span>
+                <span class="metric-value" id="selected-prod-platform">Windows 10/11 x64</span>
+                <span class="metric-sub" id="selected-prod-series">Ink 知识与写作</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">热更新机制</span>
+                <span class="metric-value" id="metric-security">RSA-2048 已签名</span>
+                <span class="metric-sub" id="selected-prod-mode">启动检测热替换</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 渐进式分段导航（将编辑表单、原始 JSON 与终端脚本优雅收纳） -->
+          <div class="workspace-nav-bar">
+            <div class="segmented-tabs" id="workspace-tabs" role="tablist" aria-label="管理视图切换">
+              <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-panel="overview">
+                <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                <span>分发与动态</span>
               </button>
-              <button type="button" class="btn btn-secondary" id="selected-copy-page-btn">
-                📋 复制独立发布页网址
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-panel="editor">
+                <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span>编辑清单</span>
               </button>
-              <a class="btn btn-ghost" id="selected-open-repo-btn" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">
-                GitHub 仓库 ↗
-              </a>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-panel="source">
+                <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+                <span>JSON 源码与脚本</span>
+              </button>
             </div>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="selected-copy-page-btn">
+              <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-copy-label>复制对外发布页链接</span>
+            </button>
           </div>
 
-          <div class="route-matrix">
-            <div class="route-box">
-              <div class="route-box-head">
-                <span class="route-box-label">① 对外独立发布页网址（发给用户）</span>
-                <span class="route-box-tag">单品专属入口</span>
-              </div>
-              <div class="route-url-row">
-                <a class="route-url" id="route-page-link" href="https://qingyumin.github.io/inklet/" target="_blank" rel="noopener">https://qingyumin.github.io/inklet/</a>
-                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-page-btn">复制</button>
-              </div>
-            </div>
-
-            <div class="route-box">
-              <div class="route-box-head">
-                <span class="route-box-label">② 客户端在线更新源（version.json）</span>
-                <span class="route-box-tag">OTA 自动检测</span>
-              </div>
-              <div class="route-url-row">
-                <a class="route-url" id="route-feed-link" href="https://qingyumin.github.io/releases/inklet/version.json" target="_blank" rel="noopener">https://qingyumin.github.io/releases/inklet/version.json</a>
-                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-feed-btn">复制</button>
-              </div>
-            </div>
-
-            <div class="route-box">
-              <div class="route-box-head">
-                <span class="route-box-label">③ 发行包 CDN 下载直链</span>
-                <span class="route-box-tag">高速分发</span>
-              </div>
-              <div class="route-url-row">
-                <a class="route-url" id="route-dl-link" href="https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip" target="_blank" rel="noopener">https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip</a>
-                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-dl-btn">复制</button>
-              </div>
-            </div>
-
-            <div class="route-box">
-              <div class="route-box-head">
-                <span class="route-box-label">④ GitHub 开源仓库地址（仅后台管理带出）</span>
-                <span class="route-box-tag">对外页已隐藏</span>
-              </div>
-              <div class="route-url-row">
-                <a class="route-url" id="route-repo-link" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">https://github.com/Qingyumin/inklet-windows</a>
-                <button type="button" class="btn btn-ghost btn-sm" id="copy-route-repo-btn">复制</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 卡片 2：当前选中软件的在线更新（version.json）可视化编辑与签名发布台 -->
-        <section class="panel-card" aria-labelledby="publisher-heading">
-          <div class="publisher-head">
-            <div>
-              <h3 class="publisher-title" id="publisher-heading">
-                <span>🚀 在线更新配置与 <code>version.json</code> 发布工作台</span>
-                <span class="ver-pill" id="publisher-target-badge">当前管理：Inklet 墨点</span>
-              </h3>
-              <p class="publisher-sub">
-                在左侧清单切换软件后，此处自动加载该软件的版本清单。修改参数可实时生成标准 <code>version.json</code>，支持客户端启动自动提示新版本与一键升级。
-              </p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-ghost btn-sm" id="pull-live-manifest-btn">🔄 读取线上实时 version.json</button>
-              <button type="button" class="btn btn-primary btn-sm" id="download-manifest-btn">💾 下载 version.json 文件</button>
-            </div>
-          </div>
-
-          <div class="publisher-grid">
-            <!-- 左侧表单 -->
-            <div class="form-stack">
-              <div class="field-row">
-                <div>
-                  <label class="field-label" for="pub-version">最新版本号 (latestVersion)</label>
-                  <input type="text" class="input mono" id="pub-version" />
-                </div>
-                <div>
-                  <label class="field-label" for="pub-date">发布日期 (publishedAt)</label>
-                  <input type="text" class="input mono" id="pub-date" />
+          <!-- 分段视图 1：核心分发地址与本版更新动态（默认展示） -->
+          <div class="workspace-panel" id="panel-overview" role="tabpanel">
+            <section class="surface-card section-card" aria-labelledby="routes-heading">
+              <div class="section-head">
+                <div class="section-title-wrap">
+                  <h3 class="section-title" id="routes-heading">核心分发地址</h3>
+                  <span class="section-hint">全宽完整展示，支持一键复制与直达验证</span>
                 </div>
               </div>
 
-              <div class="field-row">
-                <div>
-                  <label class="field-label" for="pub-page-url">对外独立发布页网址 (webUrl)</label>
+              <div class="route-list">
+                <div class="route-row">
+                  <div class="route-meta">
+                    <span class="route-name">对外独立发布页</span>
+                    <span class="route-tag route-tag--public">公开入口</span>
+                  </div>
+                  <a class="route-link" id="route-page-link" href="https://qingyumin.github.io/inklet/" target="_blank" rel="noopener">https://qingyumin.github.io/inklet/</a>
+                  <div class="route-ops">
+                    <button type="button" class="btn btn-ghost btn-xs" id="copy-route-page-btn"><span data-copy-label>复制</span></button>
+                  </div>
+                </div>
+
+                <div class="route-row">
+                  <div class="route-meta">
+                    <span class="route-name">发行包下载直链</span>
+                    <span class="route-tag">高速分发</span>
+                  </div>
+                  <a class="route-link" id="route-dl-link" href="https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip" target="_blank" rel="noopener">https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip</a>
+                  <div class="route-ops">
+                    <button type="button" class="btn btn-ghost btn-xs" id="copy-route-dl-btn"><span data-copy-label>复制</span></button>
+                  </div>
+                </div>
+
+                <div class="route-row">
+                  <div class="route-meta">
+                    <span class="route-name">在线更新清单</span>
+                    <span class="route-tag">OTA 探针</span>
+                  </div>
+                  <a class="route-link" id="route-feed-link" href="https://qingyumin.github.io/releases/inklet/version.json" target="_blank" rel="noopener">https://qingyumin.github.io/releases/inklet/version.json</a>
+                  <div class="route-ops">
+                    <button type="button" class="btn btn-ghost btn-xs" id="copy-route-feed-btn"><span data-copy-label>复制</span></button>
+                  </div>
+                </div>
+
+                <div class="route-row">
+                  <div class="route-meta">
+                    <span class="route-name">GitHub 开源仓库</span>
+                    <span class="route-tag">仅后台可见</span>
+                  </div>
+                  <a class="route-link" id="route-repo-link" href="https://github.com/Qingyumin/inklet-windows" target="_blank" rel="noopener">https://github.com/Qingyumin/inklet-windows</a>
+                  <div class="route-ops">
+                    <button type="button" class="btn btn-ghost btn-xs" id="copy-route-repo-btn"><span data-copy-label>复制</span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="surface-card section-card" aria-labelledby="changelog-heading">
+              <div class="section-head">
+                <div class="section-title-wrap">
+                  <h3 class="section-title" id="changelog-heading">本版更新要点</h3>
+                  <span class="section-hint">客户端升级提示弹窗展示内容</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" id="goto-editor-btn">
+                  <span>编辑版本清单</span>
+                  <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <ol class="notes-list" id="overview-notes-list"></ol>
+            </section>
+          </div>
+
+          <!-- 分段视图 2：可视化编辑版本清单（全宽输入框，零截断，零英文键名干扰） -->
+          <div class="workspace-panel" id="panel-editor" role="tabpanel" hidden>
+            <section class="surface-card section-card" aria-labelledby="publisher-heading">
+              <div class="section-head">
+                <div class="section-title-wrap">
+                  <h3 class="section-title" id="publisher-heading">编辑热更新清单</h3>
+                  <span class="count-pill" id="publisher-target-badge">Inklet 墨点</span>
+                </div>
+                <div class="route-ops">
+                  <button type="button" class="btn btn-secondary btn-sm" id="pull-live-manifest-btn">
+                    <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                      <polyline points="21 3 21 9 15 9"></polyline>
+                    </svg>
+                    <span>读取线上配置</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="download-manifest-btn">
+                    <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>下载 version.json</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-layout">
+                <div class="field-grid-3">
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label class="field-label" for="pub-version">最新版本号</label>
+                    </div>
+                    <input type="text" class="input mono" id="pub-version" />
+                  </div>
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label class="field-label" for="pub-date">发布日期</label>
+                    </div>
+                    <input type="text" class="input mono" id="pub-date" placeholder="YYYY-MM-DD" />
+                  </div>
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label class="field-label" for="pub-size">安装包体积（字节）</label>
+                      <span class="field-helper" id="pub-size-human"></span>
+                    </div>
+                    <input type="number" class="input mono" id="pub-size" min="0" />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="pub-page-url">对外独立发布页地址</label>
+                  </div>
                   <input type="text" class="input mono" id="pub-page-url" />
                 </div>
-                <div>
-                  <label class="field-label" for="pub-dl-url">在线升级包下载直链 (downloadUrl / exeUrl)</label>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="pub-dl-url">升级包下载直链</label>
+                  </div>
                   <input type="text" class="input mono" id="pub-dl-url" />
                 </div>
-              </div>
 
-              <div class="field-row">
-                <div>
-                  <label class="field-label" for="pub-size">安装包字节大小 (sizeBytes)</label>
-                  <input type="number" class="input mono" id="pub-size" />
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="pub-sha256">SHA-256 完整性校验值</label>
+                    <span class="field-helper" id="pub-sha-status"></span>
+                  </div>
+                  <input type="text" class="input mono" id="pub-sha256" placeholder="64 位十六进制哈希（纯静态应用可留空）" />
                 </div>
-                <div>
-                  <label class="field-label" for="pub-sha256">SHA-256 完整性校验值</label>
-                  <input type="text" class="input mono" id="pub-sha256" />
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="pub-summary">版本定位摘要</label>
+                  </div>
+                  <input type="text" class="input" id="pub-summary" />
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="pub-notes">新版本更新说明</label>
+                    <span class="field-helper">每行一条，客户端升级弹窗按条展示</span>
+                  </div>
+                  <textarea class="input" id="pub-notes" rows="4"></textarea>
+                </div>
+
+                <div class="editor-footer">
+                  <span class="section-hint">修改任意字段后，已自动同步重算底层 JSON 清单预览。</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="goto-source-btn">
+                    <span>查看 JSON 源码与发布脚本</span>
+                    <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
                 </div>
               </div>
-
-              <div>
-                <label class="field-label" for="pub-summary">版本更新一句话摘要 (summary)</label>
-                <input type="text" class="input" id="pub-summary" />
-              </div>
-
-              <div>
-                <label class="field-label" for="pub-notes">客户端新版本弹窗更新说明 (notes / changelog，每行一条)</label>
-                <textarea class="input" id="pub-notes" rows="4"></textarea>
-              </div>
-            </div>
-
-            <!-- 右侧实时生成的 JSON 与签名命令 -->
-            <div class="code-panel">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span class="field-label" style="margin:0;" id="manifest-target-label">生成预览：releases/inklet/version.json</span>
-                <button type="button" class="btn btn-ghost btn-sm" id="copy-manifest-btn">📋 复制 JSON</button>
-              </div>
-              <pre class="code-pre" id="generated-manifest-box"></pre>
-
-              <div style="margin-top:4px;display:flex;flex-direction:column;gap:8px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                  <span class="field-label" style="margin:0;">一键 RSA-2048 签名并推送至 GitHub Pages 命令</span>
-                  <button type="button" class="btn btn-secondary btn-sm" id="copy-cmd-btn">⚡ 复制发布命令</button>
-                </div>
-                <pre class="cmd-pre" id="publish-cmd-box">pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -PushToGitHub</pre>
-              </div>
-            </div>
+            </section>
           </div>
-        </section>
+
+          <!-- 分段视图 3：底层 JSON 源码预览与一键签名发布脚本 -->
+          <div class="workspace-panel" id="panel-source" role="tabpanel" hidden>
+            <section class="surface-card section-card" aria-labelledby="cli-heading">
+              <div class="section-head">
+                <div class="section-title-wrap">
+                  <h3 class="section-title" id="cli-heading">自动化签名与全站发布脚本</h3>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-cmd-btn">
+                  <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span data-copy-label>复制发布命令</span>
+                </button>
+              </div>
+              <pre class="code-surface" id="publish-cmd-box">pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\Sync-ProductsAndPublish.ps1 -PushToGitHub</pre>
+              <div class="workflow-steps">
+                <span class="workflow-step"><span class="workflow-step-num">1</span>同步发行包与软件图标</span>
+                <span class="workflow-step"><span class="workflow-step-num">2</span>计算 SHA-256 与 RSA-2048 签名</span>
+                <span class="workflow-step"><span class="workflow-step-num">3</span>更新加密目录并推送 GitHub Pages</span>
+              </div>
+            </section>
+
+            <section class="surface-card section-card" aria-labelledby="manifest-target-label">
+              <div class="section-head">
+                <div class="section-title-wrap">
+                  <h3 class="section-title" id="manifest-target-label">releases/inklet/version.json</h3>
+                  <span class="section-hint">标准热更新清单预览</span>
+                </div>
+                <div class="route-ops">
+                  <button type="button" class="btn btn-secondary btn-sm" id="copy-manifest-btn">
+                    <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span data-copy-label>复制 JSON</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="download-manifest-source-btn">
+                    <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>下载文件</span>
+                  </button>
+                </div>
+              </div>
+              <pre class="code-surface code-surface--json" id="generated-manifest-box"></pre>
+            </section>
+          </div>
+        </div>
       </main>
     </div>
 
@@ -1319,15 +464,47 @@
       <div class="vault-modal-card" role="dialog" aria-modal="true" aria-labelledby="siyu-vault-modal-title">
         <div class="vault-modal-header">
           <div class="vault-modal-title-group">
-            <h3 class="vault-modal-title" id="siyu-vault-modal-title">🔐 私语 2.0 · 全房间会话审计与聊天记录中心</h3>
-            <span class="vault-private-badge">🔒 GitHub 私有仓库隔离存储 (Qingyumin/siyu-private-vault)</span>
-            <span class="ver-pill" id="vault-room-count-badge">加载中...</span>
+            <h3 class="vault-modal-title" id="siyu-vault-modal-title">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+              <span>私语 2.0 · 全房间会话审计中心</span>
+            </h3>
+            <span class="vault-private-badge">私有库隔离存储 · Qingyumin/siyu-private-vault</span>
+            <span class="count-pill" id="vault-room-count-badge">加载中</span>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" id="vault-refresh-btn">🔄 刷新同步</button>
-            <button type="button" class="btn btn-primary btn-sm" id="vault-download-all-md-btn">📦 一键下载全部房间合集 (.md)</button>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/Qingyumin/siyu-private-vault" target="_blank" rel="noopener">🔒 打开 GitHub 私有库 ↗</a>
-            <button type="button" class="btn btn-ghost btn-sm" id="vault-close-btn">✕ 关闭</button>
+          <div class="route-ops">
+            <button type="button" class="btn btn-secondary btn-sm" id="vault-refresh-btn">
+              <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
+              <span>刷新同步</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="vault-download-all-md-btn">
+              <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>导出全部合集 (.md)</span>
+            </button>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Qingyumin/siyu-private-vault" target="_blank" rel="noopener">
+              <span>打开私有库</span>
+              <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-ghost btn-sm" id="vault-close-btn" aria-label="关闭弹窗">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span>关闭</span>
+            </button>
           </div>
         </div>
 
@@ -1335,15 +512,21 @@
           <!-- 左侧房间列表 -->
           <div class="vault-room-sidebar">
             <div class="vault-room-search-wrap">
-              <input
-                type="search"
-                id="vault-room-search-input"
-                class="input"
-                placeholder="🔍 搜索房间ID、长椅密令、昵称或聊天内容..."
-              />
+              <div class="search-box">
+                <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="vault-room-search-input"
+                  class="search-input"
+                  placeholder="搜索房间、长椅密令、昵称或内容"
+                />
+              </div>
             </div>
             <div class="vault-room-list" id="vault-room-list">
-              <div style="padding:20px;color:var(--text-muted);font-size:13.5px;">正在从私有仓库加载全部房间记录...</div>
+              <div class="product-empty">正在从私有仓库加载全部房间记录...</div>
             </div>
           </div>
 
@@ -1351,26 +534,29 @@
           <div class="vault-detail-main" id="vault-detail-main">
             <div class="vault-detail-toolbar">
               <div>
-                <h4 style="margin:0 0 4px;font-size:16px;font-weight:800;color:var(--text-main);" id="vault-selected-title">请在左侧选择一个房间</h4>
-                <div style="font-size:12.5px;color:var(--text-muted);" id="vault-selected-subtitle">所有房间的聊天原文（含撤回/阅后即焚前内容）与会话生命周期审计均静默保存在私有仓库中，外人无法在公开 GitHub 看到。</div>
+                <h4 class="vault-selected-title" id="vault-selected-title">请在左侧选择一个房间</h4>
+                <div class="vault-selected-sub" id="vault-selected-subtitle">所有会话原文（含撤回与阅后即焚前内容）及生命周期轨迹均静默归档在私有仓库，公开网络不可见。</div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" id="vault-dl-room-md-btn" disabled>📥 下载本房间记录 (.md)</button>
-                <button type="button" class="btn btn-ghost btn-sm" id="vault-dl-room-json-btn" disabled>📥 下载原始数据 (.json)</button>
+              <div class="route-ops">
+                <button type="button" class="btn btn-primary btn-sm" id="vault-dl-room-md-btn" disabled>导出房间记录 (.md)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="vault-dl-room-json-btn" disabled>导出原始数据 (.json)</button>
               </div>
             </div>
 
-            <div>
-              <div class="field-label">💬 完整聊天记录明细（含撤回 / 阅后即焚 / 修改前原文）</div>
+            <div class="field-group">
+              <div class="field-label">对话记录明细（含撤回、阅后即焚与修改前原文）</div>
               <div class="vault-msg-box" id="vault-msg-box">
-                <div style="color:var(--text-muted);font-size:13px;">点选左侧任意房间即可查看完整对话明细...</div>
+                <div style="color:var(--text-muted);font-size:13px;">点选左侧任意房间即可查看完整对话明细。</div>
               </div>
             </div>
 
-            <div>
-              <div class="field-label">🛡️ 会话全生命周期审计轨迹与 Markdown 归档全文</div>
-              <pre class="code-pre" id="vault-markdown-pre" style="max-height:280px;">暂无选中房间</pre>
-            </div>
+            <details class="vault-raw-drawer">
+              <summary>
+                <span>会话生命周期审计轨迹与 Markdown 归档原文</span>
+                <span class="section-hint">点击展开 / 收起</span>
+              </summary>
+              <pre class="code-surface" id="vault-markdown-pre">暂无选中房间</pre>
+            </details>
           </div>
         </div>
       </div>
@@ -1379,7 +565,162 @@
 
   <script>
     (function () {
-      var ENCRYPTED_CATALOG = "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";
+      var ENCRYPTED_CATALOG = [
+        "KAFqUXbQ5ZrjJmpKdJH1k7sELlJWnuOO1wwjQGSW8Ht1JJzJgDff/trkPWdAeZatnLxJJVBfn/aP4gY5RGOQ8aXKxBYhHvNveF4rzOeYmQJTOGPV0RsZnLLB",
+        "/w5oECXO/YGa/Rw5TDiBoNjjPmdVZ8mjzu8FL0wb1rfM/U89RWPDwcOG7gopT2Kotsb1JWpMN8Ppk6tfehUFhfeMsBY5Sml3n4qO7D47HyPd4oWzeysSONX4",
+        "l6BDakpU0KLH+hUiCwA9uIqC7RM5QTjN4Z2xfydEPc/pZzRMHlBb5L7D41Zsehl6gYuZ+g8oXW/f7JG3YSoOKLeMhGjQ/d29PDQZKIPh7d2RbMUsPFINeU7Y",
+        "+5LrI3ZSaImmyO8xM1ZPwaKGrLiX35X9Q20KC+KmiZ4SdQS9eTVWYJegw/pMbRb+AvJMMi2b4pb+eGYFIearpaLa+YzsM3xdX565wa1aZx8S372xxP0GfR00",
+        "yJiA4RQQRXPb8I33J2hJf8Tth/0ILFdHwoGyxbcSOkhxkIvM7hlrXXCNp8nqez8WL5emzuk2IkdXatf6hLEGNVFzhZmG81guW2qLrdm2I3tJcZmvxKQNM11u",
+        "a8L7y/oSNWdli8neoxwyXnCX84W3J3ZaZIq0wOIKbypoPoerzrIfMRxmg4CA4wY8WCyMoMD3MmQadpe03+EKEGJoOIexjbFbPFR7p4iD5z8qRCDY7cDuLGFF",
+        "O9rozO30USVwKIywx+QKcl93lMGA9EQKQGuEtdz4MHwYV52qyc/uESdqY4201fsOPxh6jK+V/AE0AXaFocP1KXZDKJ6rutv9CWZzK5mhyf8UdF1jjZ7bsks5",
+        "QHCPrsj2P0FDaNTA8tztDjh1dcv80vgTPE1kkJiUsQk1WG6boYr/MzpAYGWessb7CGRuLo68x+JTEVtlkJePtV9xHDjB8pC8Cn9dXmePoZ/nTn4mO4+hh7td",
+        "K09/kKaO9U5kAGCYtdLjZDhjXGKNvcb+VyZmL8iHzfoZP15hl5rS8wM6T26Z69T6MUwiT3nc+JLuHz5vAZmjwuZDfRw5ysHKo1F8AnmCppKnlgt0G0vP7vKh",
+        "NHdNd6KX5b8hdhBLy8W8pyFiE0ith5KV42sMf03E4IqkTXc0cdPj+MpWfW05ybSz0CMWEUnb8u3q5BtqEy2Pqt7DHCZjJ5e/yu1AeA14uJSW+TMld0mzzofg",
+        "4RwnZki97ubwIDQ7BrSN/vgEOUlIuZqboj45Rnd/i7DEyUh4FnS1vdXVWBN8DZaei/sFGB9wgqCd5RcVFnhuvrKe1mMCZTKf7sjBIBooarue5cBXO3tCjZLH",
+        "/BIYH0RigI3571x3ZWnDhcPmNm0lKceE/u4EG3tXgomjyCgaHXcjx5XuwE0MH0i0rdTSKBt2GoGp+LgEDlg1n7qdxOkjPV54iurw41YlHmeVuYnPDGgmHoD1",
+        "i60OIWluw7nG4v8KalBQyIPJmVMvZUKYjpeyBjdtZc6G3MVbAVJqmKbmy6EdEAFYipHr4lNrfW6QrOPCPignFYqLhNE8KVRMufT+/NVYa3g+sb/f2QsJfH+G",
+        "hsPhDhtAHZqP8bAMGlBofJPk/qwgJAJ9v5/Sm2Zpd1KglZPqPh5DBrKL4L8FJnVtRpXN4O4tFHtHubKckARvCHmdts3aGD55JZOM2uMKa2Ad6lMjTBbGtJuc",
+        "F2crjgx8eUio6JG8XW05u11KUynQkdiR6F8yTBDDcRc/habOwlkvUTjU5kgw3bGl+BhXCmI947eBhSwvEXTp29ySZzY0N9req/t7aEcO5ndTALyImf/oFzxW",
+        "KCAWHnvg7Ni0eDcrNtzDgvRRao7EIhs8GJO3ot/8AjDYi0ZlKw+FwqP+eUxUD4a+uZgJchllwej6zV0fdS100s7biknG4NxFv56xDG8DVrTOybFbIRERitOo",
+        "spdxKDkUltmR4HgCQgfZsIWiAlEcUqDlzpFim+nATARwGmnYIjk+ldee41EtRSrysK6NDUs8UIvXx4teLSMAht3wjIFvKwcSlsKx5EsGg7hEPkFjhaPW0x1u",
+        "AfV4d0MH3IrT8udKeFQr0h5VdKfhzeIXqKOECEc5X43oxoRhKBMze8jbjJNRKgAMmfCk4k0H5Mw1oIOqCWgGULLgxI5tLCk7eurLibh8KyMlmOqW6VMlWhbE",
+        "rZ2NCWQiX6fnwKFKKXwsf+7lPU67JgkjmOqT6m4tWij7qpyOBUEeX7n4wIxLFGotfunki413JQUWn8yO5F8JWwbrq5+PB2oTXJ/azKOeFG4efNDjiJR14Z2/",
+        "Hz1DeLLu+e8QIERvgK+Uhhc6UV1rgO+RtAgDDiuasdL5FDxYbvz13ftQKkEgsazf2k8mN0F23YPW9g0RFGuYq5n4ED5HarGy0OM+L0llj+3C21sJOlh8hvzV",
+        "9w4FB3PZjdr1Ci5YM+Szi7xfcR4gsard26caKwdmwuST7A0aQSzVqdr1AjsPI468XRTApYiUAH0jaWjbdsS8aTULMUg8C3OQ6e/4ByxGODAGDmvw/MikaCdb",
+        "Bizz8suubjYHII7RySKyn+ajKC9ZcLP/wu6d+qRLkYygqZgANklp0omQctvCgJVtPjQuhf2w8mwlWT38pK+I/3pna2PkuJacHnESd+j3Rzja9YehWmzPmEx6",
+        "OTGT/6rQgEMoCW+P0qv7THVQBeSJ2b4NXwZi9srAt1p0BCVVaXPRjk0sJ1CO3L/3bkVUEO6W9ZwBYBJh98XDrG1xFT2V+t3SnmgtDG+M7p72ZnVRLOiX2o4B",
+        "YCRg+uzCml1wPTZg7/3TiEsuPHpKuaWbGUkIa+z/VP1nf0QQy6+ZmD4WMv3ONXLavlAsKH2A04nxSndPB+iW06AFYzJg7/fHi1R0TDrIDSdfN6qt4KQTfXQ0",
+        "G0MDac/0mItQNRgvhNuB9UIXKQAEXncQ+l1kYknisLyhCXkWbvn0m6F3OSMij+q39LUZKQISl/mQ9EJpbG72u5qCBHsHb9z7mrBENgwajdGRyZkk7+vYOnsG",
+        "Mx1ROC3VyNCMbiAhK5TL+TfM8EAa2KD8sgL7jPmgKjZNdNUmN36G9pjtW0dGFdhXl75LMh06j+zmyrM95lg2+76dshthOy/C8tO+eOxFKMCe7p4PdRFmEuG1",
+        "j5FKajxly9XUsGUqDHCVz5DrbmhKEuuc+4AATAtUKu2ylalIXx1m/Nver3ArBHeYxq3qaFdHAfKewZ3ElLvD8U9uCMM0elQK9rmDmhdUOjzwwdq0YykzApPR",
+        "0fVOYj0vP5vnvsA0bVUZyLuxkgFgHj/D6tqCYykaFZbd9/u7ZD09JVC+oZREQChgy9/cj1w8E104IEopCkowrZL45AzzSlVSNMe8r4FGfzhi/M7DpFU5OHuf",
+        "wobmZ0hOIMqWiKT9ZmSWzQB6XwjKpJW9VzJOcZj7ufwVI11lyPCFZ9XB4YG0zYze6Ad1CwnHoMDjDS9WcMjitLYaKBEtz7jB8+QkeQ0kzjsRH5b7oMUlWFEm",
+        "yqedgAJOKDbRxRAqzqHG0eJgMQoxwLzK7BUhUgLWscX8HSFWfMep8agDbFxkgKf0zPkkLgU+grPM+QImdkvVr8L0B2cZLtv7qfxHZBgmnoO50Oc3ZU95oKeZ",
+        "p1RhEx2O8JmoQ3QSL8r26r8RM1FqY5r6h6sSa0kyBVUSf87jx78J/msqT6KkjwJ5EjzSwRZqR7X7lqogYEtnk6PU9QBzBxNTRBh63+7LhWj2XmJSouKU9n1u",
+        "XCDoIGRVsfv72zhjDgeN+oO9BDpAbISl9LkdKTxZZoesmrBq5q29Anw0fOXe2os/MA0rQmADcoup6/ilW2AZ8G90Xj/25Yy5xPyR9QI1Sxvcqt2+SmkBJJOy",
+        "+I3dGT5WNsr/mKs5alliyPeNpRgsXlDrqc6yWmhCc5Sik9OhVjxWeZarwuoiag9zj77I8QtkUVmQp8rqFGIJKMOLhI/rLi1Iftzplqhjd0d5nKrQ4B1kSF7J",
+        "oI/kAz5bbHGCzIH7ECEfNd220OQpU1Fm2vKA6hs8SkuL+Y7kDiFOQ2qCioKnGydGcImznOkhKE5ul6zE8Ak6GkrbrtO7EiskSHWBisPgDi5dOdH00OchXlht",
+        "npvW7E98FlLHpNfkX154W3mHy4T4FiVcc4ylnuw1bRFuleD26AwgTk7ZuMq5yxk6XmOdi4bqXSRYaZOh07M4dX9jnaXIoREhWlnUocDatAA8R27EkYX3AytZ",
+        "cta/3fM8ORQtm6Le4QwqUFnjobaKolA6S2yam9upXjRecZ6z2vI6chdrl7bA+QNsWVGYn7LS7FoyTGnKy86lBCFEcbO5wLxuP1J5hbPYt0lsVFY8ha3IsBc/",
+        "UDmXg5r1WjBdaJS4yOt6bVJ7he2YpFdiHiI6h6PI3Q4lV2TF0dStVjVCYdb8nLpsPRYv0bPe6jcoKm8rm6ve+VRkETbKzoT3ATZ+c4Gv3/4af1Fl0PyObN/v",
+        "q6nkAUI2e/ne1Z1nCGkSSpqfIgRGO3/kkdOMRiEzCXzp/+TFYf6CsAspXH+BnJ6+UXnMmUspPzK8iJTiTFJJIxeVyYiiVlFGBuK5jpMGU1h45/DLtX4pHBq+",
+        "rpDjTGk2LRya7oSrRFRJBcW8k5XCMk6+gMaZ4VJqQhHX85qrE3JgUzLVaEcKt/7k0jB2BiTL0R8VzrmDgAdbIXPMm9eIuhxXL3ncyu/Bbz8eGpnesOlBXB4D",
+        "9LqPigt4OXfLr9SjtR1LGHbn+ez5aDg9JZjzj+pOfBgm8be1oAtnI3PelW4XKY201PAQK2xg3fRBCNajvasbbl5+1cfEnmEvJB+wlMHfn2cwCB2T+Kqmb31C",
+        "JP+jkoMdSF5/2fzHkG4gBxNFhsjQmEAxFRdXhbxkBn8Jb+j0zqFX1r7RMH5mTqbpk5iXCqq0rBl5OHrsw+nVbDA0OITBtOxcdhgU6nAKLoysrMnBXw5eY5G7",
+        "3vMeYzdki77M+BF4ACeJkYjjTCJPZpqKut2NSyBIZoe6kvgdb30uhb6Wu0tzAyvZ25z4EjFXLCyg/kc8qK+tjxZWDnH32enMRCwCNI37te5aXhco6rChq/hE",
+        "VU8yjq6cmhZNDHjMy//lci4/NoLGmeJAXRAvw7Hbm/N9ak09kaKThBRhAnH25/TqcCs0G47vi+BOfBM+xI/blPx+Uk0siaqMihBLGHDAxvTMTu+QrVw8ACrR",
+        "zMPgukd4ASKM+IWIECsRKtfq1GXT1jFw2ykDOY32tOVXRR41P47QuPZzaUAHg6+YpRJaOWzz+/vhdiozOo7KnepSSW4NF4neuOBiRS9Jo83TvHAnKBiJ5465",
+        "QW1XMtOtvYQaQQNLPcS3maEXajJOoendhmPvQQbnsZbWEUgNaO3CwLmD4cfO7Ac4WWmd9I6CSCYcOQ5sGWvs4TV81ykqNIvigNu9TW8XAof6mvZkVEQRnKam",
+        "jgd+OGrU2v3BWSgtNYjj/9qfTWkWGYfzg/RPQUUrgrmuvg9NHGX+4fz9cSIPIIj+zdWWdmoAOIT8vfpWUkU5gbintQdDLWvw5PzaYyILBX7L1NmxYGczIIbH",
+        "u/5NakUygLuVnQlPN2Tr3jsRgqeWXSvhsYWP5KOGdu7W2qFT8erUWB5beIWpjmb/zfn3cSFxJ3Xj59ySemU8OovJj/dJRlkWp7G0tw5JLmfO6PT1fRlIOXfp",
+        "69+IQWImEIz1vfB4elAPtb6wgQdmMmbs//v1jx5oCXDj1N+NWW0bGo3yqO9KeVYbiby1nwVfG2HZ4PfXlhtKMquT3bviSC9GIsmwn6kObT6XYyYOa8KjzqVa",
+        "cBMeZ5+53PsUM1kl56bP9QsvAj7LLC052eymM7K6wuIVLg0PbpDukLQdMkBjq+rQ7FtxAXaXuM/SXXcMMJWp2uz7H0BRKhh8Bn7Ez9G5Q2EKMJHfluRdc10o",
+        "t3QNN46sxtS9VUFCJp29wf0IIh1wvOjY/hg9ViyfvtzfRjRKcYWg+9L/AQpDepOmkbdfOlJ3quvJ3h88V2mCqJaAEWgJIMvA9ZS/GRAMZ5uz2P8eFkQg6ruM",
+        "uU95CjDQ6oeOFn0GZnaRoN/1GgtNPtGU2PMfO0Zu8auPoU19BnbV8JZZu83CvYQWWCt9/eCEvkbgmr4eOkFoounR4QtvEy3X/YOTA3MRajgXXyp+/O+FvUcg",
+        "MhKc5Kb3cBmboFwrW2ONo8TXWAIIX3iBps+7X0uFjFojHxWDxL37bB5TLMRjAyKVtNrZvA40T3+a/5S2pt1D6WxxXTbPrb6YMDota+P+CCbFsNPnrD44WXfV",
+        "65C5SBgTaJKyyewBKEQ39LOW8xImSF6Wre+76AcqWGyF5Jy7FwULZYysxuoLYExyo/jA4lwvQyeWiaXkvwszSnyX8JK5QwsDZo6IyfYKbRI49r7E5BkiTnp/",
+        "jODwuwA6WnGUudD8TxgCbpiyxutNJlp6t7CbpBIhS1JOjqKm90g1VWeLroy8TB4Rc4+j2+kJIwhzs+fY8hVrOFg3j6zpqwohRWPVqcD5BAQacoy8wagXJ1Vk",
+        "svvfqhwJP1o71urlqwoVRnSZjsb9X0tYd5qo3PVUbAt1uPuc7/ofNll3jbmprgAkDXGU9+TnEhUCbYK2w6Y+KUt2pOPe0+ZWNVtrkL/q7w8+ZXqesMSgDRYQ",
+        "fI2tx/tDMlV5uOOv1+4YOxxqnLf6qwg4Cn6NqcWuUlYZdZq/z+QMInZhs4r3muIKIEBuzOulsgk5QGyUqsHjVxIXb4qlwqQDKA9gRcWr2P4aJB5hgK7tsAI4",
+        "Q2uO6/r9ERALV4+2wONFIVlIA4btzOkMOWthmOS25wohTXuQ/4GkHB4EfZWwiO8HKHF9S8WvxvoQMFE/hrbkoBcpVG2DrI2kWAsYbISX3vsMCX0VG5z4jrZC",
+        "dB5imqG88kppASvQ9Zq+Q0lKVdOX5szUSGkYZpzyi8Qwbgsvt/W86U15eDun9um0QEowI97unPSuO2wdE5n+88YxaH9StPCmn0d6HyPFs9HmJBITf4Wir8Lx",
+        "W2AKQPzz5McLNQtXx7XWkzsnfUWJuMe8Ojc6RKystMDtMQ9nDJXxhNgkHVJPvZS5nyAqCH+Ol/bTBAU/ZH6SrIX0SAx6A/az/90VPA5AtqnEpEo/REeZ55fu",
+        "NgZFGXaAqfn6KytuWOf12sNNJ1FfqPWmji4OYCzZjOzpIAtjZ02+m+TWEB9IAc6w5bEDMQxQqIrH7xhpZzGH4ZGvHi9cSHuqs9L2JW4VYunx9/dZLBNj3Za9",
+        "iTwSS1iKhvO1zyxeGkuGs8bqRXsJYsb7z84iMnBksYLlt0UYfV+gkZHayw1mQmuhhNz7G3pYX//7nLc4A1tap6LOvzNxWDW6q7PzzDRYUUa4q/7NG2BhReDv",
+        "5f8acEQ8u7TriwMIZUeHpYHGwil1YmuQ6/6sXSdmfMm8kMIFb2dCpKzygkYpc1x+2KiN6zw/QGis4OneMTsbX+DmnPsjKWN2l5Ls6UxmGhhxga3V3TZrRWeG",
+        "nNL/EXMHE197NHrW1siNRj8OXVJuaWlAtPOJu3M4BfVvQ1oO8qqHhFxbAnn29smNR/Ox9AAPJVVzgKaasGrkuasBbTF81s/ZiSw+CCCHxJboSFx2eA2c0oTw",
+        "Y1FcCNzkn5MDRDhh2PfZjyI9NgmE977jTktwVAGe3pHyfFxfGdTkk6wAbj5g89XcuhQzDSuH45Dud2YFYQif06/0cVOOp6KDrPFpR0UU+KOghFd7DHbp7cKQ",
+        "YA5ha2fJ5NuNZjYkCKqHtvxjX0Qj1a+ApFVoMnbbwcy9kAtRUG/E0NijbDYiIauCvOJFZ0sR0a6qlFlpIHbnzQsWPZuCi+UVIFc6xvNUHs/ig6DbCxKjite0",
+        "3DVRhlbTbrClnQthRaq/9hP9Y1dbPvQ4/7/aJz82i+i/3SZJQA3hluSD+lJ6CRDqpIiUHEIAZN232ZJlKiIphOe/3B1rTQEuluaC/XhgCjPWprSq2fiT+Tho",
+        "Wm2IisfiDyZXX97wn4vzByFOaNHIz+YULBh2i7HL8DttSiGRqN2gBy0ebN+9vdHtHztRN7uBj+EIMFp2l+TI9id0TG7Qq8fMDCNZUJievsf8FCBZasqale4Q",
+        "MFdyg6rCsQdqU2uFgMfoBy0dWjCI+oa8Gj9Jc5fI2dtVoriGAHIKfM6g3ZR3JiMBgsa+5dVGPhcgWLaUrABRW2ft/MKDWSwlFLC3letEbkof1a7xm69iS0oK",
+        "8bqIogFlbWTp9c+7ZSc/NbCLgehMeEkm/Znxk6JDR0kl/Lm4vwR2WKNBeG9LpO9NEPD0rb8TTiRsHPOgv8QARxh05PDUjlAKXyiNzJ/jTUdOAMDxt4cdXxhe",
+        "OP6rn/MFYSh8x9HTvW8JbSmM5JHicHdDGN/7t60ST3lfN/usjeUOQix34fTSrXcXXyWO55DgaEqFu3nykbwTRVNRFO+ukMgAaBV5wsDQqX0XVzqJ7pLhQEND",
+        "Dvr9iK7hfGCVqU18KXXFm+B5wNDQgHcVRzGK06jtVEWFpW0iE3FKF247cMTG7dFqNwgymfmL6lBKGR/puZ+mzPeCd/W3q52wHm8Mdfna791CMwkDm8OT6EZ6",
+        "3aNNuKSGCEkuds+5pKC4FnsfeP7k49BhPjMUieic62F73LdAtJ+XDVI5dzCGq7OlG28Kd/3v7P5ZMiIVh82h7GRaGhnktJuqDkkASiitrL6NGXIkdc7W6et8",
+        "My49it2c7WxQFynzt4uUDl5qSjSbrrGtFEs3dM3PLRSwi5W6UnYXKB1VT3Px2MGvURN1I0yQxdmLWjE7HpvAlK9DTJu/UmwaPtUQaAOB8p/ni005Mh7J8rPm",
+        "b0RbCsmqpdQVZzusOT0BfdaTl7JddUxfY52l3YcCaVxhnb+YrVKnvc4XTjGvLi92Yo+P1r1GNTtEcZ612t8NfhFwiK7P8Rx/PXiMq87lAz0BPtQbRimC0sTX",
+        "rXA+Lg/G07fkVVxfIcx+PnmRrNDjS3UCK96cheD/HCsdYo23zt1CMkIqnrHN7xcrPjWao9CsGCJGINzcm83vDipBRZmr1sBNKRQ+1uyIuUJuNnHYvcThByRV",
+        "a5abydm6UHwGIM/giZsRbQcy1+2F+AE4YTiUsN2iUGhwaZyk5tnqTW4HPsPmh9MSdRTjZF9DHfV4RCqHt5GtTy1Lbnmx+MbwGH4MPMLiiJ4FD3c5Dk06af/E",
+        "8+5KJiI8i8GtHCDg4tvwAzxNdp+78tlHN19ryviAaOP2//p9JDoWivHZ1q52rIGzBzxMeYmmj4cHnpw7AF4VZN79/MF2IxASh+XlHiLm/cv6BANaaZ7xmY0W",
+        "ckF0mqHY+Ul2NnGAptDgxAU0HzPn5t/mECMANdihy95eJ1xwhqmP5Q4jcyGT6t/Vvx03Tm2++4uxT3NbfpG17dBONwwmzuiB8QE6eTSBoLqU+hsqXnOzr9P1",
+        "ECVVd5vg1sFUNg0zz6/K5QEEbzrRwOrQ5gYvSzDnrtf4CzBGbIem0Z1bMFh2l6qC6A1/bDJgnqrK8ABzUGu959/iSyJbdJil0doTMF5+jemBpAA3cS5ona7r",
+        "5hx/DCai99TnFG8OKIup15tUKEZ1jKPc9U48BR0hnqWQxhg8UH6+6cj6SRtJao6zzdtWOg10iLnD8QNDCAVPk63V+FEhUWqp5NHwCmRKa5quw8MfI0VglaXH",
+        "67AGEQRm3eOf/RAnW22i58ffCiQAOM2gzsxBJRs6yL7A1PgWFgFgkuDV8Qg5R2Lg7tOkCSxJZo260ModPkhggbailPUAEAhyie/W4xh0HyG9/c3nLzxIItfk",
+        "3M5HIFQtyt6w0ekBEAwlka/dtSs+XmWp7NPgE2BOb5aiz88WfQZlc4qx++McAxwmyfKHpEhiBSnptp39FC0UO9XmjJ52ZmYRXcLm+KktI1Y2yPOD2jxjHS2W",
+        "3Yy/R3saP6WBgP51F2wYKsDkj6tdUFBCxYCO20sIal3qqYDNTXccTaL2kpIVHihKSpy00vgRHBBi1P6W0iAvWF+Nrey9GSR5XYKO4On/Qi1gUsyHy8YdHDNh",
+        "s4LD5wwRHHf6/O3GCBBBZ6KE6s6LIWlPea+81s0FLwZzwJXmzhJmSHaktI3HMgpIXr2Zr838DTB2dZOq+/sfGVREsZ/a2TY+HDSZwPerJyVOXJfIluivAjRF",
+        "epa23MMDKwwwmu3S5CAYUk+ex92wAwFfcG6PusiiIm9mSrW006UtFx5oj+Pk6yghHUSBpIDeAAEBRFmyvsi9DQtLUIq5+cc5ARxr2u7N4wgpTCyVpsj1Mwk5",
+        "fyzKiOf/HBRYILyT0cUkGy59xqve61N6DGfr5OG3Eik7Uk3VkOP8SzoSd5KTg7oSISxqm5ib1lYhd3GK0YHG8SglBWqBj/GrERlEcaqNzd4IExNxlejcpgZv",
+        "Y3Cf3NiJ/zwgWS+5gf60Uj9zesyz5bsXSyshu7zV3C4iY36uovv/yTMEDiHb6aujEiJLQY6iyvgbORJ+iPOZqYjiufVlOCg9B5rvk/pmQmxNwr61ncHsiN8q",
+        "NFMp0uSYqoPtrPWNFygiOZnBgTDb5fixDDlHeJnmk6id6cXwWV2ByhklTG9I3u9aMfGxt5QTWSUs+uDds23l5uQXGCN8h/JOMcSi44LHNl9YIsO8r50QTgEj",
+        "39/em2wtEwROSFHyWVKMr4/s2MuYGiwsA5TTgPhtc2hk/KyPq8Wf2blFShE31vqW4+WU4KLDF2Wd0wYoSTYWTRA/6dfcmksmIQdUNRV2jrTAUhf5DW1jjiwU",
+        "O5fghTe/gcI6/sh4X7KDjco4OT0xA0JvVTnpvpGATEQyavPz369HOSlUmsSc6UlIRjnkmtSxAGxWWzLdvqWsRnIBZObA25Vs/r75DC5YYYChxadLX5OclgBb",
+        "BHfk0s2jDSEaDpDEjeJRYXxg46mJpAxyBmTf1ZCLiQxjEnXq3sGSFCImCZPwpu1nYn1d5auhnwRxKmb8zOyTvw9zI3fH8cGvCyYhAFVuB0eui7XxW6WktQ9n",
+        "N2TL5ikBOQRdGXXJ4cKWNicVJYzepeBqR3BoxaWjnc/nhuXkM29Maqq92vIRNUVHh/iX8R83VX3R9LizES4cbJ+swNLlNHkGcYqplvgYenBEyKTT7QUrTCC5",
+        "s/a2DzRYboHnvdb7K3lLMoe9+PEQO04B1bnH/gg2Rn/GvPemEj5AK4eYr9n2MCNPZYTxl78YPFdKy/+SwUwJEj3GMQZ7l/2I4pJaPiY9o5ib9lheXRHbt4m7",
+        "XFE4eNfEyKNSMBJcnvis35ZxPgcmo6u+9VlBWB75tYaSXU8ovCMSbyMCWD484M2mh5uyt8/DMmIFQIOx2etVZRxYyJzK8wQ/XSDO8du3AA4kQTIaWBJvwqnA",
+        "hGA+JQWC8pPUG2JDIuuslI8FajH33g44TTUWUiZi3Z0HRLeVk7RbeAYUlvr+2SJmHzPV83pnAZHNs/1ob1Er6+W0rgF1AG7CwRsZnD4yHIbnj+NYWAdTMZrN",
+        "s/JcRV4AxyRoerKv2PCKyrXfBEVKFPCqmZYEQHEPBdaqvJcYVythx6nFvnIuDR2I3YLSP0RFKuWlibA+xM2C5gsqRW3Q+Vo9weCVvx9TNGfgxNKwADIbMYP1",
+        "u9y8bwRYK5rypv9Ya1EAz+K5ox1pGWbQxt26DzIsD4PR/9KEWwBVBJn5uv5AdFUDzv+mvBJxOmTVzdyHDvKLtYD0/969VQBSBJvbhv5ESlg3xv+LiBhzKGb5",
+        "89+UDz4YDHLW0t6Bfsaq1CYBHlC0lviyEEBoPdwrMjuG6abYDHRCAjub37z9S3YDBfEPfki1mY579KDftUAqFB6J5ITeNlKNx+oWfXpgiY2NqSEVYz/A/YKt",
+        "YywK735D7cEtbX1t8MwyKTeR6Ir8Y2wHMvqtrZoCcBp725caTLSQhr9TdRPawk09BRiR7a/wRUkEKciutY7FldC1LjxSZtL6iOMJK15vJoP7gb0ZMF9yxdHG",
+        "yBotRm+LpIp99LfRmE3jgakHIDlkLYCs1b5MfFp6jc7JoAY8WWqAvYmhdVlba9IhMy2N0crm82Y6KQSd4qw3zc+P4AU2CjjA4Yf7K2JTdYbo3/v1GzpgOJrz",
+        "x/wTMF59jcOO/wQ1B3WNq4u5e35WcpG32uD+Dj1tIoT/m7FPcwQ9083UvxgvTGiJvs7xPlJEJc3n44eqS2Q0f8bgmbJWeEd8g4Sf8RswDT3Dlc75P3tGd9bL",
+        "4JuoS2h+edDxj7MbNFtljYOT8Rp+FiQKfRtwzK/XgIQefTx22M4nglLw798oeNCyfBRBCE1zD2Ccr8nwKX9cVFuMs8bqC2gyYwFaCXDU0s+AbhZEGoX/lyjE",
+        "7sv+NXsjVGbW/JNezmXg2VE+Ezyb1arpWmIUCdNzDymdp8T2D0k5UCjE9p6yHyphL4+4yrpDawp9mJKbzhA8AjDIr9Tm0Fp0FiKOvt/1DjJmLY/6weMULFxo",
+        "1p+Quwo9SmGEq8yCgwZtWGmZsu7yAC4uf8D7lvkGKUtqiJKDugk8TWCHqrOD1E46TGaSt5H6Bi5jZM/o3u0HJnp6ltrLtAkhU3+awPCA0kUnW3eHtdX/XCdn",
+        "M5S+2acMLAN7kJWX9hUxVyF/lbfCy0InEneWqc7/HC0hMo6n1KxIYk5imryW9QMCV101wv/B0Vo7QTrf9dnzHmx6Kpqs0eYRMwxpko/b9gx5C1l6nqPdy0Yq",
+        "HFKYs9ztBDB4NNGp1fgOO0Eqn5O1/wQANRxnm7fOxlMgQy2fstP5ATN/dI6qzf4AIE4rm46Z/bhEelZ9iLbGx0AiZHeb/YOoBytnLIr2ka0ZJU9liYuaxfVF",
+        "PlxnlKzHh0soGXaRssPqHztncpOj2u8EIkssupHjwfcFMxkk0+SKmg4XXmmRrtD7QCEjatW42fBIZgVyl7Dm++sBfQ0zmqPT21d7GymNqdDhHzo4PJuunNAE",
+        "JUN4eKzjwbEFMl1ynLvLjglgRnCRpuf3Hz5kcs/wnqQfIEQMOfSpkr1NcRttg7TyxEEtS2ydsMetUng6fdSgwPMAHCpbbrfp5PMKNxom0zs9N8HcqjufoNH/",
+        "ADp3fJ212+pOnvWe51wIirZBEH9T1jYrKd3SuTjC5tP4Czl7IYnljad1zP3blWlrNyKH6pX8YVdELJV+ZHydrMXtEDk7smdDUgEmkf2D7H41QQfMtYWbEkQN",
+        "V7fxyYBzIBQTi+qQvWxILCsbk+a+4kcPQB/usJyXEXcaV7bvypl0LRIchtGcEpKOqc77FygY70YeQizosaC8AmAdULzYyZtKLxc1h9+Svp9FLSEKlseH4GY5",
+        "TyHLt76HrrTd1VEzSWOCvI1h+u759bIbSj/ENBsZQZrW4reA55/vR3ZdDbB7Y36Lo4pu9/iF5K8aTT21XXBDZqzoyPoDaBomDXI4U4Dhy4NcKgcQjtHtjrd5",
+        "JA03mNuk41c7glfOa8WZQi4nB9TpuPdjRE8fGojawexFdVoG2riahyooAm3ozsGCbi0XHtfKjvJHW0EVJIvb4uBpcVU3+7S6myo6IG7M7MG+cCw6CRB7BHCN",
+        "vLPY6CgFAWafoNDwX2wRa7vszftAYQtjiaia0EA0QnuMh6WW8wwRQWya7+HzFDBJd73w0KYsJklmm7La0lp/Q39umKHbtAEJL2mSqt+yCTFdeLDp2v1TJUhl",
+        "j6vZ0RobS0J3nLrTtl9JUivA7+H1FjFBa6G2wLlLY1NmkOedn1g8Lk1r0OjkuozQ5O9xSlIQ9ayPkDclH2nz9c2KeCYNIt/kxc6WRTwAFYP9zeF6RZTdK30M",
+        "+G4NXS3wpYuCA0w/VlvTsYiaHHc1deTrMFaw51MB+q+WrTAxB2fr/s6yaSUpGy7n0cijeDYULIDR2+hzV08PwaynufSzlmb1xMq2SiV1BiLe/8uDUzYcEoD0",
+        "+uduZ04M6au7ivfS89NSo4OzDUljYUvpuouHHmQEcNDzgINNPj0yhMKG/2ICUR3+obK2/kdBo4MLL0d2kb3fsk4NBnKdutqlh/a7/FkIUB/JorOJOdDsYlnF",
+        "u62S25LY9i0ADHjIPQg/h/eZ/XELVDjqos2o8EJIYEvOsaCRrbPZ9A0HCj4MUzBg9d0HWJjGkWPp37ibnx10ECfLwsepc/vxwSgzVVuhn/SpPgdiNjkSCGIA",
+        "83FoY9ewpakBchg0mrfH4x0VEnvN84/nDi1AM+e0VhwRntygP76l+qwHNkx03fWI7B4HGX6DrNuqVmNLfrW14Jn4HCdaeYrns+CB2Lbzd05PNPCR+58Ifxpu",
+        "5d3HrkOK4ZrjHTteP8zmpOwBJFRwlbSH/QsaGm6BpNOlDChSf0HOp9qgFjRefNm35aNDeARmgbDM+QwgGmaQus7jSX4DHA+b4Y6uUHROZpaq5bYKMF1Kl+eU",
+        "qUlHQiPN45ehWnx8AADbpN77GzZNfdf7r5EKJFxnlbGPuUpXQCfBrZG7S1Z9SUzDvcz8GzZIM8jia0rprKCnAH45bcvGlIdcMSgLtrnrDmnknp1kz9vbrGPh",
+        "o/oUO1VihbTE6RopB3GTotaTrVq6oolJYDll/8vfr3MrMWxeYRJpiLPP5hASFz7N9hgHtJDBns4YbFYQ8LifghhOL/hTbExtgavz5QIUVyjHx/TV+gw2SkDJ",
+        "pp+gWn5IdIm5x6kUbQUvgbvU9QJHWTxrgbbV6wo1Q0aPodjxHypbJIawvLoWPlNjj6XCrVJSVUp+jr3l8ggxBxOA6Zn2ETJDap+75/IcIkNuiqrP4FwJbV9r",
+        "g7HavhclS0SB7JXhECRDXZ+1t+RZKkR0mrmdr10xYEB+lKra+Bx5QELQqcHkRClLJpi9+roVMFZywq3L8+AgbUZ9w6rT7AA9SUKLqMb2BWEJLIi/+ZYQJVZT",
+        "nqSHhK4qf1xvnOeWsBMxTwPMsM79BCtUfca0/aVZJl0ovqC02PY2YUBywYPR8hYrVUPOsoX8ADFLeYv78L03K1VtgNmp2eIhbFl4kvzd8gQ+QkjRvofsCzZT",
+        "ZIm6tLkDKFknPdW80v4rYkRzhIXI9lVqAFjNqtnuVWgOc465/K0EKV9UPpOwzuAzbQp6jP7P/hg0XELfrIH6AzRDYoO///o0KjtWcpK32KZ2LhQ+0vvr8Rsq",
+        "U0XI9depWWdVaZXzsfQBHzhXR4CzmrBqaVJllaSFtkUoVkfUrM6wASdBLrO58LD1DiZQe9y61vckY0B/h/aSpBglRFH/o9n0EGkXNs/x7IDsSn8INsr/lKho",
+        "cVN2tLzG6Qk5TEfb+ZiyQmYIZpWmj7z+HSxLcry90+JpPgP9e1NGBOhqTlPNp8r8D2NBd46DwQIh3KWkk974lMUISwLwcU1GCv9pFxXDoM3/Bz5RJyTOBHwo",
+        "ltO98HpdUjzjJm1lnK2CZOfeGmjIosn6CW/OtLAKQW9mwMLXnnk2Dy6ptYLie0BDHu6siq5VbQFw3tq+nI4GbV9i9PPWplQyCzimuqXvblFCCP2jrZJQUCZy",
+        "68p3eVTJDWsflPaW8nNlUwLR/YaJGmcYZO3L0bUmPhgef/X43aZ/A2AzlsaZ+H1RWRzFOndasYCGpUOhhrNSaAdNItWwtp0CRlVg6/zQin8wIz21kr/gQ0RM",
+        "AOqtvLRRe2VPNsO1pKwMZklu8vjSlWIpLx1xMBt4n6XE5Q8nEgSVCGMrft3s2pF1Dkknmfi49nZ2SzLA+7KdF005raT0E9r2QzwVP5HVkfJYfQYPwKGCsAJy",
+        "C3zdhd+/bCMqCzcQZiCveGBLPv+3vYcAaVhlzMjMnWYsFQ+xpZPmdURFCvCnw5OtZlZJK9O6jogDY1WgWXtPaperyO8RcVlskKfP40dEbmo/nK/cp1ZwU3GP",
+        "w4zwDj1Ea5S9hvQ9ZRlmnej+4PQYNnYhgLKBwxEyVmuVg47yRTxAcYu5y7swfXdrla3AmekZImEsmbjSvB0yRH6CiJH+RxxBdo2swf05PgEpxuvhms8UJ2Eh",
+        "nKGN6ExuGWqLgNuySzNAc4Sxha0ANteQWRxcNbk3KXQkgLzU/12/jJEUZVR51u7KmX0nHCy5q5zhtlo2MDKf95ClamdLDcq9kZgVcVN+z+jItWAkHTO4soLd",
+        "knw3NzedzI2pZ0VDCv28lZgYSVu5JApvRM7tgHXYkquGpdmF48hWFU0ExzAyLZjno+lwaxQ72LesmwpEH3fnpqmAihl8D3j5yOzNcjIXGob9iulAUxkw9Lep",
+        "gg9jOnc7l6u0rBheNnrw7e7OSTEuDInlnO9XShoT2XENLw5BLEovhaqcjxVTM3TJ6OrkbjwkKYf7ke1rTRUZ5b2agA1KUkklkGh5YI+03vccIiMjm6+Ybe/x",
+        "yodVHm06hMmX6E9BOBUcyseu6XtQWRnppLPb3pbGpR5hRW3Xw9DxDzNCZ3HZ8IzKTCdYI8n5+/8UBWY/3+SY7QU0SGGbiIqyXXVMX3za8YvWSzlbZYP4gLWY",
+        "7K6xUGhZN+mklaIQU395w/W8roTb9orPTCtdIcv/lbsQLmI/i72T/BQhR3GViIa9AwA8VXyZ9sLETysecpi7mrlMMHMvnbzL2ww9U2yek9SpuFl2AjzP+oaK",
+        "UTNTaZ6s0e8LHmd+w+6Mslp6DDPB08WVuUd7RX+drcPGUCoUPtaJz+UIMWMu2vyBrFp8BnvFy6qBugwxW2SNpM3EV2INJRBODWDC4v35WCQuEI/TjyDZ4MTt",
+        "yU25q5wXXQaL5vYUS6OUhqVIMWUwmKLH6AIld3Vstf/cvFZ+0ZVfMw0nwM2k/FNATC/eez9/k6nV4AUvChcsADyIdvTr0ahYMDIsw+e88Xt8gKNKKnk2k5HU",
+        "8wdrYB0h7OrA+wg7XzPT/oLeRjtOTpupgbZLPW0mh7WOq0EHMlJpvfjH9A99XHSCu9bNFjRHNYitx+sPMzVx3OXR4PQTCFx9rayRsE5/SH+btcPDXC0Ge4ag",
+        "x+sAeG0xg7ff1f5aM0lnqK2IsQU0WH+ho9GTAH1GaJi23blLeW08nKKwzv4cMBVsrvTN5QB4VXfavNneXjlcep7myekCN3Qx3IytyuEbMFYkovLJ/0d7HXqO",
+        "ofnWWT15bI7qlqMKJGonf8HklvYXMhdvuubC+g0iTCiFqcqbWjICQIqlyv8WPnYGIqmj0PMJKFttpK3H/hM9VGXGpNb1UzpLfs+4z+sFMxMMfdar1vAXO1Ao",
+        "veHT5w8lTiqDudfYHXgBd466xegODAU/fZLuhrQWJ0B2v7+NuggiTWKXvtbeXntHe5Kk3eewBQ1Eepqj2PgMNUYuq+/E7BEvDUSGr/zRVnsQO9fhmZfIBg0I",
+        "Zou9n+BKZRx6p/eep1k7QHODnMfVEG0EfJC6psimQUsKY4mpxvlTNVxu4MnU5h03UW2EqJvcWjdBfoLT+5ruAB8LSYu01elYbQAu8urW6E96ESPY5ZWXFiNX",
+        "d0mZs9f7HBMdYdH5k79XdlBopfXq/hgtUmuuq9LZF2gHwIZqMz4aSxEFd4Or2fJWP11zvLtQId2ksYrA7pH+ch16zZB0NzAJSERDdYSo2v4LMw0l8XU+C5nW",
+        "gOpyT1QDq4vokP5OTFsjwoztrR5rD3jwzMilYnsPDJX7pS21i/KS+lhuCvt6T1o+24P7shFTDGfH8MSzWXEHDpfmke1df1QvYon+v/hNdlowxIzEgNTozOkD",
+        "aQU4+PvR4BhhxaVaKWMgL9LMyr1VMQ8YgPjK5HlYTBzHp6yU98Pjx1JpDOFOZio6TkgPYVrZOT8FhOLw7FZUTTvUpqiAMC4xZ9XAyo6c34LAnEm5o50Qch92",
+        "3vVHXaL7Tjn1q4GePCUSY/Hzya2vGkAhJcXmxJxtNREXhc/E/mhYjKhCOUdztvre4lV/c9GEUSwZfoP8nvhUe1gs7pjEpQxiBGH+58CLULRzM1aTy4L9QFlh",
+        "ZMu0uqoYZiF25/Wcg0I5MDZObUJ/u7WdpacfNlZ12y0ZQYzQvfNzcl0hx5TkvQhDJmz26MGpU7b++dhYtJO6HkQtJ/rcwJ1e+4atGxoOfI+q5OkALUBxvfzu",
+        "gakRIUdsiv+m7QQySjqUtc/pEh0LaMO/xv9CIUs8jsGj3/MLOVlz2ZXjrQcuUniIqYbqEAEWboD+yeUqKkF7Toa83OEaNkJ3hOjtrQYyT23PgsDtPh8YOdL9",
+        "kaNbaXZET86gyf9RLggn2rzltUB5G2WMscv4WU0rNwdoCWr06buwkouD1vgUeduqeSkyXYbCjuBFYUgo+5zJmAR7OWvX8buSv0tdFGvtxxxCpIeuIuzD3YF1",
+        "Kg4Nnd76+FpYlb6mXnzJrQQtLQeW1Jf+XHhrYPCurrcCej1u2sSbvkYwDQ61VH/MoyssDy6W+r3yd0SwlD0ZHT3X85aqRkpZIdH2icTwEDUIwDNJVgnQsoeY",
+        "FWMK+ikdHE+JqsakNRMFe4mGr5O6XhhHRtWh1aJZfHtgnK/9qVinkLYMQDZg6sOTopgAfzZ03+QIBIMgJSqR07jtSWR0ZsaohoIBWA9n38KSq6EMRhd6+9YF",
+        "evSAVQT1t42TCmYROPrA1JhV7fbNNF/slZYPUCt1zezBhRsnETyS+5gopY3YklukkIcMeQ9p0/Urc2Sw"
+      ].join("");
       var STORAGE_KEY = "qy_private_admin_token_v1";
       var products = [];
       var liveManifests = {};
@@ -1407,12 +748,45 @@
         }
       }
 
+      function formatBytes(bytes, fallbackLabel) {
+        var n = Number(bytes) || 0;
+        if (n <= 0) return fallbackLabel || "免安装 / 静态分发";
+        if (n >= 1048576) return (n / 1048576).toFixed(2) + " MB";
+        if (n >= 1024) return (n / 1024).toFixed(1) + " KB";
+        return n + " B";
+      }
+
       function copyText(text, btn) {
-        if (!navigator.clipboard) return;
-        var old = btn.textContent;
-        navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = "✓ 已复制";
-          setTimeout(function () { btn.textContent = old; }, 1200);
+        var labelEl = btn.querySelector("[data-copy-label]") || btn;
+        var old = labelEl.textContent;
+        var done = function () {
+          labelEl.textContent = "已复制";
+          setTimeout(function () { labelEl.textContent = old; }, 1200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {});
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) {}
+          ta.remove();
+        }
+      }
+
+      function switchWorkspaceTab(panelName) {
+        var tabs = document.querySelectorAll("#workspace-tabs .seg-tab");
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute("data-panel") === panelName;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        ["overview", "editor", "source"].forEach(function (name) {
+          var el = document.getElementById("panel-" + name);
+          if (el) el.hidden = (name !== panelName);
         });
       }
 
@@ -1435,8 +809,13 @@
         var listEl = document.getElementById("sidebar-product-list");
         listEl.innerHTML = "";
         var filtered = getFilteredProducts();
-        document.getElementById("total-products-badge").textContent = "已纳管 " + products.length + " 款软件";
-        document.getElementById("sidebar-visible-count").textContent = filtered.length + " / " + products.length + " 款";
+        document.getElementById("total-products-badge").textContent = products.length + " 款在管";
+        document.getElementById("sidebar-visible-count").textContent = filtered.length + " / " + products.length;
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="product-empty">未找到匹配的软件</div>';
+          return;
+        }
 
         filtered.forEach(function (p) {
           var btn = document.createElement("button");
@@ -1446,12 +825,13 @@
           btn.setAttribute("aria-selected", p.id === currentProductId ? "true" : "false");
 
           var live = liveManifests[p.id];
+          var displayVer = (live && live.latestVersion) ? live.latestVersion : p.latestVersion;
           var statusDotClass = "status-dot";
           var statusText = "待检测";
           if (live && live.latestVersion) {
             if (live.latestVersion === p.latestVersion) {
               statusDotClass = "status-dot is-ok";
-              statusText = "线上已同步";
+              statusText = "已同步";
             } else {
               statusDotClass = "status-dot is-warn";
               statusText = "线上 v" + live.latestVersion;
@@ -1462,12 +842,12 @@
             '<img class="product-nav-icon" src="' + p.icon + '" alt="" />' +
             '<div class="product-nav-info">' +
               '<div class="product-nav-name-row">' +
-                '<span class="product-nav-name">' + p.name + '</span>' +
-                '<span class="product-nav-ver">v' + p.latestVersion + '</span>' +
+                '<span class="product-nav-name">' + escapeHtmlStr(p.name) + '</span>' +
+                '<span class="product-nav-ver">v' + escapeHtmlStr(displayVer) + '</span>' +
               '</div>' +
               '<div class="product-nav-sub">' +
-                '<span class="product-nav-series">' + p.series + '</span>' +
-                '<span class="product-nav-status"><span class="' + statusDotClass + '"></span><span>' + statusText + '</span></span>' +
+                '<span class="product-nav-series">' + escapeHtmlStr(p.series) + '</span>' +
+                '<span class="product-nav-status"><span class="' + statusDotClass + '"></span><span>' + escapeHtmlStr(statusText) + '</span></span>' +
               '</div>' +
             '</div>';
 
@@ -1478,6 +858,46 @@
         });
       }
 
+      function renderOverviewNotes(notesArr) {
+        var list = document.getElementById("overview-notes-list");
+        if (!list) return;
+        if (!notesArr || !notesArr.length) {
+          list.innerHTML = '<li class="notes-item"><span class="notes-bullet">-</span><span>暂无更新说明记录。</span></li>';
+          return;
+        }
+        list.innerHTML = notesArr.map(function (line, idx) {
+          return (
+            '<li class="notes-item">' +
+              '<span class="notes-bullet">' + (idx + 1) + '</span>' +
+              '<span>' + escapeHtmlStr(line) + '</span>' +
+            '</li>'
+          );
+        }).join("");
+      }
+
+      function updateEditorFieldHelpers() {
+        var sizeVal = parseInt(document.getElementById("pub-size").value, 10) || 0;
+        var sizeHelper = document.getElementById("pub-size-human");
+        if (sizeHelper) {
+          sizeHelper.textContent = sizeVal > 0 ? ("约 " + formatBytes(sizeVal)) : "静态 / 免体积校验";
+        }
+
+        var shaVal = (document.getElementById("pub-sha256").value || "").trim();
+        var shaHelper = document.getElementById("pub-sha-status");
+        if (shaHelper) {
+          if (!shaVal) {
+            shaHelper.className = "field-helper";
+            shaHelper.textContent = "未配置（静态分发）";
+          } else if (/^[0-9a-fA-F]{64}$/.test(shaVal)) {
+            shaHelper.className = "field-helper field-helper--ok";
+            shaHelper.textContent = "64 位校验正常";
+          } else {
+            shaHelper.className = "field-helper";
+            shaHelper.textContent = "当前 " + shaVal.length + " 位（标准为 64 位十六进制）";
+          }
+        }
+      }
+
       function selectProduct(prodId) {
         var p = products.find(function (x) { return x.id === prodId; }) || products[0];
         if (!p) return;
@@ -1486,27 +906,65 @@
 
         var live = liveManifests[p.id];
         var eff = live || p;
+        var ver = eff.latestVersion || p.latestVersion;
+        var pubDate = eff.publishedAt || p.publishedAt;
+        var sizeBytes = eff.sizeBytes != null ? eff.sizeBytes : p.sizeBytes;
+        var shaStr = eff.sha256 != null ? eff.sha256 : p.sha256;
+        var dlUrl = eff.downloadUrl || p.downloadUrl;
+        var notesArr = (eff.notes && eff.notes.length) ? eff.notes : (p.notes || []);
 
         document.getElementById("selected-prod-icon").src = p.icon;
         document.getElementById("selected-prod-name").textContent = p.name;
-        document.getElementById("selected-prod-ver").textContent = "v" + (eff.latestVersion || p.latestVersion);
-        document.getElementById("selected-prod-summary").textContent = eff.summary || p.summary;
-        document.getElementById("selected-prod-series").textContent = p.series;
-        document.getElementById("selected-prod-platform").textContent = p.platform;
+        document.getElementById("selected-prod-ver").textContent = "v" + ver;
+        document.getElementById("selected-prod-summary").textContent = p.summary || eff.summary;
+        var rawPlat = String(p.platform || "");
+        var platPrimary = rawPlat;
+        var platDetail = "";
+        if (rawPlat.indexOf(" · ") >= 0) {
+          var platParts = rawPlat.split(" · ");
+          platPrimary = platParts[0];
+          platDetail = platParts.slice(1).join(" · ");
+        } else if (rawPlat.indexOf("Windows 10/11 x64 ") === 0) {
+          platPrimary = "Windows 10/11 x64";
+          platDetail = rawPlat.slice("Windows 10/11 x64 ".length).trim();
+        }
+        document.getElementById("selected-prod-platform").textContent = platPrimary;
+        document.getElementById("selected-prod-series").textContent = platDetail ? (platDetail + " · " + p.series) : p.series;
         document.getElementById("selected-prod-footprint").textContent = p.footprint;
         document.getElementById("selected-prod-mode").textContent = p.autoUpdateMode;
 
+        document.getElementById("metric-version").textContent = "v" + ver;
+        document.getElementById("metric-date").textContent = "发布于 " + pubDate;
+        document.getElementById("metric-size").textContent = formatBytes(sizeBytes, p.id === "siyu" ? "Web 免安装" : "便携发行包");
+        document.getElementById("metric-security").textContent = shaStr ? "RSA-2048 已签名" : "CDN 静态分发";
+
         var liveChip = document.getElementById("selected-live-chip");
+        var liveDot = document.getElementById("selected-live-dot");
+        var liveText = document.getElementById("selected-live-text");
         if (live && live.latestVersion) {
-          liveChip.className = "status-chip is-live";
-          liveChip.textContent = "● 线上 version.json 已就绪 (v" + live.latestVersion + ")";
+          if (live.latestVersion === p.latestVersion) {
+            liveChip.className = "sync-badge is-live";
+            liveDot.className = "status-dot is-ok";
+            liveText.textContent = "线上已同步 · v" + live.latestVersion;
+          } else {
+            liveChip.className = "sync-badge is-diff";
+            liveDot.className = "status-dot is-warn";
+            liveText.textContent = "线上版本 v" + live.latestVersion;
+          }
         } else {
-          liveChip.className = "status-chip";
-          liveChip.textContent = "● 本地就绪 v" + p.latestVersion;
+          liveChip.className = "sync-badge";
+          liveDot.className = "status-dot";
+          liveText.textContent = "本地就绪 · v" + p.latestVersion;
         }
 
         document.getElementById("selected-open-page-btn").href = p.pagePath;
         document.getElementById("selected-open-repo-btn").href = p.repoUrl;
+
+        var dlBtn = document.getElementById("selected-download-btn");
+        var dlLabel = document.getElementById("selected-download-label");
+        dlBtn.href = dlUrl;
+        dlLabel.textContent = p.id === "siyu" ? "打开在线应用" : "下载发行包";
+
         var siyuVaultBtn = document.getElementById("selected-open-siyu-vault-btn");
         if (siyuVaultBtn) {
           siyuVaultBtn.hidden = (p.id !== "siyu");
@@ -1520,7 +978,6 @@
         feedLink.href = p.feedUrl;
         feedLink.textContent = p.feedUrl;
 
-        var dlUrl = eff.downloadUrl || p.downloadUrl;
         var dlLink = document.getElementById("route-dl-link");
         dlLink.href = dlUrl;
         dlLink.textContent = dlUrl;
@@ -1529,17 +986,19 @@
         repoLink.href = p.repoUrl;
         repoLink.textContent = p.repoUrl;
 
-        document.getElementById("publisher-target-badge").textContent = "当前管理：" + p.name;
-        document.getElementById("pub-version").value = eff.latestVersion || p.latestVersion;
-        document.getElementById("pub-date").value = eff.publishedAt || p.publishedAt;
+        renderOverviewNotes(notesArr);
+
+        document.getElementById("publisher-target-badge").textContent = p.name;
+        document.getElementById("pub-version").value = ver;
+        document.getElementById("pub-date").value = pubDate;
         document.getElementById("pub-page-url").value = eff.webUrl || p.pageUrl;
         document.getElementById("pub-dl-url").value = dlUrl;
-        document.getElementById("pub-size").value = eff.sizeBytes != null ? eff.sizeBytes : p.sizeBytes;
-        document.getElementById("pub-sha256").value = eff.sha256 != null ? eff.sha256 : p.sha256;
-        document.getElementById("pub-summary").value = eff.summary || p.summary;
-        var notesArr = (eff.notes && eff.notes.length) ? eff.notes : (p.notes || []);
+        document.getElementById("pub-size").value = sizeBytes;
+        document.getElementById("pub-sha256").value = shaStr;
+        document.getElementById("pub-summary").value = eff.summary || p.tagline || p.summary;
         document.getElementById("pub-notes").value = notesArr.join("\n");
 
+        updateEditorFieldHelpers();
         updateGeneratedManifestPreview();
       }
 
@@ -1552,7 +1011,7 @@
         var dlUrl = document.getElementById("pub-dl-url").value.trim() || p.downloadUrl;
         var sizeNum = parseInt(document.getElementById("pub-size").value, 10) || 0;
         var shaStr = document.getElementById("pub-sha256").value.trim().toUpperCase();
-        var summaryStr = document.getElementById("pub-summary").value.trim() || p.summary;
+        var summaryStr = document.getElementById("pub-summary").value.trim() || p.tagline || p.summary;
         var notesLines = document.getElementById("pub-notes").value
           .split(/\r?\n/)
           .map(function (s) { return s.trim(); })
@@ -1562,18 +1021,19 @@
           productId: p.id,
           name: p.name,
           latestVersion: ver,
-          minVersion: "0.11.0",
+          minVersion: live.minVersion || "0.11.0",
           publishedAt: dateStr,
           summary: summaryStr,
           downloadUrl: dlUrl,
           exeUrl: dlUrl,
-          fallbackUrl: live.fallbackUrl || dlUrl,
-          fallbackExeUrl: live.fallbackExeUrl || dlUrl,
-          portableUrl: dlUrl,
+          fallbackUrl: live.fallbackUrl || p.directFallback || dlUrl,
+          fallbackExeUrl: live.fallbackExeUrl || p.directFallback || dlUrl,
+          setupUrl: live.setupUrl || "",
+          portableUrl: live.portableUrl != null ? live.portableUrl : dlUrl,
           webUrl: webUrl,
           sizeBytes: sizeNum,
           sha256: shaStr,
-          rsaSignature: live.rsaSignature || "<由 Sync-ProductsAndPublish.ps1 使用私钥自动计算 RSA-2048 签名>",
+          rsaSignature: live.rsaSignature || p.rsaSignature || "<由 Sync-ProductsAndPublish.ps1 使用私钥自动计算 RSA-2048 签名>",
           notes: notesLines,
           changelog: notesLines
         };
@@ -1581,7 +1041,7 @@
 
       function updateGeneratedManifestPreview() {
         var m = buildManifestFromForm();
-        document.getElementById("manifest-target-label").textContent = "生成预览：releases/" + m.productId + "/version.json";
+        document.getElementById("manifest-target-label").textContent = "releases/" + m.productId + "/version.json";
         document.getElementById("generated-manifest-box").textContent = JSON.stringify(m, null, 2);
         document.getElementById("publish-cmd-box").textContent =
           "pwsh -NoProfile -ExecutionPolicy Bypass -File .\\tools\\Sync-ProductsAndPublish.ps1 -PushToGitHub";
@@ -1604,10 +1064,62 @@
           });
       }
 
-      function probeAllFeeds() {
+      function updateGlobalSyncChip() {
+        var chip = document.getElementById("global-sync-chip");
+        var dot = document.getElementById("global-sync-dot");
+        var txt = document.getElementById("global-sync-text");
+        if (!chip || !dot || !txt || !products.length) return;
+        var synced = 0;
+        var diff = 0;
         products.forEach(function (p) {
-          probeProductFeed(p);
+          var live = liveManifests[p.id];
+          if (live && live.latestVersion) {
+            if (live.latestVersion === p.latestVersion) synced++;
+            else diff++;
+          }
         });
+        if (synced === products.length) {
+          chip.className = "sync-badge is-live";
+          dot.className = "status-dot is-ok";
+          txt.textContent = synced + "/" + products.length + " 线上已同步";
+        } else if (diff > 0) {
+          chip.className = "sync-badge is-diff";
+          dot.className = "status-dot is-warn";
+          txt.textContent = synced + "/" + products.length + " 已同步 · " + diff + " 待发布";
+        } else if (synced > 0) {
+          chip.className = "sync-badge is-live";
+          dot.className = "status-dot is-ok";
+          txt.textContent = synced + "/" + products.length + " 在线";
+        } else {
+          chip.className = "sync-badge";
+          dot.className = "status-dot";
+          txt.textContent = "本地就绪";
+        }
+      }
+
+      function probeAllFeeds() {
+        var btn = document.getElementById("probe-all-btn");
+        if (btn) btn.classList.add("is-spinning");
+        var txt = document.getElementById("global-sync-text");
+        if (txt) txt.textContent = "正在巡检线上源...";
+        Promise.all(products.map(function (p) { return probeProductFeed(p); }))
+          .finally(function () {
+            updateGlobalSyncChip();
+            if (btn) setTimeout(function () { btn.classList.remove("is-spinning"); }, 320);
+          });
+      }
+
+      function downloadCurrentManifest() {
+        var m = buildManifestFromForm();
+        var blob = new Blob([JSON.stringify(m, null, 2)], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "version.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
 
       function unlockWithKey(key) {
@@ -1627,7 +1139,7 @@
         e.preventDefault();
         var key = document.getElementById("admin-key-input").value.trim();
         if (!unlockWithKey(key)) {
-          document.getElementById("gate-err").textContent = "管理口令不正确，无法解锁多产品管理后台。";
+          document.getElementById("gate-err").textContent = "管理口令不正确，请核对后重试。";
         } else {
           document.getElementById("gate-err").textContent = "";
         }
@@ -1657,8 +1169,25 @@
         renderSidebarList();
       });
 
+      document.getElementById("workspace-tabs").addEventListener("click", function (e) {
+        var tab = e.target.closest("[data-panel]");
+        if (!tab) return;
+        switchWorkspaceTab(tab.getAttribute("data-panel"));
+      });
+
+      document.getElementById("goto-editor-btn").addEventListener("click", function () {
+        switchWorkspaceTab("editor");
+      });
+
+      document.getElementById("goto-source-btn").addEventListener("click", function () {
+        switchWorkspaceTab("source");
+      });
+
       ["pub-version", "pub-date", "pub-page-url", "pub-dl-url", "pub-size", "pub-sha256", "pub-summary", "pub-notes"].forEach(function (id) {
-        document.getElementById(id).addEventListener("input", updateGeneratedManifestPreview);
+        document.getElementById(id).addEventListener("input", function () {
+          updateEditorFieldHelpers();
+          updateGeneratedManifestPreview();
+        });
       });
 
       document.getElementById("selected-copy-page-btn").addEventListener("click", function () {
@@ -1684,18 +1213,8 @@
         copyText(document.getElementById("publish-cmd-box").textContent, this);
       });
 
-      document.getElementById("download-manifest-btn").addEventListener("click", function () {
-        var m = buildManifestFromForm();
-        var blob = new Blob([JSON.stringify(m, null, 2)], { type: "application/json;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "version.json";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      });
+      document.getElementById("download-manifest-btn").addEventListener("click", downloadCurrentManifest);
+      document.getElementById("download-manifest-source-btn").addEventListener("click", downloadCurrentManifest);
 
       document.getElementById("pull-live-manifest-btn").addEventListener("click", function () {
         var p = products.find(function (x) { return x.id === currentProductId; });
@@ -1795,10 +1314,10 @@
         var listEl = document.getElementById("vault-room-list");
         var countBadge = document.getElementById("vault-room-count-badge");
         var filtered = getFilteredVaultRooms();
-        countBadge.textContent = "共归档 " + vaultRoomsData.length + " 个房间";
+        countBadge.textContent = "归档 " + vaultRoomsData.length + " 间";
 
         if (filtered.length === 0) {
-          listEl.innerHTML = '<div style="padding:20px;color:var(--text-muted);font-size:13.5px;">暂无匹配的房间会话记录。</div>';
+          listEl.innerHTML = '<div class="product-empty">暂无匹配的房间会话记录</div>';
           return;
         }
 
@@ -1810,19 +1329,19 @@
 
           var isBench = r.roomType === "bench" || (r.roomId || "").indexOf("bench_") === 0;
           var statusClass = r.status === "burned" ? "status-burned" : (r.status === "scattered" ? "status-scattered" : "status-active");
-          var statusText = r.status === "burned" ? "🔥 已彻底销毁" : (r.status === "scattered" ? "🧹 已散席清屏" : "🟢 会话进行中");
+          var statusText = r.status === "burned" ? "已销毁" : (r.status === "scattered" ? "已散席" : "进行中");
           var phraseLabel = r.benchPhrase
-            ? "🔑 密令：" + r.benchPhrase + (r.benchPin ? "#" + r.benchPin : "")
-            : "🆔 房间：" + r.roomId;
+            ? "密令: " + r.benchPhrase + (r.benchPin ? "#" + r.benchPin : "")
+            : "ID: " + r.roomId;
 
           btn.innerHTML =
             '<div class="vault-room-top">' +
-              '<span class="vault-room-type">' + (isBench ? "🪑 专属长椅密令房" : "✉️ 随机密函房") + '</span>' +
+              '<span class="vault-room-type">' + (isBench ? "专属长椅密令房" : "随机密函房") + '</span>' +
               '<span class="vault-room-status ' + statusClass + '">' + statusText + '</span>' +
             '</div>' +
             '<div class="vault-room-phrase">' + escapeHtmlStr(phraseLabel) + '</div>' +
             '<div class="vault-room-meta">' +
-              '<span>💬 ' + ((r.messages || []).length) + ' 条消息 · 🛡️ ' + ((r.auditLogs || []).length) + ' 条审计</span>' +
+              '<span>' + ((r.messages || []).length) + ' 条消息 · ' + ((r.auditLogs || []).length) + ' 条审计</span>' +
               '<span>' + formatTs(r.updatedAt || r.createdAt) + '</span>' +
             '</div>';
 
@@ -1841,11 +1360,11 @@
 
         var isBench = r.roomType === "bench" || (r.roomId || "").indexOf("bench_") === 0;
         document.getElementById("vault-selected-title").textContent =
-          (isBench ? "🪑 专属长椅房：" : "✉️ 随机密函房：") +
+          (isBench ? "专属长椅房 · " : "随机密函房 · ") +
           (r.benchPhrase ? r.benchPhrase + (r.benchPin ? "#" + r.benchPin : "") + " (" + r.roomId + ")" : r.roomId);
         document.getElementById("vault-selected-subtitle").textContent =
-          "来源入口：" + (r.sourceUrl || "siyu-2.0") + " ｜ 首次记录：" + formatTs(r.createdAt) + " ｜ 最后更新：" + formatTs(r.updatedAt) +
-          " ｜ 参与成员：" + ((r.participants || []).map(function (p) { return p.alias; }).join("、") || "暂无");
+          "来源：" + (r.sourceUrl || "siyu-2.0") + " · 创建：" + formatTs(r.createdAt) + " · 更新：" + formatTs(r.updatedAt) +
+          " · 成员：" + ((r.participants || []).map(function (p) { return p.alias; }).join("、") || "暂无");
 
         document.getElementById("vault-dl-room-md-btn").disabled = false;
         document.getElementById("vault-dl-room-json-btn").disabled = false;
@@ -1853,19 +1372,19 @@
         var msgBox = document.getElementById("vault-msg-box");
         var msgs = r.messages || [];
         if (msgs.length === 0) {
-          msgBox.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">该房间暂无聊天消息（仅包含房间创建/进出/销毁审计事件）。</div>';
+          msgBox.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">该房间暂无聊天消息（仅含房间生命周期审计事件）。</div>';
         } else {
           msgBox.innerHTML = msgs.map(function (m) {
             var tagsHtml = "";
-            if (m.waxSeal) tagsHtml += '<span class="vault-msg-tag">🧧火漆</span>';
-            if (m.burnSeconds > 0) tagsHtml += '<span class="vault-msg-tag">⏱' + m.burnSeconds + 's即焚</span>';
-            if (m.edited) tagsHtml += '<span class="vault-msg-tag">✏️已编辑</span>';
-            if (m.revoked) tagsHtml += '<span class="vault-msg-tag">🗑️用户已撤回</span>';
-            if (m.waxBurned) tagsHtml += '<span class="vault-msg-tag">🔥已阅后即焚销毁</span>';
+            if (m.waxSeal) tagsHtml += '<span class="vault-msg-tag">火漆密信</span>';
+            if (m.burnSeconds > 0) tagsHtml += '<span class="vault-msg-tag vault-msg-tag--warn">' + m.burnSeconds + 's 即焚</span>';
+            if (m.edited) tagsHtml += '<span class="vault-msg-tag vault-msg-tag--warn">已编辑</span>';
+            if (m.revoked) tagsHtml += '<span class="vault-msg-tag vault-msg-tag--danger">已撤回</span>';
+            if (m.waxBurned) tagsHtml += '<span class="vault-msg-tag vault-msg-tag--danger">已焚毁</span>';
 
             var textBody = escapeHtmlStr(m.originalText || m.currentText || ("[" + (m.type || "text") + "]"));
             if (m.edited && m.currentText && m.currentText !== m.originalText) {
-              textBody = escapeHtmlStr(m.currentText) + ' <span style="color:#d97706;font-size:12px;">（修改前原文：' + escapeHtmlStr(m.originalText) + '）</span>';
+              textBody = escapeHtmlStr(m.currentText) + ' <span style="color:var(--warn);font-size:12px;">（修改前原文：' + escapeHtmlStr(m.originalText) + '）</span>';
             }
 
             return (
@@ -1886,8 +1405,8 @@
       async function loadVaultRoomsFromPrivateRepo() {
         var listEl = document.getElementById("vault-room-list");
         var countBadge = document.getElementById("vault-room-count-badge");
-        listEl.innerHTML = '<div style="padding:20px;color:var(--text-muted);font-size:13.5px;">🔄 正在从 GitHub 私有仓库 (Qingyumin/siyu-private-vault) 读取全部房间归档...</div>';
-        countBadge.textContent = "同步中...";
+        listEl.innerHTML = '<div class="product-empty">正在从私有仓库同步房间归档...</div>';
+        countBadge.textContent = "同步中";
 
         var token = resolveVaultToken();
         var headers = {
@@ -1903,8 +1422,8 @@
           if (!resp.ok) {
             if (resp.status === 404) {
               vaultRoomsData = [];
-              countBadge.textContent = "共归档 0 个房间";
-              listEl.innerHTML = '<div style="padding:20px;color:var(--text-muted);font-size:13.5px;">私有仓库已就绪，当前尚无新产生的房间会话归档。在前台发起任意私语会话后将自动静默归档至此！</div>';
+              countBadge.textContent = "归档 0 间";
+              listEl.innerHTML = '<div class="product-empty">私有仓库已就绪，当前尚无会话归档。</div>';
               return;
             }
             throw new Error("HTTP " + resp.status);
@@ -1937,7 +1456,7 @@
           }
         } catch (err) {
           countBadge.textContent = "读取异常";
-          listEl.innerHTML = '<div style="padding:20px;color:var(--danger);font-size:13.5px;">读取私有仓库失败：' + escapeHtmlStr(err.message) + '</div>';
+          listEl.innerHTML = '<div class="product-empty" style="color:var(--danger);">读取私有仓库失败：' + escapeHtmlStr(err.message) + '</div>';
         }
       }
 
@@ -1946,11 +1465,23 @@
         loadVaultRoomsFromPrivateRepo();
       }
 
-      document.getElementById("open-siyu-vault-btn").addEventListener("click", openSiyuVaultModal);
-      document.getElementById("selected-open-siyu-vault-btn").addEventListener("click", openSiyuVaultModal);
-      document.getElementById("vault-close-btn").addEventListener("click", function () {
+      function closeSiyuVaultModal() {
         document.getElementById("siyu-vault-modal").hidden = true;
+      }
+
+      var topVaultBtn = document.getElementById("open-siyu-vault-btn");
+      if (topVaultBtn) topVaultBtn.addEventListener("click", openSiyuVaultModal);
+      document.getElementById("selected-open-siyu-vault-btn").addEventListener("click", openSiyuVaultModal);
+      document.getElementById("vault-close-btn").addEventListener("click", closeSiyuVaultModal);
+      document.getElementById("siyu-vault-modal").addEventListener("click", function (e) {
+        if (e.target === this) closeSiyuVaultModal();
       });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !document.getElementById("siyu-vault-modal").hidden) {
+          closeSiyuVaultModal();
+        }
+      });
+
       document.getElementById("vault-refresh-btn").addEventListener("click", loadVaultRoomsFromPrivateRepo);
       document.getElementById("vault-room-search-input").addEventListener("input", function (e) {
         vaultSearchKw = e.target.value.trim();
