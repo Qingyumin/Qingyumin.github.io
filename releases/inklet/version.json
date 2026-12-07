@@ -1,28 +1,28 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.25",
+    "latestVersion":  "0.11.26",
     "minVersion":  "0.11.0",
-    "publishedAt":  "2026-12-05",
-    "summary":  "智能粘贴转Markdown、挂载文件夹目录树、GFM表格胶囊、全局命令面板与字数浮窗、PDF纸张页码与自动目录、内嵌图提取与孤立资产清理",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
+    "publishedAt":  "2026-12-07",
+    "summary":  "本地历史时光机、无闪烁外部热重载、中英混排美化与段落聚光灯、活表格排序统计、公式图表2x高清复制与独立网页书导出",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.26-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.26-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.26-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.26-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.25-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.26-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4434483,
-    "sha256":  "F09C3C0F3CCC5A29A33C3B12EFC38BACAA8647918416AA58C22CCECD7E373FF0",
-    "rsaSignature":  "pBlgoRpPFZ4XOB0nZFO6ZaRt5AHFEqazeALci5Xmbyipljme2+uFfhC+PsUkV1uaX2vvZnupB3IyFo7sMIW2o4rVPX83EWXO0zYEzi3mvNEtvyWQIs3Vj2XxrG04s8JBbbUXStuVZMsFD69NEgmI/JBqlGFGdAyfG5mAx0nGkWsKelju2ZKwc/bbf0Ec75By95/fmHl3G1Nda3eC4Zl0qhSFlP19jiy84KmF0LtikYnf9wN5HwGOHp+JiemDJSq2KqI4QVcsLK4wRL54O/Chxr/HHylFghdCVBnLB1aQtiqRnQ2Lx4cLKt7C+BKKV6dUETVGKR9inPSJWFHqBIBXIg==",
+    "sizeBytes":  4446753,
+    "sha256":  "ED3DA32BA8C96EE9F84693B3636815837D16769D1E9FEBB77CB6C53104001511",
+    "rsaSignature":  "SXbOcR1qdqxDW5E/HwAkpyr4kXkp29+AvVY9C2tyO/yOinp+qSXk2ZJk5K99oLcvmNuDz8JbY1OTtei3PowypfqVbNKeIOsLe9d7YhZZBAvLyr+DkIACt8JKU4geBZcYV34efNvjmSEfPHYxrMDZTZ2y9QzUlM3F+/S2Dog3ycZLCwSsRHkvHgFvhekfPFfUz5pxp1+ira0rc0vq+JfR2na2dCNYoQWr94KjznLhEcHA2NaQLM8WCb5x0cXh9mZ+ndVZogz5hoOAvgkYGZ0JPRv8BXiuTCp/l9zsiFssyKbKBOvG5uhiUmva6UguBIlMj00KXIQu2nGUS6haoXui4g==",
     "notes":  [
-                  "新增网页/飞书/Word/Excel 智能富文本粘贴转 GFM Markdown（Ctrl+Shift+V 纯文本粘贴）、全词与正则 $1..$9 捕获组替换及跨文档全文检索",
-                  "新增原生「挂载文件夹」懒加载目录树（支持右键新建/重命名/删除）、GFM 表格悬浮列对齐胶囊、Ctrl+Shift+P 全局命令面板与 # 章节直达、底部字数统计浮窗（修复大字数与 UTF-8 间距重叠）",
-                  "新增 PDF/Word 纸张幅面/横纵方向/三档页边距/页眉页脚页码与首部自动生成目录，支持一键提取内嵌 Base64 图片与扫描清理孤立未引用图片，以及源码行号/拼写开关、Alt+↑/↓ 行移动与成对符号包裹选区"
+                  "新增单文件 GZip 本地历史时光机（最多留存 25 版，零目录伴随污染，支持红绿行级差异比对与一键可撤销恢复）及无闪烁原位外部热重载与挂载目录树自动监听",
+                  "新增专注模式「段落聚光灯」与 Ctrl+Shift+F 中英混排一键规范美化（严格保护 YAML、代码围栏、公式、超链接与表格，单步完整可撤销）",
+                  "新增 GFM 表格列升序/降序排列与数值列合计/均值胶囊、Mermaid/公式悬停一键复制 2.5x 高清 PNG、选中文字粘贴 URL 自动包裹超链接、三主题自包含交互 HTML 网页书导出与命令面板 @ 标记跳转"
               ],
     "changelog":  [
-                      "新增网页/飞书/Word/Excel 智能富文本粘贴转 GFM Markdown（Ctrl+Shift+V 纯文本粘贴）、全词与正则 $1..$9 捕获组替换及跨文档全文检索",
-                      "新增原生「挂载文件夹」懒加载目录树（支持右键新建/重命名/删除）、GFM 表格悬浮列对齐胶囊、Ctrl+Shift+P 全局命令面板与 # 章节直达、底部字数统计浮窗（修复大字数与 UTF-8 间距重叠）",
-                      "新增 PDF/Word 纸张幅面/横纵方向/三档页边距/页眉页脚页码与首部自动生成目录，支持一键提取内嵌 Base64 图片与扫描清理孤立未引用图片，以及源码行号/拼写开关、Alt+↑/↓ 行移动与成对符号包裹选区"
+                      "新增单文件 GZip 本地历史时光机（最多留存 25 版，零目录伴随污染，支持红绿行级差异比对与一键可撤销恢复）及无闪烁原位外部热重载与挂载目录树自动监听",
+                      "新增专注模式「段落聚光灯」与 Ctrl+Shift+F 中英混排一键规范美化（严格保护 YAML、代码围栏、公式、超链接与表格，单步完整可撤销）",
+                      "新增 GFM 表格列升序/降序排列与数值列合计/均值胶囊、Mermaid/公式悬停一键复制 2.5x 高清 PNG、选中文字粘贴 URL 自动包裹超链接、三主题自包含交互 HTML 网页书导出与命令面板 @ 标记跳转"
                   ]
 }
