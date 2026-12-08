@@ -1,28 +1,28 @@
 {
     "productId":  "swiftclean",
     "name":  "敏清 SwiftClean",
-    "latestVersion":  "8.7.1",
+    "latestVersion":  "9.0.0",
     "minVersion":  "0.11.0",
-    "publishedAt":  "2026-12-05",
-    "summary":  "极快 · 极准 · 极全 · 极轻 · 零残留的系统盘与数据盘全栈空间治理工具",
+    "publishedAt":  "2026-12-08",
+    "summary":  "体积小 · 效率快 · 安全高 · 扫描全 · 不占内存的系统盘与数据盘瘦身引擎",
     "downloadUrl":  "https://qingyumin.github.io/releases/swiftclean/SwiftClean.exe",
     "exeUrl":  "https://qingyumin.github.io/releases/swiftclean/SwiftClean.exe",
     "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/SwiftClean.exe",
     "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/swiftclean/SwiftClean.exe",
     "setupUrl":  "",
-    "portableUrl":  "",
+    "portableUrl":  "https://qingyumin.github.io/releases/swiftclean/SwiftClean_v9.0.0_Lite.zip",
     "webUrl":  "https://qingyumin.github.io/swiftclean/",
-    "sizeBytes":  801280,
-    "sha256":  "5667608B5CBBB356B186EC569D63101B5C6D240C3999E9C14675AFA2EED26F93",
-    "rsaSignature":  "fS7WDzh0C6hGIDiAIovd8LKOVIEosxOTL+544ZRAjZSH+DXe7rgXVVuxIwdzt7f7TP+WuNXbc7JYvWx3szEq+6lFx25mkpLiWrKqE2lG9ywTD+2STCQ/2AJjStkJUTEPFmIl+mpR6vp+XESR1c+W1m+6/loUfbGlegW92IM0Cq3l7j7N+VHQxYgMW4BmT5Ujopt6//Nc9zWIqUjZYrg0XOYLY4dGOmjtNYedk/yrY86/PAyUOxVnE0m2UbiLCwTxZVyFQj2AkG3Nds5g0RarYtNQCiSZzLmxHvq8E1+tESqa8Xk+GOBxhQ6nDYo/p0by1kzL0SDFk9oY85fLnBtpEw==",
+    "sizeBytes":  886272,
+    "sha256":  "44A3C658FA7E04A9A1EC13C49A74F840A02B5B36CA5EEF7339DBB8AE374AC6AD",
+    "rsaSignature":  "A0ot5RihF5P2aRw+WJuwETotEH+aDIn/DD/p1O0LVUNwoVHoZe07XO6QsBcyS9Bsqumv1wf7+ZieK/ErdbfCfBlIAnqiblU5gw/knMYlcqli497+OwKXuyqdSJlxlbVhbXjr/b2mpLumM3VcKcG3iLHW3IKRl3oz+ZP2S8lvIJdiR1TgEuu75ABALPs/nXSOcbRMhcVV4CBF/sKD/lhitgGnhakALHPyh/kasPx2zvPiI33/3JfiJr4PtKM3Jl0xYjsOYIQ9TglKHzQq+xtAjLfgbKlV63V7rKoa9chUhop/p4Gg1ruUHGmEZAjB33DZUxhEEYGjMCxhnBMu8WiHwA==",
     "notes":  [
-                  "升级图文手册在线/离线智能双模路由：单文件版本一键直达官网高清截图 + GIF 动图手册（零本地临时残留、零裂图），完整便携包自动识别同目录离线版",
-                  "核心单文件进一步精简瘦身至 767.5 KB（压缩包仅 404 KB），同步校对内置 6 章离线速查字典与 9 重反向防误删铁锁说明",
-                  "保留启动主动纸感版本升级卡片、多源实时防旧缓存更新探针与 RSA-2048 签名核验，全量通过 67/67 隔离靶场与真机验证"
+                  "上线 NTFS 原子硬链无损合并（微信多群重复视频 + 全盘静态安装包/压缩包/只读 AI 模型 .gguf）：两处原路径照常打开读取，物理空间立省双倍，硬隔离可变数据库与文档",
+                  "上线系统四大隐形黑洞直清（MEMORY.DMP / VSS旧还原点 / 膨胀Windows.edb）、Program Files 桌面软件 WOF 透明瘦身，以及网盘/云音乐/剪映代理缓存与 iPhone 备份搬家",
+                  "上线 NTFS $MFT 秒级双轨扫描、原生 DrawingVisual 空间比例矩阵图（点击下钻）与零后台常驻（0.0 MB 内存）系统计划任务每周日静默清纯缓存，79/79 门禁全绿通过"
               ],
     "changelog":  [
-                      "升级图文手册在线/离线智能双模路由：单文件版本一键直达官网高清截图 + GIF 动图手册（零本地临时残留、零裂图），完整便携包自动识别同目录离线版",
-                      "核心单文件进一步精简瘦身至 767.5 KB（压缩包仅 404 KB），同步校对内置 6 章离线速查字典与 9 重反向防误删铁锁说明",
-                      "保留启动主动纸感版本升级卡片、多源实时防旧缓存更新探针与 RSA-2048 签名核验，全量通过 67/67 隔离靶场与真机验证"
+                      "上线 NTFS 原子硬链无损合并（微信多群重复视频 + 全盘静态安装包/压缩包/只读 AI 模型 .gguf）：两处原路径照常打开读取，物理空间立省双倍，硬隔离可变数据库与文档",
+                      "上线系统四大隐形黑洞直清（MEMORY.DMP / VSS旧还原点 / 膨胀Windows.edb）、Program Files 桌面软件 WOF 透明瘦身，以及网盘/云音乐/剪映代理缓存与 iPhone 备份搬家",
+                      "上线 NTFS $MFT 秒级双轨扫描、原生 DrawingVisual 空间比例矩阵图（点击下钻）与零后台常驻（0.0 MB 内存）系统计划任务每周日静默清纯缓存，79/79 门禁全绿通过"
                   ]
 }

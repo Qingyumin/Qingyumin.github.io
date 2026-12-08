@@ -82,6 +82,14 @@ $scExeDst = Join-Path $scDir "SwiftClean.exe"
 if (Test-Path -LiteralPath $scExeSrc) {
     Copy-IfChanged -src $scExeSrc -dst $scExeDst
 }
+$scVerPath = Join-Path $scDir "version.json"
+$scVerObj  = if (Test-Path -LiteralPath $scVerPath) { [System.IO.File]::ReadAllText($scVerPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } else { $null }
+$scVer     = if ($scVerObj -and $scVerObj.latestVersion) { [string]$scVerObj.latestVersion } else { "9.0.0" }
+$scLiteSrc = Join-Path $dshOutput ("swiftclean\release\SwiftClean_v" + $scVer + "_Lite.zip")
+if (Test-Path -LiteralPath $scLiteSrc) {
+    Get-ChildItem -Path $scDir -Filter "SwiftClean_v*_Lite.zip" -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne ("SwiftClean_v" + $scVer + "_Lite.zip") } | Remove-Item -Force
+    Copy-IfChanged -src $scLiteSrc -dst (Join-Path $scDir ("SwiftClean_v" + $scVer + "_Lite.zip"))
+}
 $scSha256 = Get-FileSha256Upper $scExeDst
 $scSize   = if (Test-Path -LiteralPath $scExeDst) { (Get-Item -LiteralPath $scExeDst).Length } else { 0 }
 

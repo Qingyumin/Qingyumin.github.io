@@ -4,7 +4,7 @@
 
 ## 一、已纳管软件矩阵
 
-1. **敏清 SwiftClean (`v8.7.1`)**：`releases/swiftclean/version.json`（767.5 KB 单文件，内置启动主动纸感升级卡片 + 官网在线图文手册直达 + RSA-2048 验签热升级，专属发布页 `/swiftclean/`）
+1. **敏清 SwiftClean (`v9.0.0`)**：`releases/swiftclean/version.json`（865.5 KB 单文件，NTFS 原子硬链无损合并 + 系统黑洞直清 + `$MFT` 秒扫 + 空间比例矩阵图 + 零后台驻留周清 + RSA-2048 验签热升级，专属发布页 `/swiftclean/`）
 2. **Inkloom 墨图 (`v4.2.0`)**：`releases/inkloom/version.json`
 3. **Inklet 墨点 (`v0.11.18`)**：`releases/inklet/version.json`
 4. **字里 InText (`v1.2.0`)**：`releases/intext/version.json`
