@@ -1,28 +1,28 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.49",
+    "latestVersion":  "0.11.50",
     "minVersion":  "0.11.0",
-    "publishedAt":  "2026-12-10",
-    "summary":  "全区块WeakMap缓存闭环、代码高亮LRU治理、结构域查找替换、章节专注锁定与导出规范预检",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.49-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.49-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.49-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.49-Windows-x64.zip",
+    "publishedAt":  "2026-12-11",
+    "summary":  "表格紧凑工具条、更多二级面板、粘性避障与最近动作",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.50-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.50-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.50-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.50-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.49-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.50-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4574720,
-    "sha256":  "E81DCFD6017AB0429C8A008FA39BCBBEE99EE4601F7A4E4CC3CBE7F87551782B",
-    "rsaSignature":  "L5MuWo2FxI04MZFVX2PtkqYuvROneqFA6qpwlTOTCQMlBrksvpqJlRfcnSQjYXqWrBrZlOGddCQOijJ3mTLCx+q2wICP5DehRvJKiVYyKJToUfzL26lyuSuW9oe484vjpKm115RT4JRHvyehwYivqiZgg7lDW51FqW+NDcWCcvIFyAui4C3/Cmdx8vh59yAA7aX2JR3NrrwUGqLpqd8zjgwusSnUwFQKvgRtnFUIM+z12FWSnP3y/7DNalUIaFxivGT5euMdRiY2LiMO8alMySglFAf8wsRpPR1h6M9JB5hpjTsxj4efVagkn+aiZW8t1krEPsgZp0Gy68Ms33Wbpg==",
+    "sizeBytes":  4565813,
+    "sha256":  "1DAEF2ABEA2ED4C3C314B11CCEEF239CBF1588F5DE291EEFB7D431DF7EDD6FA0",
+    "rsaSignature":  "Kb0vkTbuv0WPTWqQA6L0OGCSHTc6DgQyfq7EK3mtm8/XGgbTr7FqT+3Dr1I625MuyO8xAWRec+H6K6mXEjZfkmgNT2GleF9o7bohDKKFX/cRtFxHbbX7XksBeUsp8dOZsPITMKH6gOz6ddTZV40Um/OZor6Nu1NlgkJ/oeLKT77PRi63PrgUc2gQx2qbqysQ0aD6iu6mhtLmpMswtBzCg/ESY2LQRpaodtXpLkjZV+lvxu+h7y+mAEer/Am2Ri7AuvYL2l1J4Fp67nxGsq+njAUlbqBpHKRarnXI3/AJsqKBv/FElMd4GkF8MiOFOD8Z8JB5UEhTrDxsJmztPHSpDw==",
     "notes":  [
-                  "P0 全区块 WeakMap 装饰缓存闭环与代码高亮 LRU 治理：代码块、表格、引用提示块、任务列表与段落行内语义全面实现按块 O(1) 缓存复用，配套 applyBlockRangeParsedPatch 单区块区间增量重映射与 trimCodeHighlightCache 冷标签内存收缩",
-                  "P1 范围查找替换、章节专注锁定与导出预检：查找面板支持「全文 / 仅代码 / 仅表格 / 仅标题」结构域切换，视图栏新增「章节专注锁定」柔和降噪非当前章节，导出弹窗新增「文档规范预检」一键扫描空链接、失效锚点、缺失脚注与未闭合围栏",
-                  "P1 结构化编辑与提取生产力：新增表格列一键生成序号（Shift+Click 补零）、任务列表分类复制待办/已完成 Markdown、代码块行内改 title 标题、脚注悬停一键按序重排 [^1]..[^N]、大纲一键复制整节 Markdown 与图片复制为 Markdown / HTML \u003cimg\u003e"
+                  "P0 表格悬浮工具条紧凑主栏与「更多 ▾」分类二级面板：主栏仅保留高频行列与排序复制操作，彻底消除横向滚动条；17 项二级表格动作按四类收纳于「更多 ▾」弹出面板",
+                  "P0 三档智能垂直停靠、查找栏避障与粘性表头协同让位：工具栏严格约束在可视边界内绝不遮挡左侧目录树，自动避让顶部查找栏，长表中部切换 docked-top 时同步下移吸顶表头零遮挡",
+                  "P1 「更多 ▾」面板「最近使用」置顶与窄屏分栏自动紧凑模式：自动记录最近执行的 3 项二级表格动作置顶展示，且在双栏窄窗（\u003c 620px）下自动启用 data-compact 紧凑模式"
               ],
     "changelog":  [
-                      "P0 全区块 WeakMap 装饰缓存闭环与代码高亮 LRU 治理：代码块、表格、引用提示块、任务列表与段落行内语义全面实现按块 O(1) 缓存复用，配套 applyBlockRangeParsedPatch 单区块区间增量重映射与 trimCodeHighlightCache 冷标签内存收缩",
-                      "P1 范围查找替换、章节专注锁定与导出预检：查找面板支持「全文 / 仅代码 / 仅表格 / 仅标题」结构域切换，视图栏新增「章节专注锁定」柔和降噪非当前章节，导出弹窗新增「文档规范预检」一键扫描空链接、失效锚点、缺失脚注与未闭合围栏",
-                      "P1 结构化编辑与提取生产力：新增表格列一键生成序号（Shift+Click 补零）、任务列表分类复制待办/已完成 Markdown、代码块行内改 title 标题、脚注悬停一键按序重排 [^1]..[^N]、大纲一键复制整节 Markdown 与图片复制为 Markdown / HTML \u003cimg\u003e"
+                      "P0 表格悬浮工具条紧凑主栏与「更多 ▾」分类二级面板：主栏仅保留高频行列与排序复制操作，彻底消除横向滚动条；17 项二级表格动作按四类收纳于「更多 ▾」弹出面板",
+                      "P0 三档智能垂直停靠、查找栏避障与粘性表头协同让位：工具栏严格约束在可视边界内绝不遮挡左侧目录树，自动避让顶部查找栏，长表中部切换 docked-top 时同步下移吸顶表头零遮挡",
+                      "P1 「更多 ▾」面板「最近使用」置顶与窄屏分栏自动紧凑模式：自动记录最近执行的 3 项二级表格动作置顶展示，且在双栏窄窗（\u003c 620px）下自动启用 data-compact 紧凑模式"
                   ]
 }
