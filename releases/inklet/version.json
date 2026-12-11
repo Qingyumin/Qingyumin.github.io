@@ -1,28 +1,28 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.51",
+    "latestVersion":  "0.11.54",
     "minVersion":  "0.11.0",
     "publishedAt":  "2026-12-11",
-    "summary":  "可视区空段偏移高亮实时渲染、同色开关与清除同步",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.51-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.51-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.51-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.51-Windows-x64.zip",
+    "summary":  "高亮批注、跨段合并微调、分栏联动与导出汇总表",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.51-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4566659,
-    "sha256":  "C38244CFCD36B64F34E984E21CE510872B8A9A72AE4C53948314954976628FD5",
-    "rsaSignature":  "QjvyV4WkNo9vvULyoDGTZibJ0rgQ16gbRfT4XnuQ6dZlF2npdtHivpd/zXcdgvEHVjB9cwLnrXDKva4dkCqGZKeFYWGiHPyyP9I5RYCtSnldV3hGKq6vvirh2okO7+0by5m6cfKJqZylryNzImyan2wS9uFdPXfqfPjEiCtOaBKiy21BfGemnipCTrgOVRvhEraY3Qnfk3mDRR6J9bCyNj7FWxD0Xll07N0WQo3fVkmTKjzn7gKU6gLEQeCCjkaTXiTypKs8m197Br76tTJs1Fg1F5ULsWMKRF8oFE9WszM+L4gL9Q7PN0G1tW95V7qz+S+UGYYJ+vHiBfoOCzw2eA==",
+    "sizeBytes":  4601555,
+    "sha256":  "CEA434F2E8C91DB387D9C74E1C71D917CE0949515D795EE6DCD61560DAF4AAF5",
+    "rsaSignature":  "IHJcyPO2qKKIgNS+QVoN0pNrust3QbfMitJldpb4TjG9zC3iyyo1jcYAicSrUsNau4mpTLVVCKPgQ2jxklmH0flpSoGHOB5c4tOFwQCTTYCyugo/VLhWYh7z/bj6/X1Xg83dScDVL++0qMRmAjJYWUIN8C4xV+aWDYc7AU0eJbqkcJSN8emhMJBaE11Jv0/XYVA3LzWR/EpsAL4aq4Ci7q7gqLjRKwWGvfp+85bl+MB90Tj2opFedzcykx9puJg4zxuq0gu03WPZy6uP/YCDF0v6cyJRuHNRaJjl4Wd31V4Uo3/UGeedkUxKppQJiK6dTMfTV17g/H8iD5XXoybR8w==",
     "notes":  [
-                  "P0 可视区空段偏移双向对齐与高亮实时渲染：修复在可视区回车产生未序列化空段落后，ProseMirror 实时文档与解析树长度差导致 .reading-highlight 背景被清空的问题",
-                  "P0 实时选区回退与已激活色块同色点击开关：paint() 自动回退读取实时 ProseMirror 选区，再次点击当前段落已激活的高亮色块即可一键取消高亮",
-                  "P1 折叠光标一键清除高亮与标记面板即时同步：光标置于高亮段内点击「清除高亮」即可移除外层高亮标记，并同步刷新侧栏标记列表与顶栏高亮索引浮窗"
+                  "v0.11.54 导出高亮批注附录汇总表与双栏高亮悬停双向联动：PDF / Word (.docx) / HTML 导出支持可选附带全文档高亮与批注汇总表格，源码与可视区悬停高亮同步联动",
+                  "v0.11.53 跨列表引用表格多块选区高亮、同色合并与边界微调：跨多个列表项、引用块或单元格选中文字可一键分段涂色，相邻同色高亮自动无损合并，支持 ±1 字边界微调",
+                  "v0.11.52 高亮绑定行内批注、悬停气泡预览与按颜色筛选换色：每处荧光高亮可绑定审阅批注并在正文悬停预览，高亮索引支持按颜色筛选、一键批量换色及带批注摘录复制"
               ],
     "changelog":  [
-                      "P0 可视区空段偏移双向对齐与高亮实时渲染：修复在可视区回车产生未序列化空段落后，ProseMirror 实时文档与解析树长度差导致 .reading-highlight 背景被清空的问题",
-                      "P0 实时选区回退与已激活色块同色点击开关：paint() 自动回退读取实时 ProseMirror 选区，再次点击当前段落已激活的高亮色块即可一键取消高亮",
-                      "P1 折叠光标一键清除高亮与标记面板即时同步：光标置于高亮段内点击「清除高亮」即可移除外层高亮标记，并同步刷新侧栏标记列表与顶栏高亮索引浮窗"
+                      "v0.11.54 导出高亮批注附录汇总表与双栏高亮悬停双向联动：PDF / Word (.docx) / HTML 导出支持可选附带全文档高亮与批注汇总表格，源码与可视区悬停高亮同步联动",
+                      "v0.11.53 跨列表引用表格多块选区高亮、同色合并与边界微调：跨多个列表项、引用块或单元格选中文字可一键分段涂色，相邻同色高亮自动无损合并，支持 ±1 字边界微调",
+                      "v0.11.52 高亮绑定行内批注、悬停气泡预览与按颜色筛选换色：每处荧光高亮可绑定审阅批注并在正文悬停预览，高亮索引支持按颜色筛选、一键批量换色及带批注摘录复制"
                   ]
 }
