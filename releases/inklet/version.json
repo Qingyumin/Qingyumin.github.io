@@ -1,28 +1,34 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.54",
+    "latestVersion":  "0.11.60",
     "minVersion":  "0.11.0",
-    "publishedAt":  "2026-12-11",
-    "summary":  "高亮批注、跨段合并微调、分栏联动与导出汇总表",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
+    "publishedAt":  "2026-12-12",
+    "summary":  "批注检索导航、表格高亮零漂移、书签导轨、快照Diff、交互网页书与跨文档汇总中心",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.60-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.60-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.60-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.60-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.54-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.60-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4601555,
-    "sha256":  "CEA434F2E8C91DB387D9C74E1C71D917CE0949515D795EE6DCD61560DAF4AAF5",
-    "rsaSignature":  "IHJcyPO2qKKIgNS+QVoN0pNrust3QbfMitJldpb4TjG9zC3iyyo1jcYAicSrUsNau4mpTLVVCKPgQ2jxklmH0flpSoGHOB5c4tOFwQCTTYCyugo/VLhWYh7z/bj6/X1Xg83dScDVL++0qMRmAjJYWUIN8C4xV+aWDYc7AU0eJbqkcJSN8emhMJBaE11Jv0/XYVA3LzWR/EpsAL4aq4Ci7q7gqLjRKwWGvfp+85bl+MB90Tj2opFedzcykx9puJg4zxuq0gu03WPZy6uP/YCDF0v6cyJRuHNRaJjl4Wd31V4Uo3/UGeedkUxKppQJiK6dTMfTV17g/H8iD5XXoybR8w==",
+    "sizeBytes":  4580975,
+    "sha256":  "21B7F37419B81DC3D6D75C9C01C855CBE95E4D1DDEC1F2F356AA88C6D7E74E6F",
+    "rsaSignature":  "P9G+VvRpKKkeKk5x7MbrEXtwpwr+h5DCEaP9X7N71YdbP2AK3mO1tdBzph+h/XJbi8gCO5g12o1HNBud4OwkCGCctolDWVnMGDWS5LIbffnCB13S1QmA6ex1yYXwxfRkqtewpq516z+wCcpntY/me6mF36lk2wBmRFczzQof5LbraTW/8rya9hzp/ZOCY4wTqXhFONabCGq9xMFzuE5FKt3Wodfb4ebo+xpZuTuwpfstHCzYMPto7ld55OQZKRkbgsVIUS4wkrvQQ3DOG+h6Edt9mxd4BTCLcYVa2TkCTjcldZ7apnhB6ayxmd1mRYw7+ZqpJXoFimfJ2P68jP/JtQ==",
     "notes":  [
-                  "v0.11.54 导出高亮批注附录汇总表与双栏高亮悬停双向联动：PDF / Word (.docx) / HTML 导出支持可选附带全文档高亮与批注汇总表格，源码与可视区悬停高亮同步联动",
-                  "v0.11.53 跨列表引用表格多块选区高亮、同色合并与边界微调：跨多个列表项、引用块或单元格选中文字可一键分段涂色，相邻同色高亮自动无损合并，支持 ±1 字边界微调",
-                  "v0.11.52 高亮绑定行内批注、悬停气泡预览与按颜色筛选换色：每处荧光高亮可绑定审阅批注并在正文悬停预览，高亮索引支持按颜色筛选、一键批量换色及带批注摘录复制"
+                  "v0.11.60 多文档工作区跨文件高亮与批注汇总中心：一键聚合工作区所有文档的高亮、批注与页内书签，支持跨文档检索过滤、点击直达定位及导出读书笔记汇总",
+                  "v0.11.59 独立网页书内置交互批注阅读器与按色导航及浮窗批注预览：导出的 HTML 独立网页书内置高亮筛选条、上/下一处跳转及点击荧光高亮弹出批注卡片",
+                  "v0.11.58 快照时光机仅看改动行对比视图与历史高亮预览：本地历史时光机支持一键切换「仅看差异行」紧凑 Diff，并直观展示快照关联的历史高亮摘录",
+                  "v0.11.57 页内书签自定义备注、所属章节徽章与滚动条标记导轨：页内书签支持重命名与章节归属徽章，阅读区右侧新增全彩高亮与书签位置刻度导轨",
+                  "v0.11.56 表格单元格局部高亮批注与排序移动零漂移重映射：表格按列排序或上下移动行时，单元格内的多色高亮与行内批注自动跟随目标行精准重映射",
+                  "v0.11.55 批注与高亮全文检索过滤及上/下一处顺序导航流：高亮索引与侧栏标记面板支持关键词实时检索过滤，并可通过 Alt+[ / Alt+] 顺序巡航全篇标记"
               ],
     "changelog":  [
-                      "v0.11.54 导出高亮批注附录汇总表与双栏高亮悬停双向联动：PDF / Word (.docx) / HTML 导出支持可选附带全文档高亮与批注汇总表格，源码与可视区悬停高亮同步联动",
-                      "v0.11.53 跨列表引用表格多块选区高亮、同色合并与边界微调：跨多个列表项、引用块或单元格选中文字可一键分段涂色，相邻同色高亮自动无损合并，支持 ±1 字边界微调",
-                      "v0.11.52 高亮绑定行内批注、悬停气泡预览与按颜色筛选换色：每处荧光高亮可绑定审阅批注并在正文悬停预览，高亮索引支持按颜色筛选、一键批量换色及带批注摘录复制"
+                      "v0.11.60 多文档工作区跨文件高亮与批注汇总中心：一键聚合工作区所有文档的高亮、批注与页内书签，支持跨文档检索过滤、点击直达定位及导出读书笔记汇总",
+                      "v0.11.59 独立网页书内置交互批注阅读器与按色导航及浮窗批注预览：导出的 HTML 独立网页书内置高亮筛选条、上/下一处跳转及点击荧光高亮弹出批注卡片",
+                      "v0.11.58 快照时光机仅看改动行对比视图与历史高亮预览：本地历史时光机支持一键切换「仅看差异行」紧凑 Diff，并直观展示快照关联的历史高亮摘录",
+                      "v0.11.57 页内书签自定义备注、所属章节徽章与滚动条标记导轨：页内书签支持重命名与章节归属徽章，阅读区右侧新增全彩高亮与书签位置刻度导轨",
+                      "v0.11.56 表格单元格局部高亮批注与排序移动零漂移重映射：表格按列排序或上下移动行时，单元格内的多色高亮与行内批注自动跟随目标行精准重映射",
+                      "v0.11.55 批注与高亮全文检索过滤及上/下一处顺序导航流：高亮索引与侧栏标记面板支持关键词实时检索过滤，并可通过 Alt+[ / Alt+] 顺序巡航全篇标记"
                   ]
 }
