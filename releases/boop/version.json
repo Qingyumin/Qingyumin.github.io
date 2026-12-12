@@ -1,0 +1,30 @@
+{
+    "productId":  "boop",
+    "name":  "Boop 噗噗",
+    "latestVersion":  "8.7.0",
+    "minVersion":  "8.6.0",
+    "publishedAt":  "2026-12-12",
+    "summary":  "实时同频畅聊 · 零手机号注册 · 五种 AI 灵魂伴聊与双模式畅聊空间",
+    "downloadUrl":  "https://qingyumin.github.io/releases/boop/boop-v8.7.0-android.apk",
+    "exeUrl":  "https://qingyumin.github.io/releases/boop/boop-v8.7.0-android.apk",
+    "fallbackUrl":  "https://qingyumin.github.io/boop/releases/boop-v8.6.0-android.apk",
+    "fallbackExeUrl":  "https://qingyumin.github.io/boop/releases/boop-v8.6.0-android.apk",
+    "setupUrl":  "",
+    "portableUrl":  "https://qingyumin.github.io/boop/",
+    "webUrl":  "https://qingyumin.github.io/boop/",
+    "sizeBytes":  99533,
+    "sha256":  "91422C34B8EAD7326D11B4FC2667C6CF65C972CB3D45B456D6DE0A4960AE400A",
+    "rsaSignature":  "HjNFWSiO1HFh6B1bnVlJwgPJJk0TJS1W1epnL7qcdkZWJvlolKOpEzYlM/6LemU3GtGIparkq0qgo/kXAUki6UGozt8+lbmDmtr2POAbLLhvLCWP5mPFDf1DuOBW9VSIAXVD/RiQUeI5XQ4CNQKRCdSzG4e3ZJLcJvNv03+KrMW6evB+cTzAkB8t/G621EPmEOUGX7CetgvEbYAbtyoKVtt8PbFEOsrp3GsJzUTGrBgBXtkxuDCSsefydlcCJaLEBcxZmgADl9kmKt6PQdxIkMwYSHlYKV98kB5yBmFM+hnJL6JpR1ixp88v15L3YImEa6rjMlV18lybIZmifM4K+A==",
+    "notes":  [
+                  "新增五大可选 AI 灵魂伴聊技能栏（脱口秀解压、情绪树洞、心理与哲思、职场与生活、友情与正能量）",
+                  "去除 AI 回复前缀与人格标签拼接，精简为 15～26 字高密度走心金句并支持全量上下文去重",
+                  "解除房间聊天条数与轮次限制，全量历史作为 AI 上下文，并支持 10 分钟伴聊自动休息提示",
+                  "完整封装灵感搭子同频体验、同屏面对面双人对噗与噗噗共鸣纪念卡（支持安卓相册原生直存）"
+              ],
+    "changelog":  [
+                      "新增五大可选 AI 灵魂伴聊技能栏（脱口秀解压、情绪树洞、心理与哲思、职场与生活、友情与正能量）",
+                      "去除 AI 回复前缀与人格标签拼接，精简为 15～26 字高密度走心金句并支持全量上下文去重",
+                      "解除房间聊天条数与轮次限制，全量历史作为 AI 上下文，并支持 10 分钟伴聊自动休息提示",
+                      "完整封装灵感搭子同频体验、同屏面对面双人对噗与噗噗共鸣纪念卡（支持安卓相册原生直存）"
+                  ]
+}

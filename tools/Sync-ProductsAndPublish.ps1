@@ -144,6 +144,18 @@ $fmIcon   = Copy-SafeAsset (Join-Path $supplyOut "formagic\assets\logo.png") "fo
 $ffIcon   = Copy-SafeAsset (Join-Path $supplyOut "figfig\assets\figfig-light.png") "figfig-icon.png" "./assets/products/figfig-icon.png"
 $siyuIcon = "./assets/products/siyu-icon.svg"
 
+$bpDir    = Join-Path $releasesRoot "boop"
+New-Item -ItemType Directory -Path $bpDir -Force | Out-Null
+$bpApkSrc = Join-Path $dshOutput "boop\releases\boop-v8.7.0-android.apk"
+$bpApkDst = Join-Path $bpDir "boop-v8.7.0-android.apk"
+if (Test-Path -LiteralPath $bpApkSrc) {
+    Copy-IfChanged -src $bpApkSrc -dst $bpApkDst
+    Copy-IfChanged -src $bpApkSrc -dst (Join-Path $bpDir "boop-v8.6.0-android.apk")
+}
+$bpIcon   = Copy-SafeAsset (Join-Path $dshOutput "boop\public\icon.svg") "boop-icon.svg" "./assets/products/boop-icon.svg"
+$bpSha256 = Get-FileSha256Upper $bpApkDst
+$bpSize   = if (Test-Path -LiteralPath $bpApkDst) { (Get-Item -LiteralPath $bpApkDst).Length } else { 0 }
+
 $cdnBase = "https://cdn.jsdelivr.net/gh/$GitHubOwner/$GitHubOwner.github.io@main"
 $today   = (Get-Date).ToString("yyyy-MM-dd")
 
@@ -171,6 +183,17 @@ $metaJson = @'
     "autoUpdateMode": "\u4e91\u7aef\u9759\u6001\u5206\u53d1 \u00b7 \u6253\u5f00\u5373\u6700\u65b0\u7248",
     "repoUrl": "https://github.com/siyu-whisper/siyu-2.0",
     "summary": "\u5728\u55a7\u56a3\u4e16\u754c\u91cc\uff0c\u7559\u4e00\u5f20\u53ea\u5c5e\u4e8e\u4f60\u4eec\u7684\u79c1\u5bc6\u957f\u6905 \u00b7 \u96f6\u6ce8\u518c\u7aef\u5230\u7aef AES-GCM-256 \u52a0\u5bc6\u9605\u540e\u5373\u711a\u79c1\u804a\uff0c\u5185\u7f6e\u56db\u5883\u4e1c\u65b9\u767d\u566a\u97f3\u4e0e\u9632\u7aa5\u5c4f\u4fdd\u95e8\u7981\u3002"
+  },
+  {
+    "id": "boop",
+    "category": "ink",
+    "series": "\u540c\u9891\u7545\u804a\u4e0e\u7075\u9b42\u4f34\u804a",
+    "platform": "Android APK + Web PWA + \u5c0f\u7ea2\u4e66\u5c0f\u5de5\u5177",
+    "footprintTpl": "{0} KB \u539f\u751f APK \u00b7 \u96f6\u624b\u673a\u53f7\u6ce8\u518c",
+    "isolationStatus": "\u72ec\u7acb\u53d1\u5e03\u9875 (/boop/admin.html) + \u5728\u7ebf\u7aef (/boop/)",
+    "autoUpdateMode": "RSA-2048 \u9a8c\u7b7e APK + \u4e91\u7aef\u70ed\u5206\u53d1",
+    "repoName": "boop",
+    "summary": "\u5b9e\u65f6\u540c\u9891\u7545\u804a\u4e0e AI \u7075\u9b42\u4f34\u804a\u7a7a\u95f4\u3002\u652f\u6301\u4e94\u5927 AI \u7075\u9b42\u6280\u80fd\uff08\u8131\u53e3\u79c0\u89e3\u538b/\u60c5\u7eea\u6811\u6d1e/\u5fc3\u7406\u54f2\u601d/\u804c\u573a\u751f\u6d3b/\u53cb\u60c5\u6b63\u80fd\u91cf\uff09\u3001\u7075\u611f\u642d\u5b50\u3001\u540c\u5c4f\u53cc\u4eba\u5bf9\u5657\u3001\u5657\u5657\u5171\u9e23\u7eaa\u5ff5\u5361\u4e0e\u5168\u91cf\u4e0a\u4e0b\u6587\u7545\u804a\u3002"
   },
   {
     "id": "swiftclean",
@@ -235,6 +258,7 @@ $metaList = $metaJson | ConvertFrom-Json
 $iconMap = @{
     inklet     = $ikIcon
     siyu       = $siyuIcon
+    boop       = $bpIcon
     swiftclean = $scIcon
     intext     = $itIcon
     inkloom    = $ilIcon
@@ -244,6 +268,7 @@ $iconMap = @{
 
 $binaryHashMap = @{
     inklet     = @{ sha256 = $ikSha256; sizeBytes = $ikSize }
+    boop       = @{ sha256 = $bpSha256; sizeBytes = $bpSize }
     swiftclean = @{ sha256 = $scSha256; sizeBytes = $scSize }
     intext     = @{ sha256 = $itSha256; sizeBytes = $itSize }
 }
@@ -311,7 +336,7 @@ foreach ($m in $metaList) {
     $footprintStr = [string]$m.footprintTpl
     if ($id -eq "inklet") {
         $footprintStr = [string]::Format($footprintStr, ("{0:N2}" -f ($size / 1048576.0)))
-    } elseif ($id -eq "swiftclean") {
+    } elseif ($id -eq "swiftclean" -or $id -eq "boop") {
         $footprintStr = [string]::Format($footprintStr, ("{0:N1}" -f ($size / 1024.0)))
     } elseif ($id -eq "intext") {
         $footprintStr = [string]::Format($footprintStr, ("{0:N1}" -f ($size / 1048576.0)))
