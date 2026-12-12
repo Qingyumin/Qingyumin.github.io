@@ -128,7 +128,7 @@ body::before {
 
 [data-theme="dark"] .brand-logo,
 [data-theme="dark"] .modal-brand-logo {
-  filter: invert(0.92);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
 }
 
 .brand:hover .brand-logo {
@@ -432,7 +432,7 @@ body::before {
 }
 
 .studio-window[data-skin="night"] .studio-brand img {
-  filter: invert(0.92);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.38));
 }
 
 .studio-seg {
