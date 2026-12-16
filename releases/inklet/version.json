@@ -1,34 +1,34 @@
 {
     "productId":  "inklet",
     "name":  "Inklet 墨点",
-    "latestVersion":  "0.11.62",
+    "latestVersion":  "0.11.63",
     "minVersion":  "0.11.0",
-    "publishedAt":  "2026-12-13",
-    "summary":  "零伴生文件批注中心库与原生AI命令行及MCP协议服务，含双色自适应品牌标志与跨文件批注汇总",
-    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.62-Windows-x64.zip",
-    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.62-Windows-x64.zip",
-    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.62-Windows-x64.zip",
-    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.62-Windows-x64.zip",
+    "publishedAt":  "2026-12-16",
+    "summary":  "修复表格点击与选区更新列宽重置问题，并含零伴生文件批注中心库及原生AI CLI/MCP协议服务",
+    "downloadUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.63-Windows-x64.zip",
+    "exeUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.63-Windows-x64.zip",
+    "fallbackUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.63-Windows-x64.zip",
+    "fallbackExeUrl":  "https://cdn.jsdelivr.net/gh/Qingyumin/Qingyumin.github.io@main/releases/inklet/Inklet-0.11.63-Windows-x64.zip",
     "setupUrl":  "",
-    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.62-Windows-x64.zip",
+    "portableUrl":  "https://qingyumin.github.io/releases/inklet/Inklet-0.11.63-Windows-x64.zip",
     "webUrl":  "https://qingyumin.github.io/inklet/",
-    "sizeBytes":  4545912,
-    "sha256":  "71BAED43D10A8E1473E3BB5CD52F03034968311831FF16E30BFE3143241E9853",
-    "rsaSignature":  "R3BbQM2GxKBn6bSlBL3mgX9V3Cxd1LW1pMidEh1FnNS5WZlGtYnfTsdlhbkYpeL/n3cn2XZYlIRQD2AztcH9YS9jM0MSN3E1X02foewzJz0W2BBXRhWXNm1CjK0lIfGGvD99G7dHiJMUSWuaDSgu6HGog5GRdigWLWsWD0DWiY6QUIJbL59r5PmJzLY+Hi0rKKlZJ9zCjbY5+Tj5A3p1BuhdGWyI8M9/OxhxuUVVBwdqKb0abrqsEtYNUyJlqsFIs55FTMQA7+WAbZGPTrHpolzrfKavIq5GHcIR7byzLli22kLxcMgI9oN4aa5vUWADPzGlFHpAf+eBUQqbrhiL5g==",
+    "sizeBytes":  4546039,
+    "sha256":  "38B734E9767F4F2834581E60F7DFE8A1A50A74CE0AE753CF7CFF62E082F3D9E9",
+    "rsaSignature":  "XCjXHjal+owOLoFiPWKAFemD/z99KV7a4ITkLTul5jXJ59Cz8/SE/EyMYuLoXA3SbLFxN4PHbK1UlreIdQIeBxBYGPj0yibEGzE8JSFKueHbEYWaGcMKRdFOgAT5XHrtrBBc1XSiTZEBuEWWEizjC9LgQ9arkqykbicdidpbvFYwHR2zz/qgwM00/Nl36WSzg/KgMLTVyEej4gU4dwZVkOVqu63waBO8eAlb67X2OSb2pynXNGMdwEfzuCq9MW8UvPROKYxctFUB7L2AW4/KSHYP4PqZE7lyEc7VajSlScJiVnOGzvFxi0u4C++5cr2QZqq73i8KYKTG4toYBdHcBQ==",
     "notes":  [
+                  "v0.11.63 表格点击与选区更新保持智能列宽不跳变均分：修复点击表格任意位置弹出工具条或刷新选区装饰时底层 TableView 清空 colgroup 列宽导致多列宽窄不均表格突变为等宽均分的问题，点击前后列宽比例与行高 100% 恒定",
                   "v0.11.62 零伴生文件批注中心库与原生AI命令行及MCP协议服务：集中式 AnnotationStore 收纳高亮与批注（文档同级目录永远 0 个 .inklet.json 伴生文件并自动迁移清理旧文件），原生开放 --cli 与 --mcp（JSON-RPC 2.0 stdio，7 大 MCP 工具 + 11 个 CLI 命令）",
                   "v0.11.61 商业级深蓝与玄墨双色品牌标志及深浅主题自适应图标：采用精确 Metaball 双球流体连桥与独立墨点几何架构，浅色采用左深海靛蓝+右玄墨点（方案B），暗色自动无损切换为左亮海蓝+右凝脂白墨点（方案B1），全面覆盖桌面图标、主工具栏、软件说明、在线更新弹窗与发布页",
                   "v0.11.60 多文档工作区跨文件高亮与批注汇总中心：一键聚合工作区所有文档的高亮、批注与页内书签，支持跨文档检索过滤、点击直达定位及导出读书笔记汇总",
                   "v0.11.59 独立网页书内置交互批注阅读器与按色导航及浮窗批注预览：导出的 HTML 独立网页书内置高亮筛选条、上/下一处跳转及点击荧光高亮弹出批注卡片",
-                  "v0.11.58 快照时光机仅看改动行对比视图与历史高亮预览：本地历史时光机支持一键切换「仅看差异行」紧凑 Diff，并直观展示快照关联的历史高亮摘录",
-                  "v0.11.57 页内书签自定义备注、所属章节徽章与滚动条标记导轨：页内书签支持重命名与章节归属徽章，阅读区右侧新增全彩高亮与书签位置刻度导轨"
+                  "v0.11.58 快照时光机仅看改动行对比视图与历史高亮预览：本地历史时光机支持一键切换「仅看差异行」紧凑 Diff，并直观展示快照关联的历史高亮摘录"
               ],
     "changelog":  [
+                      "v0.11.63 表格点击与选区更新保持智能列宽不跳变均分：修复点击表格任意位置弹出工具条或刷新选区装饰时底层 TableView 清空 colgroup 列宽导致多列宽窄不均表格突变为等宽均分的问题，点击前后列宽比例与行高 100% 恒定",
                       "v0.11.62 零伴生文件批注中心库与原生AI命令行及MCP协议服务：集中式 AnnotationStore 收纳高亮与批注（文档同级目录永远 0 个 .inklet.json 伴生文件并自动迁移清理旧文件），原生开放 --cli 与 --mcp（JSON-RPC 2.0 stdio，7 大 MCP 工具 + 11 个 CLI 命令）",
                       "v0.11.61 商业级深蓝与玄墨双色品牌标志及深浅主题自适应图标：采用精确 Metaball 双球流体连桥与独立墨点几何架构，浅色采用左深海靛蓝+右玄墨点（方案B），暗色自动无损切换为左亮海蓝+右凝脂白墨点（方案B1），全面覆盖桌面图标、主工具栏、软件说明、在线更新弹窗与发布页",
                       "v0.11.60 多文档工作区跨文件高亮与批注汇总中心：一键聚合工作区所有文档的高亮、批注与页内书签，支持跨文档检索过滤、点击直达定位及导出读书笔记汇总",
                       "v0.11.59 独立网页书内置交互批注阅读器与按色导航及浮窗批注预览：导出的 HTML 独立网页书内置高亮筛选条、上/下一处跳转及点击荧光高亮弹出批注卡片",
-                      "v0.11.58 快照时光机仅看改动行对比视图与历史高亮预览：本地历史时光机支持一键切换「仅看差异行」紧凑 Diff，并直观展示快照关联的历史高亮摘录",
-                      "v0.11.57 页内书签自定义备注、所属章节徽章与滚动条标记导轨：页内书签支持重命名与章节归属徽章，阅读区右侧新增全彩高亮与书签位置刻度导轨"
+                      "v0.11.58 快照时光机仅看改动行对比视图与历史高亮预览：本地历史时光机支持一键切换「仅看差异行」紧凑 Diff，并直观展示快照关联的历史高亮摘录"
                   ]
 }
